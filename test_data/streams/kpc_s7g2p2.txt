@@ -1,0 +1,320 @@
+# KPC LIVE Season 7 Game 2 Part 2 ($100/$200 NLH, "squid" side game), official full stream
+# https://www.youtube.com/watch?v=3UvB34tU4h8
+# Every hand of the stream in which a player bet or raised on the river (25 of 95 indexed hands), in order.
+# Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
+# STATUS: machine-read, waiting for a person to check each hand against the video.
+# Stacks marked ? were not shown. Folds after the river bet that the graphics did not show are marked.
+# "Not in the log" = the machine-read log has no line for it (often player C, whose one-letter name is rarely read).
+# Blinds are 100/200 (bottom bar). Starting pot 300 = no straddle (h009, h010, h020, h036, h037, h058, h074, h077);
+# 700 = the UTG player straddles 400 (label UG/S); 1,500 = UTG 400 and UTG1 800 (labels UG/S and +1/S:
+# h002, h019, h021, h027, h083, h095). In h016 the straddler (C) was never on screen: the 700 starting pot shows the
+# straddle and it is typed as UTG because that is where every straddle shown in this session was.
+# Seating, clockwise: YING, ST, XIAOYU, JEFF, APZ (h002-h048) / TANXUAN (same seat, from h049), C, ELTON, MC.
+# 8-handed in every hand typed here. One player's name graphic is the single letter "C".
+# The index split one hand in two (h037 + h038); it is typed once, as h037.
+
+hand: kpc-s7g2p2-h002
+source: KPC LIVE S7 Game 2 Part 2, 0:03:08, https://www.youtube.com/watch?v=3UvB34tU4h8&t=188
+blinds: 100/200
+straddle: UTG 400, UTG1 800
+players: SB=ELTON 456.4k, BB=MC 219.4k, UTG=YING 611.7k, UTG1=ST 627.7k, LJ=XIAOYU 199.5k, HJ=JEFF 514.3k, CO=APZ 299.2k, BTN=C 371.8k
+cards: SB AdKd, BTN 8sAh
+preflop: LJ f, HJ f, CO f, BTN r 4000, SB r 20000, BB f, UTG f, UTG1 f, BTN c
+flop 3c6h4c: SB x, BTN x
+turn As: SB b 30000, BTN c
+river Qd: SB b 75000, BTN f
+pots: 41400 / 41400 / 101400
+
+hand: kpc-s7g2p2-h009
+source: KPC LIVE S7 Game 2 Part 2, 0:17:06, https://www.youtube.com/watch?v=3UvB34tU4h8&t=1026
+blinds: 100/200
+players: SB=C 317.8k, BB=ELTON 497.8k, UTG=MC 230k, UTG1=YING 614k, LJ=ST 641.9k, HJ=XIAOYU 204.2k, CO=JEFF 506.2k, BTN=APZ 288.1k
+cards: BTN Th6h, SB 9hJd, BB Qs8c
+preflop: UTG f, UTG1 f, LJ c, HJ c, CO c, BTN c, SB c, BB x
+flop 8h4d9d: SB b 1200, BB c, LJ c, HJ f, CO f, BTN c   # HJ/CO folds not shown on screen
+turn 7h: SB x, BB x, LJ x, BTN b 4500, SB c, BB f, LJ f   # BB/LJ folds not shown on screen; C's CALL 4.5K is on screen but not in the log (his one-letter name is not machine-read)
+river Kd: SB x, BTN b 8000, SB c
+pots: 1200 / 6000 / 15000
+
+hand: kpc-s7g2p2-h010
+source: KPC LIVE S7 Game 2 Part 2, 0:20:18, https://www.youtube.com/watch?v=3UvB34tU4h8&t=1218
+blinds: 100/200
+players: SB=ELTON 496.4k, BB=MC 230k, UTG=YING 614k, UTG1=ST 640.5k, LJ=XIAOYU 204k, HJ=JEFF 506k, CO=APZ 305.2k, BTN=C 303.9k
+cards: HJ AsTs, CO Td9s, BB 7d5h
+preflop: UTG r 400, UTG1 c, LJ c, HJ r 5000, CO r 18000, BTN f, SB f, BB f, UTG f, UTG1 f, LJ f, HJ c   # starting pot 300; the graphic shows YING "RAISE 400" (not a straddle label)
+flop 4s7hQd: HJ x, CO b 15000, HJ c
+turn 6h: HJ x, CO x   # CO check not in the log; pot unchanged
+river Ah: HJ b 8000, CO f
+pots: 37500 / 67500 / 67500
+
+hand: kpc-s7g2p2-h016
+source: KPC LIVE S7 Game 2 Part 2, 0:35:58, https://www.youtube.com/watch?v=3UvB34tU4h8&t=2158
+blinds: 100/200
+straddle: UTG 400
+players: SB=JEFF 461.2k, BB=APZ 318.6k, UTG=C 272.1k, UTG1=ELTON 565.7k, LJ=MC 167.5k, HJ=YING 650.8k, CO=ST 640.5k, BTN=XIAOYU 223.6k
+cards: HJ Ks7s, BTN 2s2h, BB 8d7h
+preflop: UTG1 f, LJ f, HJ c, CO f, BTN r 5000, SB f, BB f, UTG f, HJ c
+flop Js3c7d: HJ x, BTN b 3500, HJ c
+turn Th: HJ x, BTN x   # BTN check not in the log; pot unchanged
+river 4c: HJ b 5000, BTN f
+pots: 10700 / 17700 / 17700
+
+hand: kpc-s7g2p2-h017
+source: KPC LIVE S7 Game 2 Part 2, 0:37:32, https://www.youtube.com/watch?v=3UvB34tU4h8&t=2252
+blinds: 100/200
+straddle: UTG 400
+players: SB=APZ 318.4k, BB=C 271.7k, UTG=ELTON 565.7k, UTG1=MC 167.5k, LJ=YING 660k, HJ=ST 640.5k, CO=XIAOYU 215.1k, BTN=JEFF 461.1k
+cards: SB 6dQd, UTG 8sKh
+preflop: UTG1 f, LJ f, HJ r 3000, CO f, BTN f, SB c, BB c, UTG c   # BB (C) CALL 2.8K is on screen but not in the log; the pot went 6,600 -> 9,400
+flop Kd6h5h: SB x, BB x, UTG x, HJ x
+turn 9d: SB b 4000, BB f, UTG c, HJ f   # BB/HJ folds not shown on screen
+river 8d: SB b 33000, UTG c
+pots: 12000 / 12000 / 20000
+
+hand: kpc-s7g2p2-h019
+source: KPC LIVE S7 Game 2 Part 2, 0:41:14, https://www.youtube.com/watch?v=3UvB34tU4h8&t=2474
+blinds: 100/200
+straddle: UTG 400, UTG1 800
+players: SB=ELTON 535.1k, BB=MC 167.1k, UTG=YING 660k, UTG1=ST 637.5k, LJ=XIAOYU 215.1k, HJ=JEFF 458.1k, CO=APZ 361.4k, BTN=C 265.7k
+cards: BTN 6hAc, BB 6d6s, UTG1 4c5h
+preflop: LJ f, HJ c, CO f, BTN c, SB c, BB r 12000, UTG f, UTG1 f, HJ f, BTN c, SB f
+flop Ad2c7d: BB b 8000, BTN c
+turn 8s: BB x, BTN x
+river Kh: BB x, BTN b 22000, BB c
+pots: 26800 / 42800 / 42800
+
+hand: kpc-s7g2p2-h020
+source: KPC LIVE S7 Game 2 Part 2, 0:45:22, https://www.youtube.com/watch?v=3UvB34tU4h8&t=2722
+blinds: 100/200
+players: SB=MC 125.1k, BB=YING 659.6k, UTG=ST 636.7k, UTG1=XIAOYU 215.1k, LJ=JEFF 457.3k, HJ=APZ 361.4k, CO=C 310.5k, BTN=ELTON 534.3k
+cards: LJ 2d2h, BTN 7s8h, BB QcTd
+preflop: UTG c, UTG1 f, LJ c, HJ f, CO c, BTN r 4000, SB c, BB f, UTG f, LJ c, CO f   # CO (C) LIMP 200 is on screen but not in the log; the pot went 700 -> 900
+flop JsJc7d: SB x, LJ b 3000, BTN r 10000, SB f, LJ c   # SB fold not shown on screen
+turn 3s: LJ x, BTN x
+river Jd: LJ b 6000, BTN c
+pots: 12600 / 32600 / 32600
+
+hand: kpc-s7g2p2-h021
+source: KPC LIVE S7 Game 2 Part 2, 0:47:44, https://www.youtube.com/watch?v=3UvB34tU4h8&t=2864
+blinds: 100/200
+straddle: UTG 400, UTG1 800
+players: SB=YING 659.4k, BB=ST 636.5k, UTG=XIAOYU 215.1k, UTG1=JEFF 437.3k, LJ=APZ 361.4k, HJ=C 310.3k, CO=ELTON 558.9k, BTN=MC 121.1k
+cards: UTG 6d7h, BTN 6c3h
+preflop: LJ f, HJ f, CO c, BTN c, SB f, BB c, UTG c, UTG1 x
+flop 5s9d9h: BB x, UTG x, UTG1 x, CO b 2000, BTN c, BB f, UTG c, UTG1 f   # BB/UTG1 folds not shown on screen
+turn 3s: UTG x, CO x, BTN b 5000, UTG c, CO f   # CO fold not shown on screen
+river Qs: UTG b 18000, BTN c
+pots: 4100 / 10100 / 20100
+
+hand: kpc-s7g2p2-h027
+source: KPC LIVE S7 Game 2 Part 2, 1:03:10, https://www.youtube.com/watch?v=3UvB34tU4h8&t=3790
+blinds: 100/200
+straddle: UTG 400, UTG1 800
+players: SB=ELTON ?, BB=MC 153.9k, UTG=YING 682k, UTG1=ST 643.3k, LJ=XIAOYU 190k, HJ=JEFF 456.7k, CO=APZ 326.2k, BTN=C 292.6k
+cards: LJ 6s9s, CO 8sAc, UTG 7h5h
+preflop: LJ c, HJ f, CO r 5000, BTN f, SB f, BB f, UTG f, UTG1 f, LJ c
+flop 3sKdKc: LJ x, CO b 3000, LJ c
+turn 4c: LJ x, CO x
+river 3h: LJ b 10000, CO c
+pots: 11500 / 17500 / 17500
+
+hand: kpc-s7g2p2-h029
+source: KPC LIVE S7 Game 2 Part 2, 1:08:48, https://www.youtube.com/watch?v=3UvB34tU4h8&t=4128
+blinds: 100/200
+straddle: UTG 400
+players: SB=YING 674.9k, BB=ST 636.3k, UTG=XIAOYU 189.3k, UTG1=JEFF 457.2k, LJ=APZ 346.2k, HJ=C 288.6k, CO=ELTON 555.5k, BTN=MC 152k
+cards: LJ 7hKc, HJ Ac6d, UTG 6h2h
+preflop: UTG1 c, LJ c, HJ c, CO f, BTN c, SB f, BB c, UTG x   # HJ (C) LIMP 400 is on screen but not in the log; the pot went 1,500 -> 1,900
+flop 4sKhKs: BB x, UTG x, UTG1 x, LJ b 2000, HJ c, BTN f, BB f, UTG f, UTG1 f   # HJ (C) CALL 2K is on screen but not in the log; the four folds were not shown
+turn 5h: LJ x, HJ x   # HJ check not in the log; pot unchanged
+river Th: LJ b 4000, HJ f
+pots: 2500 / 6500 / 6500
+
+hand: kpc-s7g2p2-h031
+source: KPC LIVE S7 Game 2 Part 2, 1:12:52, https://www.youtube.com/watch?v=3UvB34tU4h8&t=4372
+blinds: 100/200
+straddle: UTG 400
+players: SB=XIAOYU 188.7k, BB=JEFF 456.4k, UTG=APZ 349.9k, UTG1=C 286.2k, LJ=ELTON 555.5k, HJ=MC 146.6k, CO=YING 680.9k, BTN=ST 635.8k
+cards: HJ TsQh, UTG Ac5h
+preflop: UTG1 f, LJ f, HJ r 5000, CO f, BTN f, SB f, BB f, UTG c
+flop 3s9cTh: UTG x, HJ b 4000, UTG c
+turn 7s: UTG x, HJ x
+river Tc: UTG x, HJ b 26000, UTG f
+pots: 10300 / 18300 / 18300
+
+hand: kpc-s7g2p2-h033
+source: KPC LIVE S7 Game 2 Part 2, 1:15:26, https://www.youtube.com/watch?v=3UvB34tU4h8&t=4526
+blinds: 100/200
+straddle: UTG 400
+players: SB=APZ 340.7k, BB=C 286.2k, UTG=ELTON 555.3k, UTG1=MC 155.9k, LJ=YING 680.9k, HJ=ST 636.3k, CO=XIAOYU 188.6k, BTN=JEFF 456.1k
+cards: SB Ac9s, CO 4cAh, HJ 5dTd
+preflop: UTG1 f, LJ f, HJ f, CO r 4000, BTN f, SB c, BB c, UTG f   # BB (C) CALL 3.8K is on screen but not in the log; the pot went 8,600 -> 12,400
+flop QcQd5h: SB x, BB x, CO b 5000, SB c, BB f   # BB fold not shown on screen
+turn 9h: SB x, CO x
+river Jh: SB b 7000, CO r 29000, SB f
+pots: 12400 / 22400 / 22400
+
+hand: kpc-s7g2p2-h036
+source: KPC LIVE S7 Game 2 Part 2, 1:22:54, https://www.youtube.com/watch?v=3UvB34tU4h8&t=4974
+blinds: 100/200
+players: SB=MC 133k, BB=YING 704.2k, UTG=ST 567.5k, UTG1=XIAOYU 209k, LJ=JEFF 455.3k, HJ=APZ 324.7k, CO=C ?, BTN=ELTON 530.1k
+cards: LJ QsJc, HJ 9dJs, BB 8hTd
+preflop: UTG f, UTG1 f, LJ c, HJ c, CO f, BTN c, SB c, BB x
+flop Ac9c9s: SB x, BB f, LJ x, HJ x, BTN b 700, SB f, LJ c, HJ r 3000, BTN f, LJ c   # graphic shows YING "MUCK" on the flop before any bet; SB/BTN folds not shown on screen
+turn Qc: LJ x, HJ x   # HJ check not in the log; pot unchanged
+river Kd: LJ x, HJ b 3000, LJ r 16000, HJ c
+pots: 1000 / 7700 / 7700
+
+hand: kpc-s7g2p2-h037
+source: KPC LIVE S7 Game 2 Part 2, 1:25:16, https://www.youtube.com/watch?v=3UvB34tU4h8&t=5116 (the index continues this hand as h038 from 1:26:50)
+blinds: 100/200
+players: SB=YING 704k, BB=ST 567.5k, UTG=XIAOYU 209k, UTG1=JEFF 436.1k, LJ=APZ 345.2k, HJ=C 376.2k, CO=ELTON 529.2k, BTN=MC 132.8k
+cards: BTN Qs9c, UTG1 AcJh, BB 3c2c
+preflop: UTG f, UTG1 c, LJ f, HJ f, CO c, BTN c, SB c, BB x
+flop 8hKd8c: SB f, BB x, UTG1 x, CO x, BTN x   # graphic shows YING "FOLD" on the flop before any bet
+turn Qh: BB x, UTG1 x, CO b 600, BTN c, BB f, UTG1 c   # graphic first showed MC FOLD, then CALL 600; UTG1 call not shown, the pot went 2,200 -> 2,800
+river Jc: UTG1 x, CO x, BTN b 2000, UTG1 c, CO f   # graphic first showed ELTON BET 2K (pot 4,800), then went back to 2,800: ELTON CHECK, MC BET 2K, JEFF CALL, ELTON FOLD
+pots: 1000 / 1000 / 2800
+
+hand: kpc-s7g2p2-h039
+source: KPC LIVE S7 Game 2 Part 2, 1:27:28, https://www.youtube.com/watch?v=3UvB34tU4h8&t=5248
+blinds: 100/200
+straddle: UTG 400
+players: SB=ST 567.3k, BB=XIAOYU 209k, UTG=JEFF 433.3k, UTG1=APZ 345.2k, LJ=C 376.2k, HJ=ELTON 528.4k, CO=MC 236.8k, BTN=YING 703.8k
+cards: BTN KsQh, HJ Ah6h
+preflop: UTG1 f, LJ f, HJ r 4000, CO f, BTN r 15000, SB f, BB f, UTG f, HJ c
+flop 5d6c8s: HJ x, BTN x
+turn 8h: HJ b 15000, BTN c
+river Kh: HJ x, BTN b 40000, HJ c
+pots: 30700 / 30700 / 60700
+
+hand: kpc-s7g2p2-h047
+source: KPC LIVE S7 Game 2 Part 2, 1:41:08, https://www.youtube.com/watch?v=3UvB34tU4h8&t=6068
+blinds: 100/200
+straddle: UTG 400
+players: SB=ST 566.4k, BB=XIAOYU 236.6k, UTG=JEFF 514.2k, UTG1=APZ 342.9k, LJ=C 388.4k, HJ=ELTON 447.9k, CO=MC 225.5k, BTN=YING 778.1k
+cards: BB KsJc, SB Ah5h
+preflop: UTG1 f, LJ f, HJ c, CO c, BTN f, SB r 7000, BB c, UTG f, HJ f, CO f
+flop TsKh4c: SB b 11000, BB c
+turn Tc: SB x, BB x   # BB check shown only after the river card
+river 7d: SB x, BB b 17000, SB f
+pots: 15200 / 37200 / 37200
+
+hand: kpc-s7g2p2-h048
+source: KPC LIVE S7 Game 2 Part 2, 1:43:44, https://www.youtube.com/watch?v=3UvB34tU4h8&t=6224
+blinds: 100/200
+straddle: UTG 400
+players: SB=XIAOYU 255.8k, BB=JEFF 513.8k, UTG=APZ 342.9k, UTG1=C 388.4k, LJ=ELTON 447.5k, HJ=MC 225.1k, CO=YING 778.1k, BTN=ST 548.4k
+cards: LJ Kh5c, HJ Kd6s, UTG 3s8d
+preflop: UTG1 c, LJ c, HJ c, CO f, BTN c, SB c, BB f, UTG x   # BB fold not shown on screen; the pot stayed at 2,600
+flop 6h2c5h: SB x, UTG x, UTG1 x, LJ b 1000, HJ r 5000, BTN f, SB f, UTG f, UTG1 f, LJ c   # BTN/SB folds not shown on screen
+turn Th: LJ x, HJ x
+river 5d: LJ b 11900, HJ c   # graphic first showed MC FOLD; then the pot went to 36,400 and the results were ELTON +19.1K, MC -17.3K (a call)
+pots: 2600 / 12600 / 12600
+
+hand: kpc-s7g2p2-h054
+source: KPC LIVE S7 Game 2 Part 2, 1:57:56, https://www.youtube.com/watch?v=3UvB34tU4h8&t=7076
+blinds: 100/200
+straddle: UTG 400
+players: SB=YING 773k, BB=ST 537.5k, UTG=XIAOYU 255.2k, UTG1=JEFF 506k, LJ=TANXUAN 782.6k, HJ=C 388.2k, CO=ELTON 474.6k, BTN=MC 239.9k
+cards: BB JhAs, SB 4c5c, UTG 3s7c
+preflop: UTG1 f, LJ f, HJ f, CO f, BTN r 3000, SB c, BB c, UTG f
+flop Ac8c3d: SB x, BB x, BTN b 4000, SB c, BB r 15000, BTN f, SB c
+turn 3h: SB x, BB x
+river 4h: SB x, BB b 45000, SB f
+pots: 9400 / 43400 / 43400
+
+hand: kpc-s7g2p2-h058
+source: KPC LIVE S7 Game 2 Part 2, 2:07:52, https://www.youtube.com/watch?v=3UvB34tU4h8&t=7672
+blinds: 100/200
+players: SB=TANXUAN 800.5k, BB=C 378.6k, UTG=ELTON 463.6k, UTG1=MC 232.9k, LJ=YING 754.6k, HJ=ST 562.4k, CO=XIAOYU 248.2k, BTN=JEFF 516.2k
+cards: BTN 5h5d, CO QsAs, SB Js8h
+preflop: UTG c, UTG1 f, LJ c, HJ c, CO r 7000, BTN r 30000, SB f, BB f, UTG f, LJ f, HJ f, CO c
+flop Ah7h2c: CO x, BTN b 25000, CO c
+turn 4h: CO x, BTN b 72000, CO c
+river Qc: CO x, BTN b 300000, CO c   # BET 300K covers XIAOYU, who calls all-in for 121.2K; the final pot shown is 497,300
+pots: 60900 / 110900 / 254900
+
+hand: kpc-s7g2p2-h060
+source: KPC LIVE S7 Game 2 Part 2, 2:15:50, https://www.youtube.com/watch?v=3UvB34tU4h8&t=8150
+blinds: 100/200
+straddle: UTG 400
+players: SB=ELTON 465.2k, BB=MC 231.9k, UTG=YING 747.4k, UTG1=ST 561.2k, LJ=XIAOYU 511.6k, HJ=JEFF 269k, CO=TANXUAN 799.4k, BTN=C 371.3k
+cards: UTG1 4c4h, BB Ac8c, BTN As2s, UTG 3sKh
+preflop: UTG1 c, LJ f, HJ c, CO f, BTN c, SB c, BB r 6000, UTG f, UTG1 c, HJ f, BTN c, SB f
+flop Qd9s7d: BB x, UTG1 x, BTN x   # BTN check not in the log; pot unchanged
+turn 7h: BB x, UTG1 x, BTN x   # BTN check not in the log; pot unchanged
+river Ks: BB x, UTG1 b 15000, BTN f, BB f
+pots: 19200 / 19200 / 19200
+
+hand: kpc-s7g2p2-h067
+source: KPC LIVE S7 Game 2 Part 2, 2:28:52, https://www.youtube.com/watch?v=3UvB34tU4h8&t=8932
+blinds: 100/200
+straddle: UTG 400
+players: SB=C 371.3k, BB=ELTON 466k, UTG=MC 236.2k, UTG1=YING 789.6k, LJ=ST 529.4k, HJ=XIAOYU 487.9k, CO=JEFF 588.7k, BTN=TANXUAN 787.9k
+cards: UTG TdJd, BTN KsQc
+preflop: UTG1 f, LJ f, HJ f, CO c, BTN r 5000, SB f, BB f, UTG c, CO f
+flop 4s5s9h: UTG x, BTN b 5000, UTG c
+turn 6c: UTG x, BTN x
+river Ts: UTG b 8000, BTN f
+pots: 10700 / 20700 / 20700
+
+hand: kpc-s7g2p2-h074
+source: KPC LIVE S7 Game 2 Part 2, 2:39:26, https://www.youtube.com/watch?v=3UvB34tU4h8&t=9566
+blinds: 100/200
+players: SB=TANXUAN 783.9k, BB=C 352.3k, UTG=ELTON 465.6k, UTG1=MC 245.8k, LJ=YING 783.6k, HJ=ST 529.8k, CO=XIAOYU 490k, BTN=JEFF 606k
+cards: HJ QsAh, BTN 8c8s, SB 7hTc
+preflop: UTG f, UTG1 c, LJ f, HJ r 3000, CO f, BTN c, SB f, BB c, UTG1 f
+flop AcQhQd: BB x, HJ x, BTN b 2000, BB f, HJ r 7000, BTN c   # BB fold not shown on screen
+turn 4h: HJ b 9000, BTN c
+river 4c: HJ b 120000, BTN f
+pots: 9300 / 23300 / 41300
+
+hand: kpc-s7g2p2-h077
+source: KPC LIVE S7 Game 2 Part 2, 2:47:44, https://www.youtube.com/watch?v=3UvB34tU4h8&t=10064
+blinds: 100/200
+players: SB=YING 770.1k, BB=ST 590.4k, UTG=XIAOYU 491k, UTG1=JEFF 572k, LJ=TANXUAN 791.2k, HJ=C 340.7k, CO=ELTON 466.2k, BTN=MC 235.4k
+cards: HJ KhTc, CO Kc9c
+preflop: UTG c, UTG1 r 4000, LJ f, HJ c, CO c, BTN f, SB f, BB f, UTG c
+flop QsAcJc: UTG x, UTG1 x, HJ b 8000, CO c, UTG f, UTG1 f   # UTG1 fold not shown on screen
+turn 9s: HJ b 25000, CO c
+river 2c: HJ b 55000, CO r 210000, HJ c
+pots: 16300 / 32300 / 82300
+
+hand: kpc-s7g2p2-h083
+source: KPC LIVE S7 Game 2 Part 2, 3:04:02, https://www.youtube.com/watch?v=3UvB34tU4h8&t=11042
+blinds: 100/200
+straddle: UTG 400, UTG1 800
+players: SB=ELTON 720.7k, BB=MC 215k, UTG=YING 760.6k, UTG1=ST 589.8k, LJ=XIAOYU 506.8k, HJ=JEFF 575.1k, CO=TANXUAN 796k, BTN=C 293k
+cards: UTG 7c4h, SB 8sTc, BTN 6hKs, UTG1 3s9c
+preflop: LJ f, HJ f, CO f, BTN c, SB c, BB c, UTG c, UTG1 x
+flop AsTsTh: SB x, BB x, UTG b 4000, UTG1 f, BTN c, SB c, BB f   # BB fold not shown on screen
+turn 7h: SB x, UTG x, BTN x
+river 5s: SB x, UTG b 40000, BTN f, SB f   # BTN/SB folds not shown on screen; results ELTON -4.8K, YING +11.2K
+pots: 4000 / 16000 / 16000
+
+hand: kpc-s7g2p2-h095
+source: KPC LIVE S7 Game 2 Part 2, 3:27:14, https://www.youtube.com/watch?v=3UvB34tU4h8&t=12434 (no prepared evidence frames; cards read from frames f_006282 and f_006288)
+blinds: 100/200
+straddle: UTG 400, UTG1 800
+players: SB=ST 615.7k, BB=XIAOYU 545.4k, UTG=JEFF 560.6k, UTG1=TANXUAN 784.5k, LJ=C 289.2k, HJ=ELTON 697.5k, CO=MC 203k, BTN=YING 761.1k
+cards: BTN 7sAs, UTG 5d9c, SB 3h2c
+preflop: LJ f, HJ c, CO c, BTN c, SB c, BB f, UTG c, UTG1 x   # BB fold not shown on screen; the pot went 4,600 -> 5,000 with JEFF's 400
+flop 4s5c9s: SB x, UTG b 4000, UTG1 f, HJ f, CO f, BTN c, SB c   # UTG1/HJ/CO folds not shown on screen
+turn 8s: SB x, UTG b 6000, BTN c, SB f
+river 6s: UTG x, BTN b 10000, UTG c
+pots: 5000 / 17000 / 29000
+
+# ---------------------------------------------------------------------------------------------------------------
+# Candidates left out: none skipped for unreadable cards or pots that would not match.
+# 26 lines are flagged river_bet=1 in hands.tsv; they are 25 hands. h038 is not a separate hand: it is the river of
+# h037 (the graphic showed ELTON BET 2K, was taken back to a pot of 2,800 and replayed as ELTON CHECK, MC BET 2K,
+# JEFF CALL 2K, ELTON FOLD; the index started a new hand when the pot dropped). Typed once, as h037.
+# No "no river bet" false positives: in every candidate the pot grew on the river after the fifth board card.
+# Places where the graphics contradicted themselves and the pot / stack / result numbers decided:
+#   h037 river: see above. Results shown: JEFF -2.8K, MC +4K, ELTON's stack back at 528.4K (he did not bet).
+#   h037 turn: MC was first shown FOLD, then CALL 600 (stack 132K, pot 2,200).
+#   h048 river: MC was shown FOLD after ELTON's BET 11.9K, then the pot went 24,500 -> 36,400 and the results were
+#     ELTON +19.1K, MC -17.3K (400 + 5,000 + 11,900). Typed as a call.
+#   h036 / h037 flop: YING was shown MUCK / FOLD before anyone had bet. Typed as shown.
+#   h010 preflop: starting pot 300, YING (UTG) shown "RAISE 400". Typed as a raise to 400, not as a straddle.

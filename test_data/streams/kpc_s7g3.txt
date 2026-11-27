@@ -1,0 +1,198 @@
+# KPC LIVE Season 7 Game 3 ($100/$200 NLH, "squid" side game), official full stream
+# https://www.youtube.com/watch?v=uhq9bV5KOnI
+# Every hand of the stream in which a player bet or raised on the river, in order
+# (17 candidates of 91 hands; the ones left out are listed with the reason at the end of the file).
+# Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
+# STATUS: machine-read, waiting for a person to check each hand against the video.
+# Stacks marked ? were not shown. Folds after the river bet that the graphics did not show are marked.
+# Table: 6-handed for h004 (graphics label the seats UTG, HJ, CO, BTN, SB, BB), 7-handed h007-h013,
+# 8-handed h021-h068, 7-handed again from h071. A straddle is 400 (UTG); h056 has a double straddle.
+
+hand: kpc-s7g3-h004
+source: KPC LIVE S7 Game 3, 0:38:26, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=2306
+blinds: 100/200
+players: SB=XP 102.7k, BB=JEFF 99.2k, UTG=XIAO_YU 100k, HJ=ELTON_TSANG 355.5k, CO=SAHA 102.8k, BTN=WESLEY 89.8k
+cards: CO 6d9h, BTN 7sQh, SB 9dJd, BB Qc4d, HJ 3d5h
+preflop: UTG f, HJ c, CO c, BTN c, SB c, BB x
+flop 8s6cAc: SB x, BB x, HJ x, CO x, BTN b 2000, SB f, BB f, HJ f, CO c   # HJ fold not shown on screen
+turn 7d: CO x, BTN x
+river Jc: CO b 7000, BTN f
+pots: 1000 / 5000 / 5000
+
+hand: kpc-s7g3-h007
+source: KPC LIVE S7 Game 3, 0:43:54, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=2634
+blinds: 100/200
+players: SB=ELTON_TSANG 355.6k, BB=SAHA 101.9k, UTG=WESLEY 96.6k, LJ=XP 97.5k, HJ=TAN_XUAN 599.8k, CO=JEFF 104.3k, BTN=XIAO_YU 94.3k
+cards: BTN 5s7h, UTG 5dAd
+preflop: UTG c, LJ f, HJ f, CO f, BTN r 6000, SB f, BB f, UTG c
+flop 6d9sJh: UTG x, BTN b 6000, UTG c
+turn Ac: UTG x, BTN b 14000, UTG c
+river 8h: UTG x, BTN b 68300, UTG c
+pots: 12300 / 24300 / 52300
+
+hand: kpc-s7g3-h009
+source: KPC LIVE S7 Game 3, 0:48:42, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=2922
+blinds: 100/200
+straddle: UTG 400
+players: SB=WESLEY 106.8k, BB=XP 97.1k, UTG=TAN_XUAN 599.8k, LJ=JEFF 104.3k, HJ=XIAO_YU 188.9k, CO=ELTON_TSANG 351.5k, BTN=SAHA 101.6k
+cards: SB 6cAd, CO Jh7d
+preflop: LJ f, HJ f, CO c, BTN c, SB c, BB c, UTG x
+flop 7c6h4c: SB x, BB x, UTG x, CO b 1500, BTN c, SB c, BB f, UTG f   # BB/UTG folds not shown on screen
+turn Ah: SB x, CO b 5500, BTN c, SB r 25000, CO c, BTN f   # BTN fold not shown on screen
+river Ac: SB b 79900, CO c
+pots: 2000 / 6500 / 62000
+
+hand: kpc-s7g3-h011
+source: KPC LIVE S7 Game 3, 0:57:18, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=3438
+blinds: 100/200
+players: SB=TAN_XUAN 599.2k, BB=JEFF ?, UTG=XIAO_YU 188.9k, LJ=ELTON_TSANG 245k, HJ=SAHA 101.7k, CO=WESLEY 214.3k, BTN=XP 96.6k
+cards: SB KsKh, CO 8sQs
+preflop: UTG f, LJ f, HJ f, CO r 4000, BTN f, SB r 22000, BB f, CO c
+flop 6d3c9s: SB b 20000, CO c
+turn Qc: SB b 50000, CO c
+river Qd: SB b 507200, CO c   # CO calls all-in for his last 122.3k
+pots: 44200 / 84200 / 184200
+
+hand: kpc-s7g3-h013
+source: KPC LIVE S7 Game 3, 1:04:58, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=3898
+blinds: 100/200
+players: SB=XIAO_YU 188.7k, BB=ELTON_TSANG 244.6k, UTG=SAHA 101.7k, LJ=WESLEY 427.4k, HJ=XP 94.2k, CO=TAN_XUAN 385k, BTN=JEFF 108.4k
+cards: HJ 9dAc, CO As9c
+preflop: UTG c, LJ c, HJ c, CO r 5000, BTN f, SB c, BB f, UTG f, LJ f, HJ c   # UTG/LJ folds not shown on screen
+flop Qc2sAd: SB x, HJ x, CO b 7000, SB f, HJ c   # SB fold not shown on screen
+turn Ah: HJ x, CO x
+river 7c: HJ b 45000, CO r 100000, HJ c   # HJ calls all-in for his last 37.2k (82.2k in total)
+pots: 15600 / 29600 / 29600
+
+hand: kpc-s7g3-h021
+source: KPC LIVE S7 Game 3, 1:28:44, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=5324
+blinds: 100/200
+straddle: UTG 400
+players: SB=XIAO_YU 202.4k, BB=WANG_YE 495.2k, UTG=ELTON_TSANG 628.4k, UTG1=SAHA 113.9k, LJ=WESLEY 517.6k, HJ=XP 82.4k, CO=TAN_XUAN 1.4m, BTN=JEFF 100k
+cards: UTG 7hKs, CO Ad7c
+preflop: UTG1 f, LJ c, HJ f, CO r 10000, BTN f, SB f, BB f, UTG c, LJ f
+flop 3d2d4c: UTG x, CO x
+turn Kh: UTG x, CO x
+river 4h: UTG b 20000, CO c
+pots: 20700 / 20700 / 20700
+
+hand: kpc-s7g3-h027
+source: KPC LIVE S7 Game 3, 1:42:36, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=6156
+blinds: 100/200
+straddle: UTG 400
+players: SB=XP 126.5k, BB=TAN_XUAN 1.8m, UTG=JEFF 126.3k, UTG1=XIAO_YU 128.6k, LJ=WANG_YE 413.5k, HJ=ELTON_TSANG 660.8k, CO=SAHA 115.4k, BTN=WESLEY 518.7k
+cards: UTG QhJh, LJ 6d8d
+preflop: UTG1 c, LJ r 5000, HJ f, CO f, BTN f, SB f, BB f, UTG c, UTG1 c
+flop AsQd7h: UTG x, UTG1 x, LJ b 6000, UTG c, UTG1 f   # UTG1 fold not shown on screen
+turn 8s: UTG x, LJ x
+river Ad: UTG b 14000, LJ c
+pots: 15300 / 27300 / 27300
+
+hand: kpc-s7g3-h029
+source: KPC LIVE S7 Game 3, 1:46:44, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=6404
+blinds: 100/200
+straddle: UTG 400
+players: SB=JEFF 156.4k, BB=XIAO_YU 123.6k, UTG=WANG_YE 888.5k, UTG1=ELTON_TSANG 660.6k, LJ=SAHA 115.2k, HJ=WESLEY 518.5k, CO=XP 127.3k, BTN=TAN_XUAN 1.8m
+cards: LJ QsJs, HJ 8hKc, CO TsAs
+preflop: UTG1 f, LJ r 4000, HJ c, CO c, BTN f, SB f, BB f, UTG f
+flop 3d9hAd: LJ x, HJ x, CO x
+turn Kd: LJ b 5000, HJ c, CO c
+river Ah: LJ b 15000, HJ f, CO c   # HJ fold not shown on screen
+pots: 12700 / 12700 / 27700
+
+hand: kpc-s7g3-h039
+source: KPC LIVE S7 Game 3, 2:10:38, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=7838
+blinds: 100/200
+players: SB=WANG_YE 917.8k, BB=ELTON_TSANG 625.5k, UTG=SAHA 68.7k, UTG1=WESLEY 445.8k, LJ=XP 153.9k, HJ=TAN_XUAN 1.8m, CO=JEFF 160k, BTN=XIAO_YU 192.5k
+cards: BTN 6cQs, CO 7d7s
+preflop: UTG f, UTG1 f, LJ f, HJ f, CO r 3000, BTN c, SB c, BB f
+flop 3cJsTh: SB x, CO x, BTN x   # BTN check not shown on screen
+turn Ac: SB x, CO b 6000, BTN c, SB f   # SB fold not shown on screen
+river 2h: CO x, BTN b 15000, CO c
+pots: 9200 / 9200 / 21200
+
+hand: kpc-s7g3-h055
+source: KPC LIVE S7 Game 3, 2:44:00, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=9840
+blinds: 100/200
+players: SB=XP 308.4k, BB=TAN_XUAN 1.5m, UTG=JEFF 641.4k, UTG1=XIAO_YU 194.6k, LJ=WANG_YE 869.9k, HJ=ELTON_TSANG 801k, CO=SAHA 169.8k, BTN=WESLEY 519k
+cards: BTN 5sAd, UTG1 2sKs
+preflop: UTG f, UTG1 c, LJ c, HJ f, CO c, BTN r 5000, SB f, BB f, UTG1 c, LJ f, CO f   # LJ fold not shown on screen
+flop QsAhJd: UTG1 x, BTN b 3000, UTG1 c
+turn 4h: UTG1 x, BTN x   # BTN check not shown on screen
+river 7c: UTG1 x, BTN b 13000, UTG1 f
+pots: 10700 / 16700 / 16700
+
+hand: kpc-s7g3-h056
+source: KPC LIVE S7 Game 3, 2:46:34, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=9994
+blinds: 100/200
+straddle: UTG 400, UTG1 800
+players: SB=TAN_XUAN 1.5m, BB=JEFF 641.4k, UTG=XIAO_YU 186.6k, UTG1=WANG_YE 869.7k, LJ=ELTON_TSANG 801k, HJ=SAHA 169.6k, CO=WESLEY 527.7k, BTN=XP 308.3k
+cards: UTG 7dQd, HJ As8s
+preflop: LJ c, HJ c, CO f, BTN f, SB c, BB f, UTG c, UTG1 x
+flop 3dTc2c: SB x, UTG x, UTG1 x, LJ x, HJ x
+turn 5h: SB x, UTG b 5000, UTG1 f, LJ f, HJ c, SB f
+river 9s: UTG b 10000, HJ f
+pots: 4200 / 4200 / 14200
+
+hand: kpc-s7g3-h068
+source: KPC LIVE S7 Game 3, 3:20:20, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=12020
+blinds: 100/200
+players: SB=WANG_YE 2m, BB=ELTON_TSANG 835.5k, UTG=SAHA 238.3k, UTG1=WESLEY 411.7k, LJ=XP 199.8k, HJ=TAN_XUAN 1.7m, CO=JEFF 640.6k, BTN=XIAO_YU 202.7k
+cards: LJ JhAh, UTG1 QsTs
+preflop: UTG c, UTG1 r 6000, LJ c, HJ f, CO f, BTN f, SB f, BB f, UTG f
+flop 8h2dTc: UTG1 b 6000, LJ c
+turn 9d: UTG1 x, LJ b 15000, UTG1 c
+river 6c: UTG1 x, LJ b 34000, UTG1 c
+pots: 12500 / 24500 / 54500
+
+hand: kpc-s7g3-h071
+source: KPC LIVE S7 Game 3, 3:28:58, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=12538
+blinds: 100/200
+straddle: UTG 400
+players: SB=XP 120.2k, BB=TAN_XUAN 1.7m, UTG=JEFF 641.6k, LJ=XIAO_YU 204.3k, HJ=WANG_YE 2m, CO=SAHA 234.4k, BTN=WESLEY 461.1k
+cards: BTN Jh3h, UTG 5dJd
+preflop: LJ f, HJ f, CO f, BTN r 5000, SB f, BB f, UTG c
+flop 6d4s7d: UTG x, BTN x
+turn 5s: UTG x, BTN x
+river 2c: UTG x, BTN b 18000, UTG f   # UTG fold not shown as a label; the result (-5K) shows it
+pots: 10300 / 10300 / 10300
+
+hand: kpc-s7g3-h073
+source: KPC LIVE S7 Game 3, 3:33:20, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=12800
+blinds: 100/200
+straddle: UTG 400
+players: SB=JEFF 636.4k, BB=XIAO_YU 180.3k, UTG=WANG_YE 2m, LJ=SAHA 234k, HJ=WESLEY 466.4k, CO=XP 119.7k, BTN=TAN_XUAN 1.7m
+cards: CO TsQc, UTG 2dAc
+preflop: LJ c, HJ c, CO c, BTN c, SB f, BB c, UTG x
+flop Qs4s2h: BB x, UTG x, LJ x, HJ x, CO b 3000, BTN f, BB f, UTG r 11000, LJ f, HJ f, CO c
+turn 8s: UTG b 12000, CO c
+river 9s: UTG x, CO b 30000, UTG f
+pots: 2500 / 24500 / 48500
+
+hand: kpc-s7g3-h078
+source: KPC LIVE S7 Game 3, 3:48:10, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=13690
+blinds: 100/200
+straddle: UTG 400
+players: SB=WESLEY 439.9k, BB=XP 144.3k, UTG=TAN_XUAN 1.7m, LJ=JEFF 638.8k, HJ=XIAO_YU 335.4k, CO=WANG_YE 1.9m, BTN=SAHA 228.8k
+cards: SB 7cAd, BTN Jd7d
+preflop: LJ f, HJ f, CO f, BTN r 4000, SB r 25000, BB f, UTG f, BTN c
+flop JcAh5h: SB b 20000, BTN c
+turn Kd: SB x, BTN x
+river 9h: SB b 35000, BTN f   # BTN fold not shown as a label; the result (-45K) shows it
+pots: 50600 / 90600 / 90600
+
+hand: kpc-s7g3-h091
+source: KPC LIVE S7 Game 3, 4:23:26, https://www.youtube.com/watch?v=uhq9bV5KOnI&t=15806
+blinds: 100/200
+players: SB=SAHA 163.3k, BB=WESLEY 462k, UTG=XP 162.9k, LJ=TAN_XUAN 1.7m, HJ=JEFF 600.6k, CO=XIAO_YU 344.6k, BTN=WANG_YE 2m
+cards: HJ QcAd, BTN Ah6s
+preflop: UTG c, LJ f, HJ r 15000, CO f, BTN c, SB f, BB f, UTG f
+flop Kc6c2c: HJ b 11000, BTN c
+turn Jd: HJ x, BTN x   # BTN check not shown on screen
+river Tc: HJ b 22000, BTN f
+pots: 30500 / 52500 / 52500
+
+# Candidates left out (1 of 17):
+# h081 (3:57:38) no river bet: the river (8h Qd Qh 4c Qc) was checked by both players (WANG YE check,
+#      TAN XUAN check, pot stays 214,600). The candidate flag came from the "3-BET 38K" line of the
+#      on-screen hand-history panel (the preflop summary) being read as a river action.

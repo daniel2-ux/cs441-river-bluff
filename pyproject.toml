@@ -8,6 +8,10 @@ dependencies = [
     "pokerkit", "phevaluator", "matplotlib", "tqdm", "joblib",
 ]
 
+[project.optional-dependencies]
+# only for reading hands off stream videos (scripts/stream_*.py); ocrmac is macOS-only
+streams = ["yt-dlp", "imageio-ffmpeg", "ocrmac", "pillow"]
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

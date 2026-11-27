@@ -1,0 +1,282 @@
+# KPC LIVE Season 5 Game 3 "Special High Roller Invitational" ($200/$400 NLH squid multiplier cash game), official full stream
+# https://www.youtube.com/watch?v=ET8KHFoeei4
+# Every hand of the stream in which a player bet or raised on the river, in order: the 18 hands flagged river_bet=1
+# among the 74 indexed hands, plus h073, a river bet the indexer missed (see the note at the end of the file).
+# Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
+# STATUS: machine-read, waiting for a person to check each hand against the video.
+# Folds and checks that the graphics did not show are marked. No stack is marked ?: every dealt-in player was on screen.
+# Older graphics: no hand-rank captions, so stream_audit.py cannot check the cards. The river bettor's hole cards
+# and all five board cards of every hand were read from at least two different frames; other players' cards are
+# typed where the graphics showed both rank and suit (most of them read from one frame only).
+# Blinds are 200/400 (bottom bar). Starting pot 600 = no straddle (h001, h004, h005); 1,400 = UTG straddle of 800
+# (h006, label UG|S); 1,600 = UTG straddle of 1,000 (h026, h028, label UG|S).
+# From 1:45:04 (h030) to the end the bar reads "BLINDS 200 / 400 / 1,000": the seat after the big blind posts a
+# compulsory third blind of 1,000, labelled 3B, and acts last before the flop. It is typed `straddle: UTG 1000`
+# with UTG = the 3B seat, so in those hands (h030, h039, h042, h043, h044, h047, h049, h057, h062, h066, h068, h069,
+# h073) the on-screen labels are shifted by one against the typed ones: screen 3B = UTG, screen UG = UTG1,
+# screen +1 = UTG2, then HJ, CO, D (= BTN), SB, BB. Starting pot 1,600 in all of them except h049: 3,600 = third
+# blind 1,000 plus a 2,000 straddle by the next seat (AARON, label UG|S), typed `straddle: UTG 1000, UTG1 2000`.
+# Table: 7-handed in h001-h006 (labels UG, +1, HJ, CO, D, SB, BB; typed UTG, UTG1, HJ, CO, BTN, SB, BB),
+# seating clockwise COLES, WIKTOR, JEFF, JUNGLEMAN, TAN_XUAN, ST, A_BAO. AARON first appears at 0:50:54 and sits
+# between TAN_XUAN and ST; 8-handed from h026 on: COLES, WIKTOR, JEFF, JUNGLEMAN, TAN_XUAN, AARON, ST, A_BAO
+# (labels UG|S, +1, +2, HJ, CO, D, SB, BB in h026 and h028; "D" is the button). Nobody left; the button moved one
+# seat per hand in every pair of neighbouring hands that was checked.
+# Stack labels are rounded to 1K (1M, 1.3M above a million). Typed stack = first label shown + chips already posted
+# at that moment. Exceptions: h001 all 200,000 (chip-count screen at 0:30:20, first hand of the stream);
+# h026 JUNGLEMAN 180,100 (ALL IN 113,100 + 67,000 put in before); h057 TAN XUAN 1,241K (label 581K after the
+# 600,000 bet + 60,000 put in before; the first label was 1.2M). Stacks do not always carry over from one hand to
+# the next (re-buys and squid payments between hands).
+
+hand: kpc-s5g3-h001
+source: KPC LIVE S5 Game 3 High Roller Invitational, 0:30:28, https://www.youtube.com/watch?v=ET8KHFoeei4&t=1828
+blinds: 200/400
+players: SB=ST 200k, BB=A_BAO 200k, UTG=COLES 200k, UTG1=WIKTOR 200k, HJ=JEFF 200k, CO=JUNGLEMAN 200k, BTN=TAN_XUAN 200k
+cards: BB 7h6h, UTG1 AdKc, UTG Qd5h, HJ 9d3s, CO Jh4d, BTN 3d2s, SB 8d2d
+preflop: UTG c, UTG1 c, HJ f, CO f, BTN c, SB c, BB r 5000, UTG f, UTG1 r 25000, BTN f, SB f, BB c   # CO/UTG/BTN/SB folds not shown on screen
+flop 4hQc5s: BB x, UTG1 b 16000, BB c
+turn 4s: BB x, UTG1 x
+river Ts: BB b 42000, UTG1 f
+pots: 51200 / 83200 / 83200
+
+hand: kpc-s5g3-h004
+source: KPC LIVE S5 Game 3 High Roller Invitational, 0:37:32, https://www.youtube.com/watch?v=ET8KHFoeei4&t=2252
+blinds: 200/400
+players: SB=WIKTOR 367.2k, BB=JEFF 196.4k, UTG=JUNGLEMAN 205k, UTG1=TAN_XUAN 492k, HJ=ST 300k, CO=A_BAO 242k, BTN=COLES 199k
+cards: UTG Kd7h, BTN 5c4c, CO Kh3d
+preflop: UTG c, UTG1 f, HJ f, CO c, BTN r 10000, SB f, BB f, UTG c, CO f   # UTG1/HJ/SB folds not shown on screen
+flop 4s7cJs: UTG x, BTN x   # checks not shown on screen; pot unchanged
+turn Kc: UTG x, BTN x
+river Jd: UTG b 34000, BTN c   # call shown one frame after the log ends: COLES "CALL 34,000", pot 89,000, JUNGLEMAN +45,000
+pots: 21000 / 21000 / 21000
+
+hand: kpc-s5g3-h005
+source: KPC LIVE S5 Game 3 High Roller Invitational, 0:40:02, https://www.youtube.com/watch?v=ET8KHFoeei4&t=2402
+blinds: 200/400
+players: SB=JEFF 195.4k, BB=JUNGLEMAN 249.6k, UTG=TAN_XUAN 492k, UTG1=ST 300k, HJ=A_BAO 242k, CO=COLES 155k, BTN=WIKTOR 567k
+cards: CO Qh4h, HJ Tc8d, SB Qc8h, BB As6d, UTG Kh8s, BTN Ks3c
+preflop: UTG c, UTG1 f, HJ c, CO c, BTN c, SB c, BB x
+flop 7d7hTs: SB x, BB x, UTG x, HJ b 1200, CO c, BTN f, SB f, BB f, UTG f   # SB/BB/UTG folds not shown on screen
+turn Jd: HJ x, CO x   # one CHECK label shown; pot unchanged
+river Jh: HJ x, CO b 17000, HJ f   # no BET label was shown: the bet is the pot jump 4,800 -> 21,800, then A BAO FOLD, COLES +3,200
+pots: 2400 / 4800 / 4800
+
+hand: kpc-s5g3-h006
+source: KPC LIVE S5 Game 3 High Roller Invitational, 0:42:46, https://www.youtube.com/watch?v=ET8KHFoeei4&t=2566
+blinds: 200/400
+straddle: UTG 800
+players: SB=JUNGLEMAN 249.2k, BB=TAN_XUAN 491.4k, UTG=ST 299.8k, UTG1=A_BAO 240k, HJ=COLES 158k, CO=WIKTOR 567k, BTN=JEFF 195k
+cards: BB 4h2h, SB KdJh, UTG1 QdJd
+preflop: UTG1 r 4000, HJ f, CO f, BTN f, SB c, BB c, UTG f   # HJ/CO/BTN folds not shown on screen
+flop 7h5hTs: SB x, BB x, UTG1 x   # UTG1 check not shown on screen; pot unchanged
+turn 3d: SB x, BB b 6000, UTG1 f, SB c
+river Ah: SB x, BB b 28000, SB f
+pots: 12800 / 12800 / 24800
+
+hand: kpc-s5g3-h026
+source: KPC LIVE S5 Game 3 High Roller Invitational, 1:33:36, https://www.youtube.com/watch?v=ET8KHFoeei4&t=5616
+blinds: 200/400
+straddle: UTG 1000
+players: SB=TAN_XUAN 519.2k, BB=AARON 617.4k, UTG=ST 858k, UTG1=A_BAO 380k, UTG2=COLES 180k, HJ=WIKTOR 593k, CO=JEFF 373k, BTN=JUNGLEMAN 180.1k
+cards: BTN Kc5c, CO JdTd, UTG2 Qs9c, SB Ad7h, BB Th2d
+preflop: UTG1 f, UTG2 c, HJ f, CO r 10000, BTN c, SB f, BB f, UTG c, UTG2 f   # UTG1/BB/UTG2 folds not shown on screen
+flop 8h5dJh: UTG x, CO b 15000, BTN c, UTG f   # UTG fold not shown on screen
+turn Kd: CO x, BTN b 42000, CO c
+river 5h: CO x, BTN b 113100, CO f   # ALL IN 113,100 (his whole stack)
+pots: 31600 / 61600 / 145600
+
+hand: kpc-s5g3-h028
+source: KPC LIVE S5 Game 3 High Roller Invitational, 1:39:56, https://www.youtube.com/watch?v=ET8KHFoeei4&t=5996
+blinds: 200/400
+straddle: UTG 1000
+players: SB=ST 847.2k, BB=A_BAO 375.4k, UTG=COLES 189k, UTG1=WIKTOR 588k, UTG2=JEFF 306k, HJ=JUNGLEMAN 259k, CO=TAN_XUAN 519k, BTN=AARON 615k
+cards: BB JdTd, UTG2 4s4c, UTG1 Jh6h, CO Qs9c, BTN Qh5s
+preflop: UTG1 c, UTG2 c, HJ f, CO c, BTN c, SB c, BB r 10000, UTG f, UTG1 f, UTG2 c, CO f, BTN f, SB f   # HJ/UTG/UTG1/BTN/SB folds not shown on screen
+flop 7sQdQc: BB b 6000, UTG2 c
+turn 6d: BB x, UTG2 x
+river 9s: BB b 23000, UTG2 f
+pots: 25000 / 37000 / 37000
+
+hand: kpc-s5g3-h030
+source: KPC LIVE S5 Game 3 High Roller Invitational, 1:45:04, https://www.youtube.com/watch?v=ET8KHFoeei4&t=6304
+blinds: 200/400
+straddle: UTG 1000
+players: SB=COLES 196.2k, BB=WIKTOR 578.4k, UTG=JEFF 290k, UTG1=JUNGLEMAN 259k, UTG2=TAN_XUAN 518k, HJ=AARON 615k, CO=ST 846k, BTN=A_BAO 396k
+cards: UTG2 AsQh, CO Ts9d, BTN 5c3d
+preflop: UTG1 f, UTG2 r 13000, HJ f, CO r 51000, BTN f, SB f, BB f, UTG f, UTG2 c   # UTG1/SB/BB folds not shown on screen
+flop Th5h7h: UTG2 x, CO x   # one CHECK label shown; pot unchanged
+turn Jh: UTG2 x, CO x   # CO check not shown on screen; pot unchanged
+river 7s: UTG2 b 126000, CO f
+pots: 103600 / 103600 / 103600
+
+hand: kpc-s5g3-h039
+source: KPC LIVE S5 Game 3 High Roller Invitational, 2:14:32, https://www.youtube.com/watch?v=ET8KHFoeei4&t=8072
+blinds: 200/400
+straddle: UTG 1000
+players: SB=COLES 279.2k, BB=WIKTOR 603.4k, UTG=JEFF 257k, UTG1=JUNGLEMAN 252k, UTG2=TAN_XUAN 1m, HJ=AARON 323k, CO=ST 714k, BTN=A_BAO 423k
+cards: BTN AhQd, UTG2 Ks9s, UTG1 7s6d, SB Qh7c
+preflop: UTG1 c, UTG2 r 8000, HJ f, CO f, BTN c, SB f, BB f, UTG f, UTG1 c   # HJ/CO/SB/BB folds not shown on screen
+flop 9c2sJh: UTG1 x, UTG2 x, BTN b 8000, UTG1 f, UTG2 c
+turn 5c: UTG2 x, BTN x
+river Td: UTG2 x, BTN b 55000, UTG2 f
+pots: 25600 / 41600 / 41600
+
+hand: kpc-s5g3-h042
+source: KPC LIVE S5 Game 3 High Roller Invitational, 2:30:52, https://www.youtube.com/watch?v=ET8KHFoeei4&t=9052
+blinds: 200/400
+straddle: UTG 1000
+players: SB=JUNGLEMAN 215.2k, BB=TAN_XUAN 1m, UTG=AARON 963k, UTG1=ST 695k, UTG2=A_BAO 471k, HJ=COLES 272k, CO=WIKTOR 701k, BTN=JEFF 237k
+cards: SB TdTc, BTN KhQs, UTG2 QhTs, HJ 6d5s, CO Qd8c, UTG Jc8h
+preflop: UTG1 f, UTG2 c, HJ c, CO c, BTN r 14000, SB r 52000, BB f, UTG f, UTG2 f, HJ f, CO f, BTN c   # UTG/UTG2/HJ folds not shown on screen
+flop Ah5d5c: SB x, BTN x
+turn 8s: SB x, BTN x
+river 8d: SB b 50000, BTN f
+pots: 108400 / 108400 / 108400
+
+hand: kpc-s5g3-h043
+source: KPC LIVE S5 Game 3 High Roller Invitational, 2:33:18, https://www.youtube.com/watch?v=ET8KHFoeei4&t=9198
+blinds: 200/400
+straddle: UTG 1000
+players: SB=TAN_XUAN 1m, BB=AARON 961.4k, UTG=ST 695k, UTG1=A_BAO 470k, UTG2=COLES 271k, HJ=WIKTOR 700k, CO=JEFF 285k, BTN=JUNGLEMAN 272k
+cards: UTG 8h7h, BTN JcTs, UTG2 9d9c, HJ Kd4c, CO KhTd, SB 5h3h, BB Qd2s
+preflop: UTG1 f, UTG2 c, HJ c, CO c, BTN c, SB c, BB c, UTG r 16000, UTG2 c, HJ f, CO f, BTN c, SB f, BB f   # HJ fold not shown on screen
+flop JhKsQc: UTG x, UTG2 x, BTN x
+turn 7s: UTG b 35000, UTG2 f, BTN c   # UTG2 fold not shown on screen
+river 3d: UTG b 85000, BTN f
+pots: 52000 / 52000 / 122000
+
+hand: kpc-s5g3-h044
+source: KPC LIVE S5 Game 3 High Roller Invitational, 2:38:20, https://www.youtube.com/watch?v=ET8KHFoeei4&t=9500
+blinds: 200/400
+straddle: UTG 1000
+players: SB=AARON 961.2k, BB=ST 765.4k, UTG=A_BAO 470k, UTG1=COLES 255k, UTG2=WIKTOR 699k, HJ=JEFF 284k, CO=JUNGLEMAN 221k, BTN=TAN_XUAN 1m
+cards: CO Ac9d, UTG2 2h2d
+preflop: UTG1 f, UTG2 c, HJ f, CO r 12000, BTN f, SB f, BB f, UTG f, UTG2 c   # HJ/SB/BB/UTG folds not shown on screen
+flop 4d3sTd: UTG2 x, CO x
+turn Kc: UTG2 x, CO x
+river 9c: UTG2 x, CO b 25000, UTG2 c   # call shown one frame after the log ends: WIKTOR "CALL 25,000", pot 75,600, JUNGLEMAN +38,600
+pots: 25600 / 25600 / 25600
+
+hand: kpc-s5g3-h047
+source: KPC LIVE S5 Game 3 High Roller Invitational, 2:45:50, https://www.youtube.com/watch?v=ET8KHFoeei4&t=9950
+blinds: 200/400
+straddle: UTG 1000
+players: SB=COLES 307.2k, BB=WIKTOR 660.4k, UTG=JEFF 284k, UTG1=JUNGLEMAN 257k, UTG2=TAN_XUAN 1m, HJ=AARON 921k, CO=ST 783k, BTN=A_BAO 468k
+cards: BTN Td9d, UTG2 As5d
+preflop: UTG1 f, UTG2 c, HJ f, CO f, BTN r 7000, SB f, BB c, UTG f, UTG2 r 42000, BTN c, BB f   # UTG1/HJ/CO/UTG folds and the BB fold to the 3-bet not shown on screen
+flop Ts4dKh: UTG2 b 25000, BTN c
+turn 4s: UTG2 x, BTN x
+river Tc: UTG2 x, BTN b 120000, UTG2 f
+pots: 92200 / 142200 / 142200
+
+hand: kpc-s5g3-h049
+source: KPC LIVE S5 Game 3 High Roller Invitational, 2:53:12, https://www.youtube.com/watch?v=ET8KHFoeei4&t=10392
+blinds: 200/400
+straddle: UTG 1000, UTG1 2000
+players: SB=JEFF 283.2k, BB=JUNGLEMAN 284.4k, UTG=TAN_XUAN 951k, UTG1=AARON 921k, UTG2=ST 777k, HJ=A_BAO 524k, CO=COLES 307k, BTN=WIKTOR 653k
+cards: HJ ThTc, BB 5h4d, CO Js6s, BTN Qc9h, UTG Qs4h, UTG1 Ad4c   # HJ's cards were hidden (? ?) until the hand ended at 2:58:24
+preflop: UTG2 f, HJ c, CO c, BTN c, SB f, BB c, UTG c, UTG1 x   # SB fold not shown on screen
+flop 6c8d7c: BB x, UTG x, UTG1 x, HJ b 13000, CO f, BTN c, BB r 60000, UTG f, UTG1 f, HJ c, BTN f   # UTG/BTN folds not shown on screen
+turn 8c: BB x, HJ b 35000, BB c
+river 3h: BB x, HJ b 150000, BB f
+pots: 12200 / 145200 / 215200
+
+hand: kpc-s5g3-h057
+source: KPC LIVE S5 Game 3 High Roller Invitational, 3:18:56, https://www.youtube.com/watch?v=ET8KHFoeei4&t=11936
+blinds: 200/400
+straddle: UTG 1000
+players: SB=WIKTOR 829.2k, BB=JEFF 246.4k, UTG=JUNGLEMAN 241k, UTG1=TAN_XUAN 1241k, UTG2=AARON 897k, HJ=ST 634k, CO=A_BAO 608k, BTN=COLES 403k   # TAN XUAN: label 1.2M, 581K after the 600,000 bet
+cards: UTG1 7h7c, UTG Qc2s
+preflop: UTG1 r 6000, UTG2 f, HJ f, CO f, BTN f, SB f, BB f, UTG r 24000, UTG1 c   # only the BB fold was shown on screen
+flop 7sQhJh: UTG x, UTG1 x   # UTG1 check not shown on screen; pot unchanged
+turn 9s: UTG x, UTG1 b 36000, UTG c
+river 5d: UTG x, UTG1 b 600000, UTG f   # BET 600,000 (JUNGLEMAN had 181K behind)
+pots: 48600 / 48600 / 120600
+
+hand: kpc-s5g3-h062
+source: KPC LIVE S5 Game 3 High Roller Invitational, 3:34:28, https://www.youtube.com/watch?v=ET8KHFoeei4&t=12868
+blinds: 200/400
+straddle: UTG 1000
+players: SB=ST 650.2k, BB=A_BAO 627.4k, UTG=COLES 417k, UTG1=WIKTOR 815k, UTG2=JEFF 245k, HJ=JUNGLEMAN 215k, CO=TAN_XUAN 1.3m, BTN=AARON 834k
+cards: UTG2 KdTc, HJ KcJh, SB Td5d, BB Qh6s, UTG Kh2c, BTN Ts2h
+preflop: UTG1 f, UTG2 c, HJ c, CO f, BTN c, SB c, BB c, UTG x   # UTG1/CO folds not shown on screen
+flop Jd4dAs: SB b 3000, BB f, UTG f, UTG2 c, HJ c, BTN f
+turn 6c: SB x, UTG2 x, HJ x
+river 9d: SB x, UTG2 b 14000, HJ c, SB c   # SB call shown only after the hand: pot 57,000, ST +39,000
+pots: 6000 / 15000 / 15000
+
+hand: kpc-s5g3-h066
+source: KPC LIVE S5 Game 3 High Roller Invitational, 3:44:48, https://www.youtube.com/watch?v=ET8KHFoeei4&t=13488
+blinds: 200/400
+straddle: UTG 1000
+players: SB=WIKTOR 844.2k, BB=JEFF 286.4k, UTG=JUNGLEMAN 341k, UTG1=TAN_XUAN 1.3m, UTG2=AARON 818k, HJ=ST 705k, CO=A_BAO 563k, BTN=COLES 505k
+cards: HJ QhJh, BTN AhAd, UTG2 Jc4c, SB KsQs, BB KhTs
+preflop: UTG1 f, UTG2 c, HJ r 7000, CO f, BTN r 32000, SB f, BB f, UTG f, UTG2 f, HJ c   # UTG1/UTG/UTG2 folds not shown on screen
+flop 7c3cJs: HJ x, BTN x   # one CHECK label shown; pot unchanged
+turn Qd: HJ b 62000, BTN c
+river Kd: HJ b 138000, BTN c   # call shown one frame after the log ends: COLES "CALL 138,000", pot 466,600, ST +234,600
+pots: 66600 / 66600 / 190600
+
+hand: kpc-s5g3-h068
+source: KPC LIVE S5 Game 3 High Roller Invitational, 3:53:24, https://www.youtube.com/watch?v=ET8KHFoeei4&t=14004
+blinds: 200/400
+straddle: UTG 1000
+players: SB=JUNGLEMAN 292k, BB=TAN_XUAN 1.3m, UTG=AARON 885k, UTG1=ST 939k, UTG2=A_BAO 563k, HJ=COLES 273k, CO=WIKTOR 826k, BTN=JEFF 286k
+cards: BB As5c, UTG Th5h, BTN 4h3h, SB Ac2d, UTG2 JsTc, CO QdJc
+preflop: UTG1 f, UTG2 c, HJ f, CO c, BTN c, SB c, BB c, UTG x   # UTG1/HJ folds not shown on screen
+flop TdAh4c: SB x, BB x, UTG x, UTG2 x, CO x, BTN x
+turn 5s: SB b 4000, BB r 22000, UTG c, UTG2 f, CO f, BTN c, SB f
+river 9d: BB b 34000, UTG c, BTN f   # BTN fold not shown on screen: final pot 144,000, TAN XUAN +87,000
+pots: 6000 / 6000 / 76000
+
+hand: kpc-s5g3-h069
+source: KPC LIVE S5 Game 3 High Roller Invitational, 3:57:04, https://www.youtube.com/watch?v=ET8KHFoeei4&t=14224
+blinds: 200/400
+straddle: UTG 1000
+players: SB=TAN_XUAN 1.4m, BB=AARON 828.4k, UTG=ST 939k, UTG1=A_BAO 562k, UTG2=COLES 273k, HJ=WIKTOR 825k, CO=JEFF 263k, BTN=JUNGLEMAN 287k
+cards: BB QsJh, UTG2 AcTd, CO Ad4c
+preflop: UTG1 f, UTG2 c, HJ f, CO c, BTN c, SB f, BB c, UTG x   # HJ/SB folds not shown on screen
+flop 9sTc4d: BB x, UTG x, UTG2 b 4000, CO f, BTN c, BB r 20000, UTG f, UTG2 c, BTN f   # CO/UTG/BTN folds not shown on screen
+turn 6h: BB x, UTG2 b 33000, BB c
+river Kc: BB b 300000, UTG2 f   # BET 300,000 (COLES had 219K behind)
+pots: 5200 / 49200 / 115200
+
+hand: kpc-s5g3-h073
+source: KPC LIVE S5 Game 3 High Roller Invitational, 4:13:56, https://www.youtube.com/watch?v=ET8KHFoeei4&t=15236   # NOT flagged river_bet in hands.tsv (no log, no evidence frames); see the note at the end of the file
+blinds: 200/400
+straddle: UTG 1000
+players: SB=COLES 216.2k, BB=WIKTOR 823.4k, UTG=JEFF 260k, UTG1=JUNGLEMAN 270k, UTG2=TAN_XUAN 1.4m, HJ=AARON 901k, CO=ST 949k, BTN=A_BAO 560k
+cards: SB Ah2d, UTG1 Kc5d
+preflop: UTG1 c, UTG2 c, HJ f, CO c, BTN c, SB r 23000, BB f, UTG f, UTG1 c, UTG2 f, CO f, BTN f   # BB/UTG/UTG2/CO/BTN folds not shown on screen
+flop Qc4cTd: SB b 20000, UTG1 c
+turn Th: SB x, UTG1 x   # UTG1 check not shown on screen; pot unchanged
+river Ad: SB b 25000, UTG1 c   # call shown after the board cleared: JUNGLEMAN "CALL 25,000", pot 140,400, COLES +72,400
+pots: 50400 / 90400 / 90400
+
+# ---------------------------------------------------------------------------------------------------------------
+# Candidates left out: none. All 18 hands flagged river_bet=1 in hands.tsv are typed above.
+# No false positives ("no river bet"): in every candidate the pot grew on the river after the fifth board card.
+# The one ALL IN label (h026 JUNGLEMAN 113,100) is a new river bet (pot 145,600 -> 258,700).
+# No candidate log started mid-hand: every one begins at the starting pot (600 / 1,400 / 1,600 / 3,600).
+# Hands where the log needed help from the frames:
+#   h005: hands.tsv river_actions is empty and there is no _b frame. COLES never got a BET label: the pot jumps
+#         4,800 -> 21,800 one frame before A BAO's FOLD and COLES +3,200 (= 4,800 - his 1,600). Bet typed as 17,000.
+#   h004, h044, h066: the call of the river bet is not in the log; it shows one frame after the log ends with the
+#         board already cleared (h004 COLES CALL 34,000, pot 89,000; h044 WIKTOR CALL 25,000, pot 75,600;
+#         h066 COLES CALL 138,000, pot 466,600) and in the winner's + result.
+#   h062: river checked by ST, JEFF BET 14,000, JUNGLEMAN CALL 14,000 (pot 43,000). ST's overcall has no label: the
+#         frames after the hand show pot 57,000 and ST +39,000 (= 57,000 - his 18,000), so he called and won.
+#   h068: JEFF (button) was still in on the river behind TAN XUAN's bet and AARON's call. No label for him; the
+#         final pot 144,000 and TAN XUAN +87,000 mean he folded.
+#   h049: A BAO's hole cards were hidden ("? ?") all hand and shown when it ended (frames f_005353, f_005354:
+#         Th Tc, +118,200).
+#   h030, h039, h042, h043, h047, h057: only some of the preflop folds were shown; the rest follow from the pot.
+#   h069: the graphics gave JUNGLEMAN (button) 4h 3h, the same two cards JEFF (button) had one hand earlier in h068.
+#         Possibly a stale read, so JUNGLEMAN's cards are not typed in h069; he folded on the flop either way.
+# ADDED HAND h073 (4:13:56 - 4:19:14, the last hand of the stream), river_bet=0 and max_board=3 in hands.tsv, so it
+#   has no log and no evidence frames. The indexer counted three board cards for most of the hand although the
+#   strip shows four at 4:16:32 (f_007697) and five from 4:16:50 (frames f_007706, f_007724, f_007760: Qc 4c Td Th Ad).
+#   COLES "BET 25,000" at 4:17:26 (pot 90,400 -> 115,400), JUNGLEMAN "CALL 25,000", pot 140,400, COLES +72,400 at
+#   4:19:04. Typed from index.jsonl and the frames. It is a real river bet (called), so it is included; delete the
+#   block if the set must be exactly the flagged hands. Found while comparing river pots of the unflagged hands
+#   (text in the fifth board slot + pot change afterwards); that comparison showed no other river bet, but it
+#   depends on the text recognition of the fifth card and is not a full review of the 56 unflagged hands.

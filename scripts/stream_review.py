@@ -1,0 +1,160 @@
+"""Build the page a person uses to check the stream hands against the video.
+
+    python scripts/stream_review.py            # writes test_data/streams/review.html
+
+One row per river bet: the evidence frame (hole cards, board, bet as the
+broadcast showed them) next to what was typed, with a link to the moment in the
+video.  Ticks and notes are kept in the browser; "Copy report" lists them.
+"""
+from __future__ import annotations
+
+import html
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from riverbluff.handstrength import hand_strength  # noqa: E402
+from riverbluff.handtext import parse_text  # noqa: E402
+from riverbluff.phh import validate_with_pokerkit  # noqa: E402
+from riverbluff.replay import replay  # noqa: E402
+
+STREAMS = ROOT / "test_data" / "streams"
+SUIT = {"s": "♠", "h": "♥", "d": "♦", "c": "♣"}
+
+
+def pretty(cards: str) -> str:
+    out = []
+    for i in range(0, len(cards), 2):
+        r, s = cards[i], cards[i + 1]
+        cls = "red" if s in "hd" else "blk"
+        out.append(f'<span class="card {cls}">{"10" if r == "T" else r}{SUIT.get(s, s)}</span>')
+    return "".join(out)
+
+
+def blocks(text: str) -> dict[str, str]:
+    """hand id -> the typed lines of that hand."""
+    out, cur, name = {}, [], None
+    for line in text.splitlines():
+        if line.lower().startswith("hand:"):
+            if name:
+                out[name] = "\n".join(cur).strip()
+            name, cur = line.split(":", 1)[1].strip(), []
+        if name and not line.startswith("#"):
+            cur.append(line)
+    if name:
+        out[name] = "\n".join(cur).strip()
+    return out
+
+
+def main() -> None:
+    rows = []
+    for path in sorted(STREAMS.glob("*.txt")):
+        text = path.read_text(encoding="utf-8")
+        vid = re.search(r"watch\?v=([\w-]{11})", text)
+        typed = blocks(text)
+        hands, _ = parse_text(text)
+        for h in hands:
+            if validate_with_pokerkit(h):
+                continue
+            num = re.search(r"(h\d{3})$", h["id"])
+            img_rel = None
+            if vid and num:
+                folder = ROOT / "data" / "interim" / "streams" / vid.group(1) / "hands"
+                src = next((folder / f"{num.group(1)}_{tag}.jpg" for tag in "bca"
+                            if (folder / f"{num.group(1)}_{tag}.jpg").exists()), folder / "none")
+                if src.exists():
+                    dst = STREAMS / "evidence" / path.stem / f"{num.group(1)}.jpg"
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    if not dst.exists():
+                        im = Image.open(src)
+                        im.thumbnail((1000, 1000))
+                        im.save(dst, quality=80)
+                    img_rel = dst.relative_to(STREAMS).as_posix()
+            link = re.search(r"https?://\S+", h.get("source_note", ""))
+            for k, e in enumerate(replay(h).events):
+                who = h["labels"][e["seat"]]
+                name = h["players"][e["seat"]]
+                known = bool(e["hole"]) and "?" not in e["hole"]
+                hs = hand_strength(e["hole"], e["board"])[0] if known else None
+                rows.append({
+                    "key": f"{h['id']}#{k}", "id": h["id"], "file": path.name, "img": img_rel,
+                    "link": link.group(0) if link else "", "typed": typed.get(h["id"], ""),
+                    "who": f"{who} ({name})" if name != who else who,
+                    "cards": pretty(e["hole"]) if known else "<b>cards missing</b>",
+                    "board": pretty(e["board"]),
+                    "bet": f"{e['added_bb'] * e['bb']:,.0f} into {e['pot_before_bb'] * e['bb']:,.0f}",
+                    "hs": "" if hs is None else f"{hs:.2f}",
+                    "label": "" if hs is None else ("bluff" if hs < 0.5 else "not a bluff"),
+                })
+    body = []
+    for r in rows:
+        img = f'<a href="{r["img"]}" target="_blank"><img loading="lazy" src="{r["img"]}"></a>' if r["img"] else \
+            '<div class="noimg">no evidence frame on this computer</div>'
+        vlink = f'<a href="{html.escape(r["link"])}" target="_blank">open the video at this hand</a>' if r["link"] else ""
+        body.append(f'''<section data-key="{html.escape(r["key"])}">
+<div class="pic">{img}</div>
+<div class="info">
+<h2>{html.escape(r["id"])} <small>{html.escape(r["file"])}</small></h2>
+<p class="claim"><b>{html.escape(r["who"])}</b> bets {r["bet"]} holding {r["cards"]} on {r["board"]}</p>
+<p class="hs">hand strength {r["hs"]} &rarr; <b>{r["label"]}</b> (at HS &lt; 0.5) &nbsp; {vlink}</p>
+<pre>{html.escape(r["typed"])}</pre>
+<div class="check">
+<label><input type="radio" name="{html.escape(r["key"])}" value="ok"> matches the video</label>
+<label><input type="radio" name="{html.escape(r["key"])}" value="wrong"> something is wrong</label>
+<input type="text" placeholder="what is wrong / who checked" class="note">
+</div></div></section>''')
+    page = f'''<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream hands to check</title>
+<style>
+:root{{color-scheme:light dark;--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--line:#e1e0d9;--ok:#1baf7a;--bad:#e34948;--panel:#f4f3ee}}
+@media(prefers-color-scheme:dark){{:root{{--bg:#151514;--ink:#f2f1ec;--ink2:#b3b1a8;--line:#33322e;--panel:#1f1e1c}}}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif}}
+header{{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;z-index:2}}
+header h1{{font-size:17px;margin:0}} header span{{color:var(--ink2)}}
+button{{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}}
+main{{max-width:1500px;margin:0 auto;padding:8px 24px 60px}}
+.how{{color:var(--ink2);max-width:75ch}}
+section{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}}
+@media(max-width:900px){{section{{grid-template-columns:1fr}}}}
+section.ok{{border-left:4px solid var(--ok);padding-left:16px}} section.wrong{{border-left:4px solid var(--bad);padding-left:16px}}
+img{{width:100%;border-radius:6px;display:block}} .noimg{{padding:40px;background:var(--panel);border-radius:6px;color:var(--ink2)}}
+h2{{font-size:16px;margin:0 0 6px}} h2 small{{font-weight:400;color:var(--ink2)}}
+.claim{{font-size:17px;margin:6px 0}} .hs{{margin:4px 0 10px;color:var(--ink2)}}
+.card{{display:inline-block;background:#fff;color:#111;border:1px solid #c3c2b7;border-radius:4px;padding:0 5px;margin:0 2px;font-weight:600}}
+.card.red{{color:#c8102e}}
+pre{{background:var(--panel);padding:12px;border-radius:6px;overflow-x:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}}
+.check{{display:flex;gap:16px;flex-wrap:wrap;align-items:center}} .note{{flex:1;min-width:220px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}}
+</style>
+<header><h1>Stream hands to check</h1><span id="count"></span><button id="copy">Copy report</button></header>
+<main>
+<p class="how">Each row is one river bet read from the broadcast graphics. Compare the picture (and, if in doubt, the video)
+with the line in large type: the right player, their two hole cards, the five board cards, and the bet size.
+Tick one of the two options. Ticks and notes stay in this browser; "Copy report" puts them on the clipboard so they can be
+pasted into the team chat or saved.</p>
+{"".join(body)}
+</main>
+<script>
+const K="riverbluff-review";const st=JSON.parse(localStorage.getItem(K)||"{{}}");
+const secs=[...document.querySelectorAll("section")];
+function paint(){{let ok=0,bad=0;secs.forEach(s=>{{const v=st[s.dataset.key]||{{}};s.className=v.state||"";
+ if(v.state==="ok")ok++;if(v.state==="wrong")bad++;}});
+ document.getElementById("count").textContent=`${{secs.length}} river bets · ${{ok}} confirmed · ${{bad}} flagged · ${{secs.length-ok-bad}} to check`;}}
+secs.forEach(s=>{{const k=s.dataset.key,v=st[k]||{{}};
+ s.querySelectorAll("input[type=radio]").forEach(r=>{{r.checked=v.state===r.value;r.onchange=()=>{{st[k]={{...(st[k]||{{}}),state:r.value}};localStorage.setItem(K,JSON.stringify(st));paint();}};}});
+ const n=s.querySelector(".note");n.value=v.note||"";n.oninput=()=>{{st[k]={{...(st[k]||{{}}),note:n.value}};localStorage.setItem(K,JSON.stringify(st));}};}});
+document.getElementById("copy").onclick=()=>{{const lines=secs.map(s=>{{const v=st[s.dataset.key]||{{}};return `${{s.dataset.key}}\\t${{v.state||"unchecked"}}\\t${{v.note||""}}`;}});
+ navigator.clipboard.writeText(lines.join("\\n"));document.getElementById("copy").textContent="Copied";}};
+paint();
+</script></html>'''
+    out = STREAMS / "review.html"
+    out.write_text(page, encoding="utf-8")
+    print(f"{len(rows)} river bets -> {out}")
+
+
+if __name__ == "__main__":
+    main()

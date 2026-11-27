@@ -17,6 +17,8 @@ Rules
   * preflop only: players you skip are folded for you.  Postflop every action
     must be written.
   * amounts accept k / m suffixes (1.2k, 3m) and commas.
+  * optional `pots: 3200 / 15200 / 55200`: the pot shown on screen when the flop,
+    turn and river were dealt ("?" to skip one); checked against the actions.
 
 See test_data/README.md for the full guide.
 """
@@ -27,7 +29,8 @@ import warnings
 
 from .phh import dump_hand
 
-_KEYS = ("hand", "source", "blinds", "ante", "straddle", "players", "cards", "preflop", "flop", "turn", "river")
+_KEYS = ("hand", "source", "blinds", "ante", "straddle", "players", "cards", "preflop", "flop", "turn", "river",
+         "pots")
 _CARD = re.compile(r"(10|[2-9TJQKA])\s*([cdhs♠♥♦♣])", re.I)
 _SUIT = {"♠": "s", "♥": "h", "♦": "d", "♣": "c"}
 _VERBS = {"f": "f", "fold": "f", "folds": "f", "x": "x", "check": "x", "checks": "x", "k": "x",
@@ -196,6 +199,8 @@ def _build(b: dict) -> dict:
         actions.append(f"d db {c}")
         actions += [_fmt_action(t) for t in tokens(street)]
     h["actions"] = actions
+    if b.get("pots"):
+        h["shown_pots"] = [None if x.strip() in ("?", "") else _amount(x) for x in b["pots"].split("/")]
     seen = "".join(a.split()[-1] for a in actions if a.startswith("d d") and "?" not in a)
     cards = [seen[i : i + 2] for i in range(0, len(seen), 2)]
     if len(set(cards)) != len(cards):
@@ -248,3 +253,23 @@ def _preflop_with_folds(h: dict, typed: list[tuple], labels: list[str]) -> list[
             out.append(action)
         fold_until(None)
     return out
+
+
+def check_pots(h: dict) -> str | None:
+    """Compare the optional `pots: flop / turn / river` line (the pot the broadcast
+    showed when each street was dealt) with the pot the typed actions produce.
+    Catches a missed call or a misread amount.  Returns a message or None."""
+    shown = h.get("shown_pots")
+    if not shown:
+        return None
+    from .replay import replay
+    events = replay(h).events
+    if not events:
+        return None
+    e, bb = events[0], h["min_bet"]
+    for street, key, want in zip(("flop", "turn", "river"), ("pot_flop_bb", "pot_turn_bb", "pot_river_start_bb"),
+                                 shown):
+        got = e[key] * bb
+        if want is not None and abs(got - want) > max(bb, 0.01 * want):
+            return f"pot at the {street} is {got:,.0f} from the typed actions but the stream showed {want:,.0f}"
+    return None

@@ -111,6 +111,30 @@ hand before adding it to the set (the bettor's cards are not needed for this):
 python scripts/predict.py test_data/examples/stream_format_example.txt
 ```
 
+### Reading whole streams from the broadcast graphics (KPC LIVE)
+
+Typing every hand by hand is slow, so for streams with clean graphics the hands are prepared by script and
+then checked by a person. This is how the `kpc_*.txt` files were made:
+
+```bash
+yt-dlp -f "bv*[height<=1080][ext=mp4]" -o "data/raw/streams/kpc/%(id)s.%(ext)s" <video url>
+python scripts/stream_index.py data/raw/streams/kpc/<id>.mp4     # a frame every 2 s + text recognition (macOS)
+python scripts/stream_hands.py data/interim/streams/<id> --url <video url>   # hands, logs, evidence frames
+```
+
+For each hand with a bet or raise on the river this writes a log of what the graphics said (players, stacks,
+actions, pot) and frames showing the hole cards and board. The hand is then typed from the log and frames
+following [`streams/TRANSCRIBING.md`](streams/TRANSCRIBING.md) (this step was done with an AI assistant) and
+must pass `scripts/stream_check.py`: legal in pokerkit, no card used twice, and the pot at the flop, turn and
+river equal to the pot the broadcast showed (the `pots:` line).
+
+Selection rule: **every** river-bet hand of a full official stream, in order; nothing is picked. A hand is
+left out only when it cannot be reconstructed, and each such hand is listed at the end of its file.
+
+**A person still has to check every hand** against the video (each `source:` line has a timestamp link):
+the river bettor, their two cards, the board and the bet size. `python scripts/stream_review.py` builds
+`test_data/streams/review.html`, one row per hand with the evidence frame next to the typed hand.
+
 ## How many examples are enough
 
 More than the 150–200 in the proposal, if time allows. With a quarter of the bets being bluffs, the 95%
@@ -142,5 +166,8 @@ These are worth mentioning in the final report, whatever the results are:
 - Our games and streamed games are a different player pool from 2009 online cash games. On the Pluribus
   hands (2019 professionals and an AI), models trained on the online logs lost most of their edge; see
   `reports/RESULTS.md`.
+- The KPC LIVE games are 8-handed high-stakes games with a "squid" side game (players who have not won a
+  pot yet owe a penalty), frequent straddles and many limped multi-way pots. That changes who bets the river
+  and why, compared with ordinary online cash games.
 - Player-history features exist only for the PokerNow games, where they are computed from earlier hands in
   the logs. Streamed hands are scored without them.

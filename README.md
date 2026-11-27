@@ -14,8 +14,9 @@ also evaluated.
 | Proposal experiments on held-out public data (model comparison, player history, adding Pluribus, bluff threshold, feature groups) | done, see `reports/RESULTS.md` |
 | Final models saved for the test set | done, in `models/` |
 | Tools to collect and check the test set (PokerNow logs, typed stream hands) | done, see `test_data/README.md` |
-| **Test set: 150–200 river bets from our own games and from streams** | **to do (people)** |
-| Final scoring on the test set | one command once the test set exists |
+| Test set, source 2 (streams): river bets read from full KPC LIVE cash-game streams | typed and machine-checked, see `test_data/streams/`; **each hand still needs a person's check against the video** (`test_data/streams/review.html`) |
+| **Test set, source 1: our own PokerNow games** | **to do (people)** |
+| Final scoring on the test set | one command; rerun after the hands are checked |
 | Final report / presentation | to do (people), from `reports/` |
 
 ## Development results in brief
@@ -69,9 +70,10 @@ src/riverbluff/
   models.py        baselines and model factories
   metrics.py       ROC-AUC, PR-AUC, calibration, bootstrap intervals
   pokernow.py      PokerNow log -> hands
-  handtext.py      typed stream-hand notation -> hands
+  handtext.py      typed stream-hand notation -> hands (+ check against on-screen pots)
   reporting.py     figures and tables
-scripts/           numbered pipeline steps, predict.py, validate_replay.py
+scripts/           numbered pipeline steps, predict.py, validate_replay.py,
+                   stream_*.py (index a stream video, prepare hands, check, audit, review page)
 tests/             unit tests
 test_data/         the hand-collected test set and its guide
 reports/           results (generated)
@@ -124,11 +126,14 @@ These were decided while building and are easy to change if the team prefers oth
 
 ## What still needs people
 
-1. **Collect the test set**, following [`test_data/README.md`](test_data/README.md): PokerNow sessions with
-   friends where river bettors show their cards, and river bets typed in from streamed cash games.
-2. Run steps 05 and 06, then write the final report in your own words from `reports/RESULTS.md` and
+1. **Check the stream hands**: open `test_data/streams/review.html` and compare every river bet with its
+   frame and the video. They were read from the broadcast graphics with an AI assistant and pass the
+   automatic checks, but nobody has looked at them yet.
+2. **Play the PokerNow sessions** (source 1), following [`test_data/README.md`](test_data/README.md), with
+   river bettors showing their cards.
+3. Run steps 05 and 06, then write the final report in your own words from `reports/RESULTS.md` and
    `reports/TEST_RESULTS.md`.
-3. Decide whether the choices above stand.
+4. Decide whether the choices above stand.
 
 Data: [uoftcprg/phh-dataset](https://github.com/uoftcprg/phh-dataset) (HandHQ and Pluribus hands in PHH
 format). Libraries: pokerkit, phevaluator, scikit-learn, LightGBM, XGBoost.

@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 from riverbluff.extract import STAT_DTYPE, hand_rows
-from riverbluff.handtext import _cards, parse_text
+from riverbluff.handtext import _cards, check_pots, parse_text
 from riverbluff.history import prior_stats
 from riverbluff.phh import dump_hand, validate_with_pokerkit
 from riverbluff.pokernow import parse_log
@@ -121,6 +121,10 @@ def main():
             err = validate_with_pokerkit(h)
             if err:
                 problems.append(f"{ref}: {_readable(err, h['labels'])}")
+                continue
+            err = check_pots(h)
+            if err:
+                problems.append(f"{ref}: {err}")
                 continue
             uid += 1
             used += 1

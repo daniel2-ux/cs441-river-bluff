@@ -1,0 +1,98 @@
+# KPC LIVE Season 7 Game 4 ($200/$400 NLH, "squid" side game), official full stream
+# https://www.youtube.com/watch?v=TMVC4FZk8Vk
+# Every hand of the stream in which a player bet or raised on the river (8 of 62 hands), in order.
+# Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
+# STATUS: machine-read, waiting for a person to check each hand against the video.
+# Stacks marked ? were not shown. Folds after the river bet that the graphics did not show are marked.
+
+hand: kpc-s7g4-h003
+source: KPC LIVE S7 Game 4, 0:34:32, https://www.youtube.com/watch?v=TMVC4FZk8Vk&t=2072
+blinds: 200/400
+players: SB=PETER 298.8k, BB=JEFF 199.2k, UTG=XIAO_YU 193k, UTG1=ELTON 193k, LJ=ZXY 194.2k, HJ=TAN_XUAN 716.2k, CO=WANG_YE 599.8k, BTN=ST_WANG 305.8k
+cards: UTG1 7c8h, SB 8c9d, BB TdKs, UTG 4h2h, LJ 7s6s, HJ 8s7h, CO 4s3d, BTN 9hTc
+preflop: UTG c, UTG1 c, LJ c, HJ c, CO c, BTN c, SB c, BB x
+flop KcAd5d: SB x, BB x, UTG x, UTG1 x, LJ x, HJ x, CO x, BTN x
+turn 4c: SB x, BB x, UTG x, UTG1 x, LJ x, HJ x, CO x, BTN x
+river Jh: SB x, BB x, UTG x, UTG1 b 3000, LJ f, HJ f, CO f, BTN f, SB f, BB c, UTG f   # LJ/HJ/CO/UTG folds not shown on screen
+pots: 3200 / 3200 / 3200
+
+hand: kpc-s7g4-h004
+source: KPC LIVE S7 Game 4, 0:37:12, https://www.youtube.com/watch?v=TMVC4FZk8Vk&t=2232
+blinds: 200/400
+straddle: UTG 800
+players: SB=JEFF 205k, BB=XIAO_YU 192.6k, UTG=ELTON 189.6k, UTG1=ZXY 193.8k, LJ=TAN_XUAN 715.8k, HJ=WANG_YE 599.4k, CO=ST_WANG 305.4k, BTN=PETER 298.4k
+cards: LJ AdQh, UTG Jh9h
+preflop: UTG1 f, LJ c, HJ c, CO c, BTN c, SB c, BB c, UTG r 12800, LJ r 40000, HJ f, CO f, BTN f, SB f, BB f, UTG c
+flop 2c3hTs: UTG x, LJ x
+turn 6s: UTG x, LJ x
+river 3d: UTG x, LJ b 80000, UTG f
+pots: 84000 / 84000 / 84000
+
+hand: kpc-s7g4-h017
+source: KPC LIVE S7 Game 4, 1:15:26, https://www.youtube.com/watch?v=TMVC4FZk8Vk&t=4526
+blinds: 200/400
+players: SB=TAN_XUAN 1.2m, BB=WANG_YE 1.1m, UTG=ST_WANG ?, UTG1=PETER 430.6k, LJ=JEFF 203.8k, HJ=XIAO_YU 116.6k, CO=ELTON 145.8k, BTN=ZXY 202.4k
+cards: HJ 9sAc, SB 9cAd
+preflop: UTG f, UTG1 f, LJ r 4000, HJ c, CO f, BTN f, SB c, BB c
+flop JcTs8h: SB x, BB x, LJ x, HJ b 9000, SB c, BB f, LJ c
+turn Qh: SB x, LJ x, HJ b 25000, SB c, LJ f
+river Qs: SB x, HJ b 78600, SB c
+pots: 16000 / 43000 / 93000
+
+hand: kpc-s7g4-h018
+source: KPC LIVE S7 Game 4, 1:19:56, https://www.youtube.com/watch?v=TMVC4FZk8Vk&t=4796
+blinds: 200/400
+players: SB=WANG_YE 1.1m, BB=ST_WANG 398.2k, UTG=PETER 430.6k, UTG1=JEFF 190.8k, LJ=XIAO_YU 125.1k, HJ=ELTON 145.8k, CO=ZXY 202.4k, BTN=TAN_XUAN 1.2m
+cards: SB Td8d, BTN 7d9s
+preflop: UTG f, UTG1 f, LJ c, HJ c, CO c, BTN c, SB c, BB r 10000, LJ f, HJ c, CO c, BTN c, SB c
+flop 4h8s3d: SB x, BB x, HJ x, CO x, BTN b 25000, SB c, BB f, HJ f, CO f
+turn Ah: SB x, BTN x
+river Qd: SB b 52000, BTN f
+pots: 50400 / 100400 / 100400
+
+hand: kpc-s7g4-h030
+source: KPC LIVE S7 Game 4, 1:50:04, https://www.youtube.com/watch?v=TMVC4FZk8Vk&t=6604
+blinds: 200/400
+straddle: UTG 800
+players: SB=PETER 398.8k, BB=JEFF 207k, UTG=XIAO_YU 189.9k, UTG1=ELTON 437.8k, LJ=ZXY 232k, HJ=TAN_XUAN ?, CO=WANG_YE 1m, BTN=ST_WANG 455.6k
+cards: LJ 9dJs, SB 9c8d
+preflop: UTG1 c, LJ c, HJ f, CO f, BTN c, SB c, BB c, UTG x
+flop 7sTd2h: SB b 5000, BB f, UTG f, UTG1 f, LJ c, BTN f
+turn 6s: SB x, LJ b 11000, SB r 41000, LJ c
+river Th: SB x, LJ b 185200, SB c
+pots: 4800 / 14800 / 96800
+
+hand: kpc-s7g4-h041
+source: KPC LIVE S7 Game 4, 2:22:50, https://www.youtube.com/watch?v=TMVC4FZk8Vk&t=8570
+blinds: 200/400
+players: SB=ELTON 405.4k, BB=ZXY ?, UTG=TAN_XUAN 1m, UTG1=WANG_YE ?, LJ=ST_WANG 419.4k, HJ=PETER 602.6k, CO=JEFF ?, BTN=XIAO_YU 236.7k
+cards: LJ 9h8h, HJ 4dKs
+preflop: UTG c, UTG1 f, LJ c, HJ r 8000, CO f, BTN f, SB f, BB f, UTG f, LJ c
+flop 3hAd2h: LJ x, HJ b 8000, LJ c
+turn 7h: LJ x, HJ x
+river Qd: LJ b 26000, HJ f
+pots: 17000 / 33000 / 33000
+
+hand: kpc-s7g4-h056
+source: KPC LIVE S7 Game 4, 3:00:44, https://www.youtube.com/watch?v=TMVC4FZk8Vk&t=10844
+blinds: 200/400
+straddle: UTG 800
+players: SB=PETER ?, BB=JEFF ?, UTG=XIAO_YU 308.5k, UTG1=ELTON 466.8k, LJ=ZXY 316.8k, HJ=TAN_XUAN 949.3k, CO=WANG_YE ?, BTN=ST_WANG ?
+cards: HJ QsKd, LJ Ad9d
+preflop: UTG1 f, LJ r 5000, HJ r 22000, CO f, BTN f, SB f, BB f, UTG f, LJ c
+flop 9c3h3s: LJ x, HJ b 20000, LJ c
+turn 6d: LJ x, HJ b 44000, LJ c
+river Js: LJ x, HJ b 180000, LJ c
+pots: 45400 / 85400 / 173400
+
+hand: kpc-s7g4-h061
+source: KPC LIVE S7 Game 4, 3:22:22, https://www.youtube.com/watch?v=TMVC4FZk8Vk&t=12142
+blinds: 200/400
+straddle: UTG 800
+players: SB=ZXY 583.8k, BB=TAN_XUAN 794.1k, UTG=WANG_YE 1.1m, UTG1=ST_WANG 418.2k, LJ=PETER ?, HJ=JEFF 959.2k, CO=XIAO_YU ?, BTN=ELTON 285.3k
+cards: SB 7s7c, BTN QcKh
+preflop: UTG1 c, LJ f, HJ f, CO f, BTN r 8000, SB c, BB f, UTG f, UTG1 f
+flop Kc8c7d: SB x, BTN b 8000, SB r 21000, BTN c
+turn 3c: SB b 30000, BTN c
+river 6h: SB b 70000, BTN f
+pots: 18000 / 60000 / 120000

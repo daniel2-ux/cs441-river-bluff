@@ -1,0 +1,331 @@
+# KPC LIVE Season 5 "Special High Roller Invitational" ($200/$400 NLH, "squid" side game), official full stream
+# https://www.youtube.com/watch?v=PifXACPCJoA
+# Every hand of the stream in which a player bet or raised on the river, in order: the 23 hands flagged river_bet=1
+# among the 83 indexed hands, plus h053, a river bet the indexer missed (see the note at the end of the file).
+# Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
+# STATUS: machine-read, waiting for a person to check each hand against the video.
+# Stacks marked ? were not shown. Folds after the river bet that the graphics did not show are marked.
+# Older graphics: no hand-rank captions, so stream_audit.py cannot check the cards. The river bettor's hole cards
+# and all five board cards of every hand were read from at least two different frames; other players' cards are
+# typed where the graphics showed them (most of them read from one frame only).
+# Blinds are 200/400 (bottom bar). Starting pot 600 = no straddle (h003, h028, h030, h039, h041, h057, h062, h077);
+# 1,600 = UTG straddle of 1,000 (h006, h035, h044, h045, h052, h053, h054, h060, h061, h081; a limp reads "CALL 1,000",
+# in h044 nobody limped and the 1,000 follows from the pot alone);
+# 1,400 = UTG straddle of 800 (h023, h040, h050, h064, h067; a limp reads "CALL 800", h067 straddler "CALL 7,200" of 8,000);
+# 3,000 = UTG 800 and UTG1 1,600 (h031, labels UG|S and +1|S). Every straddler was on screen with the UG|S label.
+# The table was 8-handed in all 24 hands. This broadcast labels the eight seats UG, +1, +2, HJ, CO, D, SB, BB:
+# the third seat reads "+2" (typed UTG2, where the newer graphics say LJ), there is no LJ label, "D" is the button.
+# Seating, clockwise: TAN_XUAN, BRYN, ST, AARON, DWAN, WIKTOR, ELTON, WANG_YE (unchanged all session).
+# Stack labels are rounded to 1K (1.4M above a million); stacks typed to the chip (h044 DWAN, h052 ST/WIKTOR,
+# h054 WIKTOR, h061 BRYN, h064 DWAN) come from an all-in amount or a 77.8K label. Stacks do not always carry over
+# from one hand to the next (e.g. AARON 638,500 on the 1:50:30 chip-count screen, 631K in h031 right after;
+# BRYN 77.8K after h061, 177K in h064): money moves off-screen between hands, presumably squid payments and re-buys.
+
+hand: kpc-s5g1-h003
+source: KPC LIVE S5 High Roller Invitational, 0:33:24, https://www.youtube.com/watch?v=PifXACPCJoA&t=2004
+blinds: 200/400
+players: SB=ELTON 499.2k, BB=WANG_YE 498.4k, UTG=TAN_XUAN 490k, UTG1=BRYN ?, UTG2=ST 300k, HJ=AARON 407k, CO=DWAN 206k, BTN=WIKTOR 499k
+cards: HJ Js3s, BTN Qd4d, UTG Kd4h, UTG2 QcJd, SB Tc7d, BB Ah9c
+preflop: UTG c, UTG1 f, UTG2 c, HJ c, CO f, BTN c, SB c, BB x
+flop QsQhTs: SB x, BB x, UTG x, UTG2 b 2000, HJ c, BTN c, SB f, BB f, UTG f   # SB/BB/UTG folds not shown on screen
+turn 6s: UTG2 x, HJ b 10000, BTN c, UTG2 c
+river 4c: UTG2 x, HJ b 26000, BTN r 156600, UTG2 f, HJ f
+pots: 2400 / 8400 / 38400
+
+hand: kpc-s5g1-h006
+source: KPC LIVE S5 High Roller Invitational, 0:43:26, https://www.youtube.com/watch?v=PifXACPCJoA&t=2606
+blinds: 200/400
+straddle: UTG 1000
+players: SB=BRYN 199.2k, BB=ST 280.4k, UTG=AARON 359k, UTG1=DWAN 291k, UTG2=WIKTOR 551k, HJ=ELTON 427k, CO=WANG_YE 509k, BTN=TAN_XUAN 482k
+cards: UTG 9d5c, UTG2 AdQd, UTG1 Jd9h, BTN Jc8c, SB Qs4h, BB 9c4s
+preflop: UTG1 c, UTG2 r 3000, HJ f, CO f, BTN c, SB f, BB f, UTG c, UTG1 c
+flop 3dAc2d: UTG x, UTG1 x, UTG2 b 1200, BTN f, UTG r 7200, UTG1 f, UTG2 c
+turn 5d: UTG b 10000, UTG2 c
+river Kd: UTG b 20000, UTG2 r 80000, UTG f
+pots: 12600 / 27000 / 47000
+
+hand: kpc-s5g1-h023
+source: KPC LIVE S5 High Roller Invitational, 1:31:14, https://www.youtube.com/watch?v=PifXACPCJoA&t=5474
+blinds: 200/400
+straddle: UTG 800
+players: SB=ST 558.2k, BB=AARON 280.4k, UTG=DWAN 241.8k, UTG1=WIKTOR 638k, UTG2=ELTON 592k, HJ=WANG_YE 1.4m, CO=TAN_XUAN 1.7m, BTN=BRYN 107k
+cards: UTG Qh9d, UTG1 Th8s
+preflop: UTG1 c, UTG2 f, HJ f, CO f, BTN f, SB f, BB c, UTG r 10000, UTG1 c, BB f
+flop Kh4h6h: UTG b 11000, UTG1 c
+turn Ts: UTG b 32000, UTG1 c
+river 7s: UTG b 72000, UTG1 c   # call shown only as the pot (251,000) and WIKTOR's stack after the hand
+pots: 21000 / 43000 / 107000
+
+hand: kpc-s5g1-h028
+source: KPC LIVE S5 High Roller Invitational, 1:42:08, https://www.youtube.com/watch?v=PifXACPCJoA&t=6128   # log h028 starts at 1:42:32; its first 24 s were split off as h027
+blinds: 200/400
+players: SB=ELTON 585.2k, BB=WANG_YE 1.4m, UTG=TAN_XUAN 1.7m, UTG1=BRYN 115k, UTG2=ST 582k, HJ=AARON 657k, CO=DWAN 231k, BTN=WIKTOR 758k
+cards: CO 5c4c, UTG As2c, SB Qs3c, BTN Th3d, UTG2 Td9s
+preflop: UTG c, UTG1 f, UTG2 c, HJ f, CO c, BTN c, SB c, BB x
+flop Ah6cQh: SB x, BB x, UTG b 5000, UTG2 f, CO c, BTN f, SB c, BB f   # UTG2/BB folds not shown on screen
+turn Ks: SB x, UTG x, CO x
+river Kh: SB x, UTG x, CO b 18000, SB f, UTG f   # SB fold not shown on screen
+pots: 2400 / 17400 / 17400
+
+hand: kpc-s5g1-h030
+source: KPC LIVE S5 High Roller Invitational, 1:46:40, https://www.youtube.com/watch?v=PifXACPCJoA&t=6400
+blinds: 200/400
+players: SB=TAN_XUAN 1.7m, BB=BRYN 114.4k, UTG=ST 582k, UTG1=AARON 646k, UTG2=DWAN 232k, HJ=WIKTOR 756k, CO=ELTON 604k, BTN=WANG_YE 1.4m
+cards: SB QdJh, CO Ah3c, UTG1 8c7d, UTG2 Ac4s, HJ JdTc, BTN Ks9d
+preflop: UTG f, UTG1 c, UTG2 c, HJ c, CO r 11000, BTN f, SB c, BB f, UTG1 f, UTG2 f, HJ c   # BB/UTG1/UTG2 folds not shown on screen
+flop 5sAdTd: SB x, HJ x, CO x
+turn Kc: SB b 25000, HJ f, CO c   # HJ fold not shown on screen
+river 7c: SB b 138000, CO c
+pots: 34200 / 34200 / 84200
+
+hand: kpc-s5g1-h031
+source: KPC LIVE S5 High Roller Invitational, 1:50:46, https://www.youtube.com/watch?v=PifXACPCJoA&t=6646
+blinds: 200/400
+straddle: UTG 800, UTG1 1600
+players: SB=BRYN 114.2k, BB=ST 582.4k, UTG=AARON 631.8k, UTG1=DWAN 233.6k, UTG2=WIKTOR 746k, HJ=ELTON 436k, CO=WANG_YE 1.4m, BTN=TAN_XUAN 1.9m
+cards: CO 7h6h, BTN 3s3d, BB Ah2d
+preflop: UTG2 f, HJ f, CO r 10000, BTN c, SB f, BB f, UTG f, UTG1 f
+flop 7sJs8d: CO x, BTN x
+turn 6c: CO x, BTN x   # BTN check not shown on screen; pot unchanged
+river Jh: CO b 21000, BTN c
+pots: 23000 / 23000 / 23000
+
+hand: kpc-s5g1-h035
+source: KPC LIVE S5 High Roller Invitational, 2:00:16, https://www.youtube.com/watch?v=PifXACPCJoA&t=7216
+blinds: 200/400
+straddle: UTG 1000
+players: SB=WIKTOR 744.2k, BB=ELTON 434.4k, UTG=WANG_YE 1.5m, UTG1=TAN_XUAN 1.8m, UTG2=BRYN 114k, HJ=ST 581k, CO=AARON 604k, BTN=DWAN 213k
+cards: SB QhQc, UTG1 KdQs, CO Td2d, BTN Ks3d, UTG Jc7s
+preflop: UTG1 c, UTG2 f, HJ f, CO c, BTN c, SB r 12000, BB f, UTG f, UTG1 r 41100, CO f, BTN f, SB c
+flop 6s5h8s: SB x, UTG1 b 25000, SB c
+turn As: SB x, UTG1 x   # UTG1 check not shown on screen; pot unchanged
+river 8c: SB b 45000, UTG1 f
+pots: 85600 / 135600 / 135600
+
+hand: kpc-s5g1-h039
+source: KPC LIVE S5 High Roller Invitational, 2:13:12, https://www.youtube.com/watch?v=PifXACPCJoA&t=7992
+blinds: 200/400
+players: SB=BRYN 113.2k, BB=ST 500.4k, UTG=AARON 623k, UTG1=DWAN 214k, UTG2=WIKTOR 813k, HJ=ELTON 414k, CO=WANG_YE 1.4m, BTN=TAN_XUAN 1.9m
+cards: BB As8h, HJ Js9s, UTG Ac8d, CO Ts4d
+preflop: UTG c, UTG1 f, UTG2 f, HJ r 10000, CO f, BTN f, SB f, BB c, UTG f
+flop Ad6s3h: BB x, HJ b 10000, BB c
+turn 2s: BB x, HJ x   # HJ check not shown on screen; pot unchanged
+river Qd: BB b 21000, HJ f
+pots: 20600 / 40600 / 40600
+
+hand: kpc-s5g1-h040
+source: KPC LIVE S5 High Roller Invitational, 2:15:36, https://www.youtube.com/watch?v=PifXACPCJoA&t=8136
+blinds: 200/400
+straddle: UTG 800
+players: SB=ST 521.2k, BB=AARON 622.4k, UTG=DWAN 214.8k, UTG1=WIKTOR 813k, UTG2=ELTON 394k, HJ=WANG_YE 1.4m, CO=TAN_XUAN 1.9m, BTN=BRYN 113k
+cards: SB QhQd, UTG2 9d7d, UTG1 KhTh, HJ Ks6d, CO 7s2c, BTN Js2h
+preflop: UTG1 c, UTG2 c, HJ c, CO f, BTN f, SB r 15000, BB f, UTG f, UTG1 c, UTG2 c, HJ f
+flop 4s7h8s: SB x, UTG1 x, UTG2 b 22000, SB c, UTG1 f   # UTG1 fold not shown on screen
+turn 3d: SB x, UTG2 x
+river Ts: SB b 65000, UTG2 f
+pots: 47000 / 91000 / 91000
+
+hand: kpc-s5g1-h041
+source: KPC LIVE S5 High Roller Invitational, 2:22:58, https://www.youtube.com/watch?v=PifXACPCJoA&t=8578
+blinds: 200/400
+players: SB=AARON 624.2k, BB=DWAN 215.4k, UTG=WIKTOR 800k, UTG1=ELTON 336k, UTG2=WANG_YE 1.4m, HJ=TAN_XUAN 1.9m, CO=BRYN ?, BTN=ST 587k
+cards: UTG 6d3d, BTN AdKs, UTG1 Ts2h, UTG2 9s8c, HJ Qs7c
+preflop: UTG c, UTG1 c, UTG2 c, HJ c, CO f, BTN r 12000, SB f, BB f, UTG c, UTG1 f, UTG2 f, HJ f
+flop 8d8h4h: UTG x, BTN x
+turn 2s: UTG b 50000, BTN c
+river 2d: UTG b 360000, BTN f
+pots: 25800 / 25800 / 125800
+
+hand: kpc-s5g1-h044
+source: KPC LIVE S5 High Roller Invitational, 2:37:28, https://www.youtube.com/watch?v=PifXACPCJoA&t=9448
+blinds: 200/400
+straddle: UTG 1000
+players: SB=ELTON 364.2k, BB=WANG_YE 1.4m, UTG=TAN_XUAN 1.9m, UTG1=BRYN 190k, UTG2=ST 658k, HJ=AARON 506k, CO=DWAN 213k, BTN=WIKTOR 862k
+cards: CO AsQc, UTG2 KhQd, HJ KsJd
+preflop: UTG1 f, UTG2 r 7000, HJ c, CO r 33000, BTN f, SB f, BB f, UTG f, UTG2 c, HJ f
+flop Tc8d7c: UTG2 x, CO x
+turn 2h: UTG2 b 42000, CO c
+river Ad: UTG2 x, CO b 138000, UTG2 f   # ALL IN 138,000 (his whole stack)
+pots: 74600 / 74600 / 158600
+
+hand: kpc-s5g1-h045
+source: KPC LIVE S5 High Roller Invitational, 2:42:14, https://www.youtube.com/watch?v=PifXACPCJoA&t=9734
+blinds: 200/400
+straddle: UTG 1000
+players: SB=WANG_YE 1.4m, BB=TAN_XUAN 1.9m, UTG=BRYN 190k, UTG1=ST 584k, UTG2=AARON 499k, HJ=DWAN 297k, CO=WIKTOR 862k, BTN=ELTON 364k
+cards: CO 6h5h, HJ Qh3d
+preflop: UTG1 f, UTG2 f, HJ c, CO r 5000, BTN f, SB f, BB f, UTG c, HJ c
+flop 6d3s8s: UTG x, HJ x, CO x
+turn 5c: UTG x, HJ x, CO b 5600, UTG f, HJ c
+river As: HJ x, CO b 40000, HJ f
+pots: 15600 / 15600 / 26800
+
+hand: kpc-s5g1-h050
+source: KPC LIVE S5 High Roller Invitational, 2:57:26, https://www.youtube.com/watch?v=PifXACPCJoA&t=10646
+blinds: 200/400
+straddle: UTG 800
+players: SB=DWAN 284.2k, BB=WIKTOR 881.4k, UTG=ELTON 311.8k, UTG1=WANG_YE 1.5m, UTG2=TAN_XUAN 1.8m, HJ=BRYN 189k, CO=ST 613k, BTN=AARON 600k
+cards: BB QdTd, UTG2 KcQh, UTG1 5s5h, HJ Kd3c, CO QcTh
+preflop: UTG1 c, UTG2 r 15000, HJ f, CO f, BTN f, SB f, BB r 60000, UTG f, UTG1 f, UTG2 c
+flop 5d6hJh: BB x, UTG2 x   # UTG2 check not shown on screen; pot unchanged
+turn 4s: BB x, UTG2 x
+river 2d: BB b 24000, UTG2 f
+pots: 121800 / 121800 / 121800
+
+hand: kpc-s5g1-h052
+source: KPC LIVE S5 High Roller Invitational, 3:03:40, https://www.youtube.com/watch?v=PifXACPCJoA&t=11020
+blinds: 200/400
+straddle: UTG 1000
+players: SB=ELTON 325.2k, BB=WANG_YE 1.5m, UTG=TAN_XUAN 1.7m, UTG1=BRYN 189k, UTG2=ST 613.4k, HJ=AARON 600k, CO=DWAN 273k, BTN=WIKTOR 943.1k
+cards: BTN 6c4s, UTG2 KhKc, BB 3d2d, UTG 9h5s, HJ Th9c, CO As8h   # BTN's cards were hidden (? ?) until the showdown at 3:12:10
+preflop: UTG1 f, UTG2 c, HJ c, CO c, BTN c, SB f, BB c, UTG x
+flop 5h3cKd: BB x, UTG x, UTG2 x, HJ x, CO b 5000, BTN c, BB r 22000, UTG f, UTG2 r 42000, HJ f, CO f, BTN r 110000, BB f, UTG2 c   # UTG/HJ/CO folds not shown on screen
+turn Jc: UTG2 x, BTN x   # BTN check not shown on screen; pot unchanged
+river 7d: UTG2 x, BTN b 832100, UTG2 c   # ALL IN 832,100 (his whole stack); UTG2 calls all in for 502,400, final pot 1,258,000
+pots: 6200 / 253200 / 253200
+
+hand: kpc-s5g1-h053
+source: KPC LIVE S5 High Roller Invitational, 3:13:12, https://www.youtube.com/watch?v=PifXACPCJoA&t=11592   # NOT flagged river_bet in hands.tsv (no log, no evidence frames); see the note at the end of the file
+blinds: 200/400
+straddle: UTG 1000
+players: SB=WANG_YE 1.4m, BB=TAN_XUAN 1.7m, UTG=BRYN 189k, UTG1=ST 500k, UTG2=AARON 599k, HJ=DWAN 267k, CO=WIKTOR 1.6m, BTN=ELTON 525k
+cards: BB JsJc, CO KhTh
+preflop: UTG1 c, UTG2 f, HJ c, CO r 8000, BTN f, SB f, BB r 40000, UTG f, UTG1 f, HJ f, CO c   # UTG/UTG1 folds not shown on screen
+flop 8d5s6h: BB x, CO b 60000, BB c
+turn Ks: BB x, CO x   # CO check not shown on screen; pot unchanged
+river Qd: BB b 65000, CO c   # shown only after the hand: "BET 65,000", pot 333,200, WIKTOR +168,200
+pots: 83200 / 203200 / 203200
+
+hand: kpc-s5g1-h054
+source: KPC LIVE S5 High Roller Invitational, 3:17:34, https://www.youtube.com/watch?v=PifXACPCJoA&t=11854
+blinds: 200/400
+straddle: UTG 1000
+players: SB=TAN_XUAN 1.7m, BB=BRYN 188.4k, UTG=ST 499k, UTG1=AARON 599k, UTG2=DWAN 266k, HJ=WIKTOR 1755.9k, CO=ELTON 525k, BTN=WANG_YE 1.4m
+cards: HJ AcQs, UTG AhTh, UTG2 Qh9d, SB Jc3c
+preflop: UTG1 f, UTG2 c, HJ r 5000, CO f, BTN f, SB c, BB c, UTG r 35000, UTG2 f, HJ c, SB f, BB f
+flop 2c7cTs: UTG b 43000, HJ c
+turn 8c: UTG b 68000, HJ c
+river 8h: UTG x, HJ b 1609900, UTG f   # ALL IN 1,609,900 (his whole stack; UTG had 353K behind)
+pots: 81000 / 167000 / 303000
+
+hand: kpc-s5g1-h057
+source: KPC LIVE S5 High Roller Invitational, 3:34:16, https://www.youtube.com/watch?v=PifXACPCJoA&t=12856
+blinds: 200/400
+players: SB=AARON 592.2k, BB=DWAN 283.4k, UTG=WIKTOR 1.5m, UTG1=ELTON 522k, UTG2=WANG_YE 1.4m, HJ=TAN_XUAN 2.1m, CO=BRYN 182k, BTN=ST 652k
+cards: HJ Ac2d, CO 8s2s, UTG 5d3c, UTG1 KcQc, UTG2 7d3d, BTN Jc4c, BB 9c2c
+preflop: UTG c, UTG1 c, UTG2 c, HJ c, CO c, BTN c, SB c, BB x
+flop 5hAsTs: SB x, BB x, UTG x, UTG1 x, UTG2 x, HJ b 4000, CO c, BTN f, SB f, BB f, UTG f, UTG1 f, UTG2 f   # the six folds were not shown on screen
+turn Ah: HJ b 10000, CO c
+river 8h: HJ b 15000, CO c
+pots: 3200 / 11200 / 31200
+
+hand: kpc-s5g1-h060
+source: KPC LIVE S5 High Roller Invitational, 3:48:12, https://www.youtube.com/watch?v=PifXACPCJoA&t=13692
+blinds: 200/400
+straddle: UTG 1000
+players: SB=ELTON 523.2k, BB=WANG_YE 1.4m, UTG=TAN_XUAN 2m, UTG1=BRYN 142k, UTG2=ST 807k, HJ=AARON 789k, CO=DWAN 285k, BTN=WIKTOR 1.3m
+cards: HJ 5s3d, BTN AdJs, CO Qc8h
+preflop: UTG1 f, UTG2 f, HJ c, CO c, BTN r 7000, SB f, BB f, UTG f, HJ c, CO c
+flop Jh6h2d: HJ x, CO x, BTN b 7600, HJ c, CO f   # CO fold not shown on screen
+turn 2h: HJ x, BTN x   # BTN check not shown on screen; pot unchanged
+river 6d: HJ b 20000, BTN c   # call shown only as the pot (77,800)
+pots: 22600 / 37800 / 37800
+
+hand: kpc-s5g1-h061
+source: KPC LIVE S5 High Roller Invitational, 3:51:16, https://www.youtube.com/watch?v=PifXACPCJoA&t=13876
+blinds: 200/400
+straddle: UTG 1000
+players: SB=WANG_YE 1.4m, BB=TAN_XUAN 2m, UTG=BRYN 121.8k, UTG1=ST 807k, UTG2=AARON 755k, HJ=DWAN 278k, CO=WIKTOR 1.4m, BTN=ELTON 523k
+cards: UTG 5h3d, HJ 6s4h, BB 6h3h, UTG2 Ah2s, CO 8c5c, SB As2h
+preflop: UTG1 f, UTG2 c, HJ c, CO c, BTN f, SB c, BB c, UTG x
+flop 4dJs5d: SB x, BB b 3000, UTG c, UTG2 c, HJ c, CO f, SB f   # graphic first showed TAN XUAN CHECK, then BET 3,000 (pot 9,000 before BRYN's call); CO fold not shown on screen
+turn 9c: BB x, UTG x, UTG2 x, HJ x
+river 6c: BB x, UTG b 40000, UTG2 f, HJ c, BB f
+pots: 6000 / 18000 / 18000
+
+hand: kpc-s5g1-h062
+source: KPC LIVE S5 High Roller Invitational, 3:55:36, https://www.youtube.com/watch?v=PifXACPCJoA&t=14136
+blinds: 200/400
+players: SB=TAN_XUAN 2m, BB=BRYN ?, UTG=ST 807k, UTG1=AARON 750k, UTG2=DWAN 332k, HJ=WIKTOR 1.4m, CO=ELTON 523k, BTN=WANG_YE 1.4m
+cards: CO Kc6s, SB AdKd, UTG Ac5h, UTG1 Jh9c, UTG2 Th4s, HJ 6d2h, BTN 7s3c
+preflop: UTG c, UTG1 c, UTG2 c, HJ c, CO c, BTN c, SB r 15000, BB f, UTG f, UTG1 f, UTG2 f, HJ f, CO c, BTN f   # BB/UTG1/UTG2/HJ folds not shown on screen
+flop 2s3h5d: SB x, CO x
+turn 9h: SB b 15000, CO c
+river 8s: SB x, CO b 72000, SB c   # call shown only as the pot (206,400)
+pots: 32400 / 32400 / 62400
+
+hand: kpc-s5g1-h064
+source: KPC LIVE S5 High Roller Invitational, 4:01:10, https://www.youtube.com/watch?v=PifXACPCJoA&t=14470
+blinds: 200/400
+straddle: UTG 800
+players: SB=BRYN 177.2k, BB=ST 806.4k, UTG=AARON 749.8k, UTG1=DWAN 331.6k, UTG2=WIKTOR 1.4m, HJ=ELTON 421k, CO=WANG_YE 1.4m, BTN=TAN_XUAN 2.1m
+cards: UTG1 As9c, HJ KcQh
+preflop: UTG1 c, UTG2 f, HJ r 10000, CO f, BTN f, SB f, BB c, UTG f, UTG1 r 50000, HJ c, BB f
+flop Qs8s9h: UTG1 b 35000, HJ c
+turn Qc: UTG1 b 65000, HJ c
+river 7d: UTG1 b 181600, HJ c   # ALL IN 181,600 (his whole stack); call shown only as the pot (674,200)
+pots: 111000 / 181000 / 311000
+
+hand: kpc-s5g1-h067
+source: KPC LIVE S5 High Roller Invitational, 4:09:12, https://www.youtube.com/watch?v=PifXACPCJoA&t=14952
+blinds: 200/400
+straddle: UTG 800
+players: SB=AARON 746.2k, BB=DWAN 235.4k, UTG=WIKTOR 1.4m, UTG1=ELTON 764k, UTG2=WANG_YE 1.4m, HJ=TAN_XUAN 2.1m, CO=BRYN 145k, BTN=ST 796k
+cards: UTG1 QdTd, UTG KsQc, CO KcJh, BB AsTs, UTG2 7c3s
+preflop: UTG1 r 8000, UTG2 f, HJ f, CO c, BTN f, SB f, BB c, UTG c
+flop 5sKd4c: BB x, UTG x, UTG1 b 11000, CO c, BB c, UTG c
+turn 9d: BB x, UTG x, UTG1 b 50000, CO f, BB f, UTG c   # CO/BB folds not shown on screen
+river 9h: UTG x, UTG1 b 130000, UTG f
+pots: 32200 / 76200 / 176200
+
+hand: kpc-s5g1-h077
+source: KPC LIVE S5 High Roller Invitational, 4:37:54, https://www.youtube.com/watch?v=PifXACPCJoA&t=16674
+blinds: 200/400
+players: SB=AARON 777.2k, BB=DWAN 1.1m, UTG=WIKTOR 1.3m, UTG1=ELTON 825k, UTG2=WANG_YE 1.2m, HJ=TAN_XUAN 1.6m, CO=BRYN 223k, BTN=ST 547k
+cards: BB KcJc, UTG2 8d7d
+preflop: UTG f, UTG1 f, UTG2 r 7000, HJ f, CO f, BTN f, SB f, BB c
+flop 5cQsKd: BB x, UTG2 b 6000, BB c
+turn 5h: BB x, UTG2 x
+river Ts: BB b 18000, UTG2 r 84000, BB c   # call shown only as the pot (194,200)
+pots: 14200 / 26200 / 26200
+
+hand: kpc-s5g1-h081
+source: KPC LIVE S5 High Roller Invitational, 4:46:48, https://www.youtube.com/watch?v=PifXACPCJoA&t=17208
+blinds: 200/400
+straddle: UTG 1000
+players: SB=WANG_YE 1.1m, BB=TAN_XUAN 1.6m, UTG=BRYN 210k, UTG1=ST ?, UTG2=AARON 778k, HJ=DWAN 1.2m, CO=WIKTOR 1.3m, BTN=ELTON 823k
+cards: BB AhTh, BTN 7d6d, HJ Ad3d, CO Kd3c
+preflop: UTG1 f, UTG2 f, HJ c, CO c, BTN r 11000, SB f, BB r 50000, UTG f, HJ f, CO f, BTN c
+flop TcTd5d: BB b 30000, BTN c
+turn 7c: BB b 80000, BTN c
+river 8s: BB b 300000, BTN f
+pots: 103200 / 163200 / 323200
+
+# ---------------------------------------------------------------------------------------------------------------
+# Candidates left out: none. All 23 hands flagged river_bet=1 in hands.tsv are typed above.
+# No false positives ("no river bet"): in every candidate the pot grew on the river. The three ALL IN labels
+# (h044 DWAN 138,000, h052 WIKTOR 832,100, h054 WIKTOR 1,609,900) and h064 DWAN 181,600 are new river bets.
+# Hands where the log needed help from the frames:
+#   h028: the hand starts at 1:42:08; the splitter cut its first 24 seconds off as h027 (pot 600, TAN XUAN CALL 400,
+#         BRYN FOLD). The log itself starts at pot 1,800. Typed from both parts; the source line gives 1:42:08.
+#         On the flop the log shows "ST CHECK" after TAN XUAN's bet: that is WANG YE's CHECK label fading out
+#         under ST's row (frame f_003095). ST and WANG YE folded; the turn pot of 17,400 confirms it.
+#   h052: the log has no river action line (hands.tsv river_actions is empty) and there is no _b frame: WIKTOR's
+#         river shove appears only as the pot jump 253,200 -> 1,085,300 and the red "ALL IN 832,100" label.
+#         His hole cards were hidden ("? ?") for the whole hand and shown at the showdown (frames f_005766-768:
+#         6c 4s, +644,600, and the board highlights 5h 3c 7d for his straight). ST's call is the final pot 1,258,000.
+#   h023, h030, h060, h062, h064, h077: the call of the river bet is not in the log; it shows one frame after the
+#         log ends, as a larger pot with the board already cleared (h023 251,000; h030 360,200 and "CALL 138,000";
+#         h060 77,800; h062 206,400; h064 674,200; h077 194,200) and in the winner's stack.
+#   h061 flop: TAN XUAN was first shown CHECK, then BET 3,000; the pot was 9,000 before BRYN's call. Typed as a bet.
+#   h057 flop: six players checked or folded around TAN XUAN's 4,000 bet; the graphics showed the checks late
+#         (after the pot had already moved) and none of the folds. The turn pot of 11,200 allows exactly one caller.
+# ADDED HAND h053 (3:13:12 - 3:17:18), river_bet=0 in hands.tsv, so it has no log and no evidence frames. During the
+#   river the graphics showed no action for 70 seconds (pot 203,200); TAN XUAN's "BET 65,000", the pot 333,200 and
+#   "WIKTOR +168,200" (= 333,200 - his 165,000) appear only in the three frames after the hand (f_005917-919), where
+#   the board strip greys out the unused cards and the indexer no longer counts five board cards. Typed from
+#   index.jsonl and the frames. It is a real river bet (called), so it is included; delete the block if the set must
+#   be exactly the flagged hands. A scan of the other 59 unflagged hands (pot after the last board frame against
+#   the river pot; endings of the hands that stopped on the turn) found no other river bet.
+# Players never on screen in a hand, placed by the fixed seating order: h003 BRYN (UTG1), h041 BRYN (CO),
+#   h062 BRYN (BB), h081 ST (UTG1). The pots need each of them to have folded preflop.

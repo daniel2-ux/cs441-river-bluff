@@ -1,0 +1,8 @@
+variant = 'NT'
+ante_trimming_status = true
+antes = [0, 0, 0, 0, 0, 0, 0, 0]
+blinds_or_straddles = [100, 200, 400, 0, 0, 0, 0, 0]
+min_bet = 200
+starting_stacks = [1100000, 408900, 202900, 899400, 287800, 518200.00, 177200, 417100]
+actions = ['d dh p1 8cTc', 'd dh p2 5h7h', 'd dh p3 Qs2h', 'd dh p4 KhAd', 'd dh p5 ????', 'd dh p6 ????', 'd dh p7 3dKs', 'd dh p8 5dJs', 'p4 cc', 'p5 f', 'p6 f', 'p7 cc', 'p8 cc', 'p1 cc', 'p2 cc', 'p3 cc', 'd db 9d9cQc', 'p1 cc', 'p2 cc', 'p3 cc', 'p4 cc', 'p7 cc', 'p8 cc', 'd db 2s', 'p1 cc', 'p2 cc', 'p3 cc', 'p4 cc', 'p7 cc', 'p8 cc', 'd db 8h', 'p1 cbr 1000', 'p2 f', 'p3 cbr 6000', 'p4 f', 'p7 f', 'p8 f', 'p1 f']
+players = ["TAN_XUAN", "ST_WANG", "YING", "WANG_YE", "AARON", "JEFF", "SAHA", "ELTON_TSANG"]

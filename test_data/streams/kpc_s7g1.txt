@@ -1,0 +1,273 @@
+# KPC LIVE Season 7 Game 1 ($100/$200 NLH, "squid" side game), official full stream
+# https://www.youtube.com/watch?v=TsDpMQ88l24
+# Every hand of the stream in which a player bet or raised on the river (20 of the 96 indexed hands), in order.
+# Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
+# STATUS: machine-read, waiting for a person to check each hand against the video.
+# Stacks marked ? were not shown. Folds after the river bet that the graphics did not show are marked.
+# Blinds are 100/200 (bottom bar "BLINDS 100 / 200"). Starting pot 300 = no straddle (h013, h015, h017, h023, h041,
+# h049, h070, h075, h083, h096); 700 = the UTG player straddles 400 (label UG/S: h029, h038, h057, h073, h082, h084,
+# h088, h089, h090); 1,700 = UTG 400 and the next seat 1,000 (h036: labels UG/S and +1/S, the limps read LIMP 1K).
+# In every straddled hand the straddler's UG/S label was on screen.
+# Seating, clockwise: AARON, JEFF, SAHA, [ELTON TSANG from about 1:11], TAN XUAN, ST WANG, YING, WANG YE.
+# Table size: 7-handed (UTG, LJ, HJ, CO, BTN, SB, BB) in h013-h017, before ELTON TSANG sat down; 8-handed in
+# h023-h038; 7-handed in h041-h057 (ELTON TSANG not dealt in, about 2:06-2:33 and still out at 2:53); 7-handed in
+# h070 (YING not dealt in); 8-handed in h073-h096. In each hand the size was settled by the position labels on screen
+# (a +1 label, or all seven seats UTG/LJ/HJ/CO/BTN/SB/BB shown with seven different names).
+# Stacks: the stack number usually changes one frame before (or together with) the action label, so a stack first seen
+# next to its LIMP/CALL label already has that amount taken off; those were added back, as were posted blinds and
+# straddles (the graphic shows the stack after posting). Checked against the previous hand or the +/- result where
+# both were on screen. Rounded stacks (1.1M, 1.4M ...) are typed as shown.
+
+hand: kpc-s7g1-h013
+source: KPC LIVE S7 Game 1, 0:52:50, https://www.youtube.com/watch?v=TsDpMQ88l24&t=3170
+blinds: 100/200
+players: SB=YING 218.5k, BB=WANG_YE 1.1m, UTG=AARON 200k, LJ=JEFF 187k, HJ=SAHA 214.2k, CO=TAN_XUAN 1.1m, BTN=ST_WANG 304.7k   # 7-handed
+cards: UTG TcAd, BB Qd4h
+preflop: UTG c, LJ c, HJ f, CO f, BTN c, SB c, BB x
+flop 9sQcAc: SB x, BB x, UTG b 6000, LJ f, BTN f, SB f, BB c   # LJ/BTN/SB folds not shown on screen
+turn Ah: BB x, UTG b 15000, BB c
+river 7c: BB x, UTG b 44000, BB f
+pots: 1000 / 13000 / 43000
+
+hand: kpc-s7g1-h015
+source: KPC LIVE S7 Game 1, 1:00:14, https://www.youtube.com/watch?v=TsDpMQ88l24&t=3614
+blinds: 100/200
+players: SB=AARON 257.2k, BB=JEFF ?, UTG=SAHA 214.2k, LJ=TAN_XUAN 1.1m, HJ=ST_WANG 304.5k, CO=YING ?, BTN=WANG_YE 1.1m   # 7-handed
+cards: HJ AsJs, BTN 8s8d
+preflop: UTG c, LJ c, HJ r 6000, CO f, BTN r 25000, SB f, BB f, UTG f, LJ f, HJ c
+flop 7s3d5c: HJ x, BTN b 25000, HJ c
+turn 6h: HJ x, BTN x
+river Jd: HJ b 58000, BTN c   # no CALL label in the log; the pot went 158,700 -> 216,700
+pots: 50700 / 100700 / 100700
+
+hand: kpc-s7g1-h017
+source: KPC LIVE S7 Game 1, 1:05:54, https://www.youtube.com/watch?v=TsDpMQ88l24&t=3954
+blinds: 100/200
+players: SB=SAHA 213.8k, BB=TAN_XUAN 1.1m, UTG=ST_WANG 408.2k, LJ=YING 213.3k, HJ=WANG_YE 953.1k, CO=AARON 262.8k, BTN=JEFF 186.1k   # 7-handed
+cards: UTG 2cAc, HJ 5sKh
+preflop: UTG c, LJ f, HJ c, CO c, BTN c, SB c, BB x
+flop Qs4dKc: SB x, BB x, UTG b 2000, HJ c, CO f, BTN f, SB f, BB f   # CO/BTN/SB/BB folds not shown on screen
+turn 5d: UTG b 13000, HJ c
+river Ad: UTG b 11000, HJ c
+pots: 1200 / 5200 / 31200
+
+hand: kpc-s7g1-h023
+source: KPC LIVE S7 Game 1, 1:21:06, https://www.youtube.com/watch?v=TsDpMQ88l24&t=4866
+blinds: 100/200
+players: SB=AARON 253.4k, BB=JEFF 154.2k, UTG=SAHA 177.7k, UTG1=ELTON_TSANG 442.3k, LJ=TAN_XUAN 1.1m, HJ=ST_WANG 408.9k, CO=YING 181.1k, BTN=WANG_YE 1.1m   # 8-handed: ELTON TSANG (+1) is on screen but not in the machine log
+cards: SB AdTd, BTN TcJh
+preflop: UTG c, UTG1 f, LJ f, HJ f, CO r 4000, BTN c, SB r 20000, BB f, UTG f, CO f, BTN c   # UTG/CO folds not shown as labels
+flop 8d7dKd: SB x, BTN x
+turn Qh: SB b 15000, BTN c
+river 6s: SB b 20000, BTN f
+pots: 44400 / 44400 / 74400
+
+hand: kpc-s7g1-h029
+source: KPC LIVE S7 Game 1, 1:30:08, https://www.youtube.com/watch?v=TsDpMQ88l24&t=5408
+blinds: 100/200
+straddle: UTG 400
+players: SB=TAN_XUAN 1.1m, BB=ST_WANG 408.9k, UTG=YING 202.9k, UTG1=WANG_YE 899.4k, LJ=AARON 287.8k, HJ=JEFF 518.2k, CO=SAHA 177.2k, BTN=ELTON_TSANG 417.1k
+cards: SB 8cTc, UTG Qs2h, BB 5h7h, UTG1 KhAd, CO 3dKs, BTN 5dJs
+preflop: UTG1 c, LJ f, HJ f, CO c, BTN c, SB c, BB c, UTG x
+flop 9d9cQc: SB x, BB x, UTG x, UTG1 x, CO x, BTN x
+turn 2s: SB x, BB x, UTG x, UTG1 x, CO x, BTN x
+river 8h: SB b 1000, BB f, UTG r 6000, UTG1 f, CO f, BTN f, SB f   # UTG1/CO/BTN folds not shown on screen; results -1.4K / +3K
+pots: 2400 / 2400 / 2400
+
+hand: kpc-s7g1-h036
+source: KPC LIVE S7 Game 1, 1:48:50, https://www.youtube.com/watch?v=TsDpMQ88l24&t=6530
+blinds: 100/200
+straddle: UTG 400, UTG1 1000
+players: SB=TAN_XUAN ?, BB=ST_WANG 408.1k, UTG=YING 209.1k, UTG1=WANG_YE 1m, LJ=AARON 545.6k, HJ=JEFF 713.4k, CO=SAHA 166.8k, BTN=ELTON_TSANG 527.8k
+cards: BTN 9h8h, LJ 5h7h, CO 5d7d, UTG1 7c3c
+preflop: LJ c, HJ f, CO c, BTN r 7000, SB f, BB f, UTG f, UTG1 f, LJ c, CO c   # second straddle is 1,000 (label +1/S, limps are LIMP 1K, starting pot 1,700); UTG1 fold not shown on screen
+flop KhJhTd: LJ x, CO x, BTN b 9000, LJ c, CO f
+turn 4h: LJ x, BTN x
+river Th: LJ x, BTN b 26000, LJ f
+pots: 22700 / 40700 / 40700
+
+hand: kpc-s7g1-h038
+source: KPC LIVE S7 Game 1, 1:54:16, https://www.youtube.com/watch?v=TsDpMQ88l24&t=6856
+blinds: 100/200
+straddle: UTG 400
+players: SB=YING 208.5k, BB=WANG_YE ?, UTG=AARON 531.4k, UTG1=JEFF 713.4k, LJ=SAHA 159.4k, HJ=ELTON_TSANG 552.5k, CO=TAN_XUAN 1m, BTN=ST_WANG 407.5k
+cards: CO TsTh, BTN AhKc
+preflop: UTG1 f, LJ f, HJ c, CO r 8000, BTN r 23000, SB f, BB f, UTG f, HJ f, CO c   # UTG/HJ folds not shown on screen
+flop 5d8sTd: CO x, BTN x
+turn 2s: CO b 36000, BTN c
+river 4h: CO b 180000, BTN f
+pots: 47100 / 47100 / 119100
+
+hand: kpc-s7g1-h041
+source: KPC LIVE S7 Game 1, 2:06:48, https://www.youtube.com/watch?v=TsDpMQ88l24&t=7608
+blinds: 100/200
+players: SB=JEFF 714.3k, BB=SAHA 199.3k, UTG=TAN_XUAN 1.1m, LJ=ST_WANG 378.7k, HJ=YING 209.4k, CO=WANG_YE 993.9k, BTN=AARON 546.1k   # 7-handed, ELTON TSANG not dealt in
+cards: BTN Th2h, BB JdJc
+preflop: UTG c, LJ f, HJ c, CO c, BTN c, SB c, BB r 7000, UTG f, HJ f, CO f, BTN c, SB f   # CO/SB folds and the BTN call not shown as labels; pot 8,000 -> 14,800
+flop 7sAd6h: BB b 4000, BTN c
+turn 8d: BB x, BTN b 16000, BB c
+river 2d: BB x, BTN b 70000, BB f   # BB fold not shown as a label; result +27.8K for the bettor
+pots: 14800 / 22800 / 54800
+
+hand: kpc-s7g1-h049
+source: KPC LIVE S7 Game 1, 2:26:44, https://www.youtube.com/watch?v=TsDpMQ88l24&t=8804
+blinds: 100/200
+players: SB=SAHA 184.3k, BB=TAN_XUAN 1.1m, UTG=ST_WANG 386.8k, LJ=YING 196.7k, HJ=WANG_YE 1.1m, CO=AARON 525.4k, BTN=JEFF 617.4k   # 7-handed, ELTON TSANG not dealt in
+cards: BB JdKd, HJ Ks9c
+preflop: UTG c, LJ c, HJ r 20000, CO f, BTN f, SB f, BB c, UTG f, LJ f   # UTG/LJ folds not shown on screen
+flop Kc3d5s: BB x, HJ b 14000, BB c
+turn 6d: BB x, HJ x
+river 9d: BB b 40000, HJ r 180000, BB r 540000, HJ f   # results +214.5K / -214K
+pots: 40500 / 68500 / 68500
+
+hand: kpc-s7g1-h057
+source: KPC LIVE S7 Game 1, 2:53:02, https://www.youtube.com/watch?v=TsDpMQ88l24&t=10382
+blinds: 100/200
+straddle: UTG 400
+players: SB=TAN_XUAN 1.2m, BB=ST_WANG 392.7k, UTG=YING 277.9k, LJ=WANG_YE 943.2k, HJ=AARON 609.8k, CO=JEFF 596.9k, BTN=SAHA 136.3k   # 7-handed, ELTON TSANG not dealt in
+cards: SB 2hTd, UTG QhJd
+preflop: LJ f, HJ f, CO c, BTN c, SB c, BB c, UTG x
+flop 4cTsJh: SB x, BB x, UTG b 3000, CO f, BTN f, SB c, BB c   # BTN fold not shown on screen
+turn Tc: SB x, BB x, UTG b 9000, SB c, BB f   # BB fold not shown on screen
+river Js: SB b 13000, UTG r 33000, SB c
+pots: 2000 / 11000 / 29000
+
+hand: kpc-s7g1-h070
+source: KPC LIVE S7 Game 1, 3:24:56, https://www.youtube.com/watch?v=TsDpMQ88l24&t=12296
+blinds: 100/200
+players: SB=ELTON_TSANG 644.6k, BB=TAN_XUAN 1.2m, UTG=ST_WANG 335.8k, LJ=WANG_YE 1.1m, HJ=AARON 540.1k, CO=JEFF 549.5k, BTN=SAHA 173k   # 7-handed, YING not dealt in
+cards: BB 9s6s, LJ ThJs
+preflop: UTG c, LJ c, HJ c, CO f, BTN c, SB c, BB x
+flop 4c8s7h: SB x, BB x, UTG x, LJ b 3000, HJ f, BTN c, SB f, BB r 16000, UTG f, LJ c, BTN f   # HJ/SB/UTG/BTN folds not shown on screen
+turn Ad: BB b 26000, LJ c
+river Kc: BB b 140000, LJ f
+pots: 1200 / 36200 / 88200
+
+hand: kpc-s7g1-h073
+source: KPC LIVE S7 Game 1, 3:40:28, https://www.youtube.com/watch?v=TsDpMQ88l24&t=13228
+blinds: 100/200
+straddle: UTG 400
+players: SB=YING 262k, BB=WANG_YE 792.7k, UTG=AARON 660.5k, UTG1=JEFF 549.5k, LJ=SAHA 169.8k, HJ=ELTON_TSANG 586.4k, CO=TAN_XUAN 1.4m, BTN=ST_WANG 335.3k
+cards: SB TdTc, BTN TsAs
+preflop: UTG1 f, LJ c, HJ f, CO c, BTN r 4000, SB r 24000, BB f, UTG f, LJ f, CO f, BTN c   # UTG/LJ/CO folds not shown on screen
+flop 6h5c3c: SB x, BTN x
+turn 5h: SB x, BTN x
+river 7s: SB b 70000, BTN f   # BTN fold not shown as a label; result +25.4K for the bettor
+pots: 49400 / 49400 / 49400
+
+hand: kpc-s7g1-h075
+source: KPC LIVE S7 Game 1, 3:44:56, https://www.youtube.com/watch?v=TsDpMQ88l24&t=13496
+blinds: 100/200
+players: SB=AARON 659.9k, BB=JEFF 549.5k, UTG=SAHA 175.2k, UTG1=ELTON_TSANG 586.4k, LJ=TAN_XUAN 1.4m, HJ=ST_WANG 311.3k, CO=YING 287.4k, BTN=WANG_YE 792.4k
+cards: BB AhQh, HJ TcTd
+preflop: UTG f, UTG1 c, LJ c, HJ r 5000, CO f, BTN c, SB f, BB r 32000, UTG1 f, LJ f, HJ c, BTN c
+flop Qs5h9h: BB x, HJ b 41000, BTN f, BB c   # BTN fold not shown on screen
+turn 4h: BB x, HJ x
+river 3s: BB b 140000, HJ f
+pots: 96500 / 178500 / 178500
+
+hand: kpc-s7g1-h082
+source: KPC LIVE S7 Game 1, 4:00:24, https://www.youtube.com/watch?v=TsDpMQ88l24&t=14424
+blinds: 100/200
+straddle: UTG 400
+players: SB=WANG_YE 627.7k, BB=AARON 673.6k, UTG=JEFF 665k, UTG1=SAHA 168k, LJ=ELTON_TSANG 653.9k, HJ=TAN_XUAN 1.4m, CO=ST_WANG 534.2k, BTN=YING 344k
+cards: BTN AcKs, SB QhAh
+preflop: UTG1 f, LJ c, HJ c, CO c, BTN r 4000, SB r 18000, BB f, UTG f, LJ f, HJ f, CO f, BTN c   # BB/LJ/HJ folds not shown on screen
+flop KhQd4s: SB b 13000, BTN c
+turn Jc: SB x, BTN x
+river 7c: SB x, BTN b 40000, SB f
+pots: 37800 / 63800 / 63800
+
+hand: kpc-s7g1-h083
+source: KPC LIVE S7 Game 1, 4:03:32, https://www.youtube.com/watch?v=TsDpMQ88l24&t=14612
+blinds: 100/200
+players: SB=AARON 673.4k, BB=JEFF 664.6k, UTG=SAHA 168k, UTG1=ELTON_TSANG 653.5k, LJ=TAN_XUAN 1.4m, HJ=ST_WANG 533.8k, CO=YING 376.8k, BTN=WANG_YE 596.7k
+cards: CO 8cAd, UTG1 4dKd
+preflop: UTG f, UTG1 c, LJ c, HJ c, CO c, BTN r 6000, SB f, BB f, UTG1 c, LJ f, HJ f, CO c   # HJ fold not shown on screen
+flop 2d2cAh: UTG1 x, CO x, BTN b 5000, UTG1 c, CO c
+turn Ac: UTG1 x, CO b 12000, BTN f, UTG1 c   # BTN fold not shown on screen
+river 5c: UTG1 x, CO b 60000, UTG1 f
+pots: 18700 / 33700 / 57700
+
+hand: kpc-s7g1-h084
+source: KPC LIVE S7 Game 1, 4:06:42, https://www.youtube.com/watch?v=TsDpMQ88l24&t=14802
+blinds: 100/200
+straddle: UTG 400
+players: SB=JEFF 664.4k, BB=SAHA 168k, UTG=ELTON_TSANG 630.5k, UTG1=TAN_XUAN 1.4m, LJ=ST_WANG 533.6k, HJ=YING 411.5k, CO=WANG_YE 585.7k, BTN=AARON 673.3k
+cards: BTN 2c7c, SB 5d6c, BB KhTs, UTG Qs3s
+preflop: UTG1 c, LJ f, HJ c, CO c, BTN c, SB c, BB c, UTG x
+flop 4cJd3c: SB x, BB x, UTG x, UTG1 x, HJ x, CO x, BTN x
+turn Ac: SB x, BB x, UTG b 400, UTG1 f, HJ f, CO f, BTN c, SB c, BB c   # UTG1/HJ/CO folds not shown on screen
+river 6h: SB x, BB x, UTG x, BTN b 20000, SB f, BB f, UTG f   # SB/BB folds not shown on screen; result +3.6K for the bettor
+pots: 2800 / 2800 / 4400
+
+hand: kpc-s7g1-h088
+source: KPC LIVE S7 Game 1, 4:14:44, https://www.youtube.com/watch?v=TsDpMQ88l24&t=15284
+blinds: 100/200
+straddle: UTG 400
+players: SB=ST_WANG 520.7k, BB=YING 422.5k, UTG=WANG_YE 1.6m, UTG1=AARON 707.6k, LJ=JEFF 642.1k, HJ=SAHA 151.6k, CO=ELTON_TSANG 638.4k, BTN=TAN_XUAN 1.4m
+cards: HJ 6h3h, LJ 9c9h
+preflop: UTG1 f, LJ c, HJ c, CO c, BTN c, SB f, BB f, UTG x   # BB (YING) folds without completing: pot stays 2,300 and his stack is 200 lighter in the next hand
+flop 3sJs3d: UTG x, LJ b 1500, HJ c, CO f, BTN f, UTG f   # UTG fold not shown on screen
+turn 6d: LJ x, HJ b 3000, LJ c
+river 3c: LJ x, HJ b 10000, LJ f   # LJ fold not shown as a label; results -4.9K / +6.4K
+pots: 2300 / 5300 / 11300
+
+hand: kpc-s7g1-h089
+source: KPC LIVE S7 Game 1, 4:17:28, https://www.youtube.com/watch?v=TsDpMQ88l24&t=15448
+blinds: 100/200
+straddle: UTG 400
+players: SB=YING 422.3k, BB=WANG_YE 1.6m, UTG=AARON 707.6k, UTG1=JEFF 637.2k, LJ=SAHA 158k, HJ=ELTON_TSANG 638k, CO=TAN_XUAN 1.4m, BTN=ST_WANG 520.6k
+cards: LJ KhAh, HJ 4hQc, UTG1 8d8c
+preflop: UTG1 c, LJ c, HJ c, CO f, BTN f, SB c, BB c, UTG x
+flop 7d4s7h: SB x, BB x, UTG x, UTG1 b 2000, LJ c, HJ c, SB f, BB f, UTG f   # SB/BB/UTG folds not shown on screen
+turn 3s: UTG1 x, LJ x, HJ x
+river Jd: UTG1 x, LJ b 6000, HJ c, UTG1 f   # UTG1 (JEFF, 8d8c) fold not shown as a label: his graphic disappears after the call, pot stays 20,400, results -8.4K / +12K
+pots: 2400 / 8400 / 8400
+
+hand: kpc-s7g1-h090
+source: KPC LIVE S7 Game 1, 4:21:02, https://www.youtube.com/watch?v=TsDpMQ88l24&t=15662
+blinds: 100/200
+straddle: UTG 400
+players: SB=WANG_YE 1.6m, BB=AARON 707.2k, UTG=JEFF 634.8k, UTG1=SAHA 149.6k, LJ=ELTON_TSANG 650k, HJ=TAN_XUAN 1.4m, CO=ST_WANG 520.6k, BTN=YING 421.9k
+cards: BB As4d, BTN 5sAd
+preflop: UTG1 f, LJ f, HJ f, CO c, BTN c, SB c, BB r 7000, UTG f, CO f, BTN c, SB f   # UTG/SB folds not shown on screen
+flop JcJhAc: BB x, BTN x
+turn Ts: BB b 7000, BTN c
+river 4s: BB b 15000, BTN c
+pots: 15200 / 15200 / 29200
+
+hand: kpc-s7g1-h096
+source: KPC LIVE S7 Game 1, 4:39:10, https://www.youtube.com/watch?v=TsDpMQ88l24&t=16750
+blinds: 100/200
+players: SB=ST_WANG 519.4k, BB=YING 421.5k, UTG=WANG_YE 1.7m, UTG1=AARON 708.6k, LJ=JEFF 634.1k, HJ=SAHA 164.8k, CO=ELTON_TSANG 660.8k, BTN=TAN_XUAN 1.3m
+cards: BTN 4c7s, BB 5d3d
+preflop: UTG c, UTG1 f, LJ c, HJ c, CO r 10900, BTN c, SB f, BB c, UTG f, LJ f, HJ f   # UTG/LJ/HJ folds not shown on screen
+flop KhAd5c: BB x, CO b 9000, BTN c, BB c
+turn 7d: BB x, CO x, BTN b 35200, BB r 150200, CO f, BTN c
+river 7h: BB x, BTN b 300000, BB f   # BB had 251.4K behind; result +190.7K for the bettor
+pots: 33400 / 60400 / 360800
+
+# ---------------------------------------------------------------------------------------------------------------
+# Candidates left out: none. All 20 hands flagged river_bet=1 in hands.tsv are typed above.
+# No false positives ("no river bet"): in every candidate the pot grew on the river and a new BET / RAISE / 3-BET
+# label appeared. No river-bet hand outside the flagged candidates was looked for or found.
+# Places where the graphics were incomplete or odd and the pot / stack numbers decided:
+#   h015 river: WANG YE's call of 58K has no CALL label; the pot went 158,700 -> 216,700, results +108.7K / -108K.
+#   h023: 8-handed. ELTON TSANG (+1, 442.3K) is on screen at 1:21:12 but not in the machine log's player list.
+#   h036: double straddle with a second straddle of 1,000 (not 800): WANG YE is labelled +1/S, the starting pot is
+#        1,700 and the limps read LIMP 1K. His fold to the 7K raise is not shown; the pot (22,700) needs it.
+#   h041 river: SAHA's fold has no label; AARON's result reads +27.8K (the pot before his 70K bet minus his 27K).
+#   h073 river: ST WANG's fold has no label; YING's result reads +25.4K.
+#   h082 flop: BET 13K / CALL 13K appear only in the frame where the turn card is dealt (pot 37,800 -> 63,800, both
+#        stacks down 13K); the turn itself was checked by both.
+#   h084 river: only ELTON TSANG's FOLD label is shown; JEFF and SAHA must have folded too (pot stays 24,400,
+#        AARON's result +3.6K).
+#   h088 preflop: YING (BB) does not complete to the 400 straddle and folds: the flop pot is 2,300 and his stack in
+#        the next hand is exactly 200 lighter. River: JEFF's fold (with 9c9h, a full house) has no label; results
+#        -4.9K / +6.4K.
+#   h089 river: JEFF (8d8c, the best hand) checks, SAHA bets 6K, ELTON TSANG calls, and JEFF's graphic then
+#        disappears without a FOLD label; pot stays 20,400 and the results read SAHA -8.4K / ELTON TSANG +12K.
+#        Typed as a fold after the call.
+#   h096 river: TAN XUAN's 300K bet is more than YING had behind (251.4K); YING folded (FOLD in the hand-history
+#        panel, result +190.7K).
