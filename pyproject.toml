@@ -1,0 +1,19 @@
+[project]
+name = "riverbluff"
+version = "0.1.0"
+description = "CS 441 final project: river bluff predictor for no-limit Texas hold'em"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy", "pandas", "pyarrow", "scikit-learn", "lightgbm", "xgboost",
+    "pokerkit", "phevaluator", "matplotlib", "tqdm", "joblib",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

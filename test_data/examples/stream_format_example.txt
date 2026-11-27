@@ -1,0 +1,22 @@
+# FORMAT EXAMPLE ONLY - these two hands are made up to show the notation.
+# They are not data and are never read by the evaluation scripts.
+
+hand: example-01
+source: https://youtu.be/VIDEO_ID?t=5025   (stream name, date, timestamp)
+blinds: 100/200
+players: SB 45000, BB 82000, UTG 120000, CO 67000, BTN 230000
+cards: BTN AsKd, CO QhQc
+preflop: CO r 600, BTN c, BB c
+flop Ks8h2d: BB x, CO b 1200, BTN c, BB f
+turn 5c: CO x, BTN b 3000, CO c
+river 9s: CO x, BTN b 9000, CO f
+
+hand: example-02
+source: heads-up example with a big-blind ante and a river raise
+blinds: 500/1000/1000
+players: BTN=Alice 150k, BB=Bob 98.5k
+cards: Alice 7h6h, Bob AdJd
+preflop: Alice r 2500, Bob c
+flop Jc8s5d: Bob x, Alice b 2k, Bob c
+turn 2d: Bob x, Alice x
+river Kd: Bob b 6000, Alice r 24000, Bob c

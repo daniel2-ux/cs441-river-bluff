@@ -1,0 +1,218 @@
+"""Step 4: figures and a written summary of the development results.
+
+Reads   reports/results.json, data/processed/predictions.parquet
+Writes  reports/RESULTS.md and reports/figures/*.png
+
+    python scripts/04_report.py
+"""
+import json
+import os
+
+import numpy as np
+import pandas as pd
+
+from riverbluff.data import ROOT, load_labeled, split_masks
+from riverbluff.metrics import bluff_catcher_ev
+from riverbluff.reporting import (bar_figure, calibration_figure, interval_figure, metrics_table, name,
+                                  roc_pr_figure)
+
+REPORTS = os.path.join(ROOT, "reports")
+FIG = os.path.join(REPORTS, "figures")
+TARGET_AUC = 0.65
+
+
+def ci_rows(res: dict, order: list) -> list:
+    return [(name(m), res["models"][m]["roc_auc"], *res["models"][m]["ci95"]["roc_auc"])
+            for m in order if m in res["models"]]
+
+
+def ev_table(pred: pd.DataFrame, bets: pd.DataFrame, cols: dict) -> str:
+    call = (bets["bet_to_bb"] - bets["prev_bet_bb"]).to_numpy()
+    win = (bets["pot_before_bb"] + bets["added_bb"]).to_numpy()
+    y = pred["y"].to_numpy()
+    lines = ["| Calling rule | Result (bb per river bet faced) | 95% CI | Calls |", "|---|---|---|---|"]
+    rules = {"Never call": np.zeros(len(y)), "Always call": np.ones(len(y)),
+             **{f"Call when {label} says bluff chance > pot odds": pred[c].to_numpy() for label, c in cols.items()}}
+    for label, p in rules.items():
+        r = bluff_catcher_ev(y, p, call, win, n_boot=500)
+        lines.append(f"| {label} | {r['ev_bb']:+.2f} | {r['ci95'][0]:+.2f} to {r['ci95'][1]:+.2f} | {r['call_rate']:.0%} |")
+    return "\n".join(lines)
+
+
+def main():
+    os.makedirs(FIG, exist_ok=True)
+    with open(os.path.join(REPORTS, "results.json")) as f:
+        R = json.load(f)
+    pred = pd.read_parquet(os.path.join(ROOT, "data/processed/predictions.parquet"))
+    dev, plu = pred[pred["set"] == "devtest"], pred[pred["set"] == "pluribus"]
+    d = load_labeled()
+    masks = split_masks(d)
+    dev_bets, plu_bets = d[masks["devtest"]], d[masks["pluribus"]]
+    same_rows = len(dev_bets) == len(dev) and (dev_bets["uid"].to_numpy() == dev["uid"].to_numpy()).all()
+
+    E1, ZS, E3 = R["E1_E2_devtest"], R["E1_pluribus_zero_shot"], R["E3_pluribus"]
+    order = ["base_rate", "bet_size_gto", "bet_size", "logreg", "random_forest", "xgboost", "lightgbm"]
+    best_public = max(order, key=lambda m: E1["models"][m]["roc_auc"])
+    pooled_cv = E3["chosen"]["name"]
+
+    # ---------------- figures ----------------
+    roc_pr_figure(dev["y"], {name(m): dev[f"p_{m}"] for m in ("bet_size", "logreg", "random_forest", "lightgbm")},
+                  os.path.join(FIG, "devtest_roc_pr.png"),
+                  "HandHQ dev-test (21-26 July 2009): bluff vs. value, public features only")
+    interval_figure(
+        {"HandHQ dev-test (same player pool as training)": ci_rows(E1, order + ["lightgbm_pooled", "lightgbm_hist"]),
+         "Pluribus hands (different player pool, all cards known)":
+             ci_rows(ZS, order) + [("LightGBM + Pluribus (cross-validated)", E3["models"][pooled_cv]["roc_auc"],
+                                    *E3["models"][pooled_cv]["ci95"]["roc_auc"])]},
+        os.path.join(FIG, "auc_by_model.png"), "ROC-AUC with 95% bootstrap interval",
+        reference=(TARGET_AUC, "target 0.65"))
+    cal = R["calibration"]
+    calibration_figure(
+        {"HandHQ dev-test": {name(m): cal["devtest"][m] for m in ("logreg", "lightgbm")},
+         "Pluribus hands": {"LightGBM, HandHQ only": cal["pluribus"]["lightgbm (HandHQ only, zero-shot)"],
+                            "LightGBM + Pluribus (cross-validated)": cal["pluribus"][pooled_cv]}},
+        os.path.join(FIG, "calibration.png"), "Calibration: predicted bluff probability vs. what happened")
+    top = list(R["importance_gain"].items())[:15]
+    bar_figure([k for k, _ in top], [v for _, v in top], os.path.join(FIG, "feature_importance.png"),
+               "Share of total split gain", "LightGBM: the 15 most used public features", fmt="{:.1%}",
+               percent_axis=True)
+    cum = [a for a in R["E5_ablation"] if not a["features"].startswith("all public minus")]
+    bar_figure([a["features"] for a in cum], [a["devtest_roc_auc"] for a in cum],
+               os.path.join(FIG, "ablation.png"), "Dev-test ROC-AUC (axis starts at 0.5 = chance)",
+               "Adding feature groups one at a time (LightGBM)", xmin=0.5)
+
+    # ---------------- text ----------------
+    S, B = R["splits"], R["bluff_rate"]
+    lg, bs = E1["models"]["lightgbm"], E1["models"]["bet_size"]
+    gain = lg["ci95"]["roc_auc_gain_vs_bet_size"]
+    hist_gain = E1["lightgbm_hist_vs_lightgbm"]["roc_auc_gain_vs_lightgbm"]
+    zs_lg = ZS["models"]["lightgbm"]
+    sel = E3["selection"]
+    gap = sel["folded_minus_called_bluff_rate_given_features"]
+    co = sel["called_only_vs_all_on_folded_bets"]
+    met = "meets" if lg["roc_auc"] >= TARGET_AUC else "is below"
+    out = []
+    w = out.append
+    w("# Development results\n")
+    w("_Generated by `scripts/04_report.py` from `reports/results.json`. These are results on held-out "
+      "**public** hand histories. The project's actual test set is the hand-collected one; its results "
+      "go in `reports/TEST_RESULTS.md` once `scripts/06_evaluate_test.py` has been run._\n")
+    w("## Summary\n")
+    w(f"- On held-out HandHQ hands, LightGBM with public features reaches ROC-AUC **{lg['roc_auc']:.3f}** "
+      f"(95% CI {lg['ci95']['roc_auc'][0]:.3f}-{lg['ci95']['roc_auc'][1]:.3f}), which {met} the 0.65 target, "
+      f"against {bs['roc_auc']:.3f} for the learned bet-size baseline "
+      f"(gain {gain['ci'][0]:+.3f} to {gain['ci'][1]:+.3f}).")
+    w(f"- Player-history features add {hist_gain['ci'][0]:+.3f} to {hist_gain['ci'][1]:+.3f} ROC-AUC on top of that "
+      f"(LightGBM + history: {E1['models']['lightgbm_hist']['roc_auc']:.3f}).")
+    w(f"- The same model scores only **{zs_lg['roc_auc']:.3f}** "
+      f"({zs_lg['ci95']['roc_auc'][0]:.3f}-{zs_lg['ci95']['roc_auc'][1]:.3f}) on Pluribus hands, a different player pool "
+      f"(2019 professionals and a poker AI). Training on Pluribus alone reaches "
+      f"{E3['models']['lightgbm (Pluribus only, CV)']['roc_auc']:.3f} in cross-validation; pooling both sources "
+      f"reaches {E3['models'][pooled_cv]['roc_auc']:.3f}. **How well a model carries over to a new player pool is the "
+      f"main open risk for the hand-collected test set.**")
+    w(f"- Within Pluribus, bets that were folded to are bluffs {sel['by_response']['folded']['bluff_rate']:.1%} of the "
+      f"time and called bets {sel['by_response']['called']['bluff_rate']:.1%}; after accounting for public features the "
+      f"difference is {gap['estimate']:+.3f} (95% CI {gap['ci95'][0]:+.3f} to {gap['ci95'][1]:+.3f}).\n")
+
+    w("## Data\n")
+    w("| Set | Role | River bets with known cards | Bluff rate HS<0.5 | HS<0.6 | HS<0.7 |")
+    w("|---|---|---|---|---|---|")
+    roles = {"train": "HandHQ 1-17 July 2009: fit", "val": "HandHQ 18-20 July: tuning, early stopping",
+             "devtest": "HandHQ 21-26 July: development results",
+             "pluribus": "Pluribus, all cards known: transfer check, pooled training"}
+    for k, role in roles.items():
+        w(f"| {k} | {role} | {S[k]:,} | {B[k]['0.5']:.3f} | {B[k]['0.6']:.3f} | {B[k]['0.7']:.3f} |")
+    w("\nHandHQ rows are river bets that went to showdown with the bettor as the last aggressor, so the bettor "
+      "had to show. Bets that were folded to are never labeled in HandHQ; Pluribus is the only training source "
+      "where they are.\n")
+
+    w("## E1. Model comparison (bluff = HS < 0.5, public features only)\n")
+    w("HandHQ dev-test:\n")
+    w(metrics_table(E1, order))
+    w("\n![ROC and PR curves](figures/devtest_roc_pr.png)\n")
+    w("Accuracy at a 0.5 cut-off is nearly identical for every model because few bets get a bluff probability "
+      "above 0.5, so almost everything is classified as a value bet; it is reported because the proposal lists it, "
+      "but the ranking and calibration metrics are the informative ones.\n")
+    w("The same HandHQ-trained models on Pluribus hands, with no Pluribus training data:\n")
+    w(metrics_table(ZS, order))
+    w("\n![ROC-AUC by model](figures/auc_by_model.png)\n")
+
+    w("## E2. Player-history features\n")
+    w(metrics_table(E1, ["logreg", "logreg_hist", "lightgbm", "lightgbm_hist"]))
+    w("\nHistory = the bettor's earlier hands only (VPIP, PFR, post-flop aggression, went-to-showdown, river "
+      "betting frequency, and the average strength of their earlier shown river bets). On the hand-collected test "
+      "set these exist only for the friends' games, where they are computed from the session logs.\n")
+
+    w("## E3. Adding full-information Pluribus hands\n")
+    w("Pluribus hands, 5-fold cross-validation by session for anything trained on Pluribus:\n")
+    keep = ["bet_size_gto", "bet_size", "lightgbm (HandHQ only, zero-shot)", "lightgbm (Pluribus only, CV)", pooled_cv]
+    w(metrics_table(E3, keep))
+    w("\nPooling recipes tried (HandHQ rows weight 1; all Pluribus rows together get `weight` x the HandHQ total). "
+      "The recipe with the best average of the two AUCs was kept for the final pooled model:\n")
+    w("| Tree size | Pluribus weight | Pluribus CV ROC-AUC | HandHQ validation ROC-AUC |")
+    w("|---|---|---|---|")
+    for r in E3["pooling_grid"]:
+        mark = " (chosen)" if (r["capacity"], r["pluribus_weight"]) == (E3["chosen"]["capacity"], E3["chosen"]["pluribus_weight"]) else ""
+        w(f"| {r['capacity']}{mark} | {r['pluribus_weight']} | {r['pluribus_cv_auc']:.3f} | {r['handhq_val_auc']:.3f} |")
+    w("\n**Selection bias.** Online logs only label bets that were called. Pluribus shows what the unlabeled "
+      "ones look like:\n")
+    w("| How the bet was answered | Bets | Bluff rate | Mean HS | ROC-AUC, HandHQ-only model | ROC-AUC, pooled model (CV) |")
+    w("|---|---|---|---|---|---|")
+    for r in ("called", "folded", "raised"):
+        v = sel["by_response"][r]
+        w(f"| {r} | {v['n']} | {v['bluff_rate']:.3f} | {v['mean_hs']:.3f} | {v['auc_handhq_model']:.3f} | {v['auc_pooled_cv']:.3f} |")
+    w(f"\nTraining a small model only on called Pluribus bets and scoring it on folded-to bets gives ROC-AUC "
+      f"{co['auc_trained_on_called']:.3f}, against {co['auc_trained_on_all']:.3f} for the same number of training bets "
+      f"drawn from all responses (mean of {int(co['repeats'])} repeats); the called-only model predicts an average "
+      f"bluff probability of {co['mean_pred_trained_on_called']:.3f} on folded-to bets whose actual bluff rate is "
+      f"{co['actual_bluff_rate']:.3f}. With about 600 called bets these numbers are noisy.\n")
+
+    w("## E4. Bluff threshold\n")
+    w("| Threshold | Set | Bluff rate | Bet size, learned | Logistic regression | LightGBM | LightGBM 95% CI |")
+    w("|---|---|---|---|---|---|---|")
+    for thr, v in R["E4_thresholds"].items():
+        for key, label in (("devtest", "HandHQ dev-test"), ("pluribus_zero_shot", "Pluribus (zero-shot)")):
+            m = v[key]["models"]
+            ci = m["lightgbm"]["ci95"]["roc_auc"]
+            w(f"| HS < {thr} | {label} | {v[key]['bluff_rate']:.3f} | {m['bet_size']['roc_auc']:.3f} | "
+              f"{m['logreg']['roc_auc']:.3f} | {m['lightgbm']['roc_auc']:.3f} | {ci[0]:.3f}-{ci[1]:.3f} |")
+    w("\nValues are ROC-AUC. Logistic regression in this table is fitted on a 300k-row sample of the training "
+      "set, so its 0.5 row differs slightly from E1.\n")
+
+    w("## E5. Which features matter\n")
+    w("![Feature groups](figures/ablation.png)\n")
+    w("| Feature set | Features | Dev-test ROC-AUC |")
+    w("|---|---|---|")
+    for a in R["E5_ablation"]:
+        w(f"| {a['features']} | {a['n_features']} | {a['devtest_roc_auc']:.3f} |")
+    w("\n(Trained on a 300k-row sample of the training set, so the all-features row is slightly below the main table.)\n")
+    w("![Feature importance](figures/feature_importance.png)\n")
+
+    w("## Calibration and what the probability is worth\n")
+    w("![Calibration](figures/calibration.png)\n")
+    if same_rows:
+        w("The application compares the bluff probability with pot odds. The table plays that out for a player "
+          "holding a bluff-catcher (beats every bluff, loses to every value bet) on the HandHQ dev-test bets:\n")
+        w(ev_table(dev, dev_bets, {"the base rate": "p_base_rate", "the bet-size baseline": "p_bet_size",
+                                   "logistic regression": "p_logreg", "LightGBM": "p_lightgbm"}))
+        w("\nAnd on Pluribus hands:\n")
+        w(ev_table(plu, plu_bets, {"the bet-size baseline": "p_bet_size", "LightGBM (HandHQ only)": "p_lightgbm",
+                                   "LightGBM + Pluribus (cross-validated)": "p_lightgbm_pooled"}))
+        w("\nThese are simplified what-ifs, not win rates: a real hand is rarely a pure bluff-catcher, and HandHQ "
+          "dev-test only contains bets that were called.\n")
+
+    w("## Caveats\n")
+    w("- HandHQ labels exist only for called bets; the size of the resulting bias can only be checked on Pluribus, "
+      "which is small (1,852 river bets) and a very different player pool.")
+    w("- HandHQ is from July 2009; iPoker logs carry no stack sizes, so stack features are missing for those rows.")
+    w("- A bet with HS < 0.5 counts as a bluff even if the bettor thought of it as a thin value bet; E4 shows how "
+      "the picture moves with the threshold.")
+    w("- Hyper-parameters were chosen on the validation days. The dev-test days are a development set: they were "
+      "looked at while the pipeline was being built, so they are not a substitute for the hand-collected test set.")
+    with open(os.path.join(REPORTS, "RESULTS.md"), "w") as f:
+        f.write("\n".join(out) + "\n")
+    print("wrote", os.path.join(REPORTS, "RESULTS.md"), "and", len(os.listdir(FIG)), "figures")
+
+
+if __name__ == "__main__":
+    main()
