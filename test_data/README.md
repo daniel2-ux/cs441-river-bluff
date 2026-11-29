@@ -47,7 +47,7 @@ test.
 
    ```csv
    session,hand,player,cards
-   2026-11-30_table,57,Yixuan,Ah Kd
+   2026-11-30_table,57,Alex,Ah Kd
    ```
 
    `session` is the log's file name without `.csv`, `hand` is the hand number in the log, `player` is the
