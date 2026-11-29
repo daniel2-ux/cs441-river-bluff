@@ -9,3 +9,4 @@ data/interim/
 data/processed/
 models/*.joblib
 models/*.txt
+test_data/streams/mobile/

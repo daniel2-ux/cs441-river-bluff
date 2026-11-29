@@ -171,3 +171,10 @@ These are worth mentioning in the final report, whatever the results are:
   and why, compared with ordinary online cash games.
 - Player-history features exist only for the PokerNow games, where they are computed from earlier hands in
   the logs. Streamed hands are scored without them.
+
+#### Checking on a phone
+
+`scripts/stream_review_mobile.py` builds the same list as a single-column page (`kpc-review.html`, `rows.json` and the
+frames) that can be published as a web page. Each river bet has its own frame; a second or third bet of the same hand
+gets the frame in which that raise is on screen. Bets whose cards were confirmed by a broadcast hand-rank caption are
+marked, the others ("无字幕") rely on the person checking.

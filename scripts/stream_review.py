@@ -17,6 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 from riverbluff.handstrength import hand_strength  # noqa: E402
 from riverbluff.handtext import parse_text  # noqa: E402
 from riverbluff.phh import validate_with_pokerkit  # noqa: E402
@@ -24,6 +25,52 @@ from riverbluff.replay import replay  # noqa: E402
 
 STREAMS = ROOT / "test_data" / "streams"
 SUIT = {"s": "♠", "h": "♥", "d": "♦", "c": "♣"}
+
+
+# Hands the index did not flag (typed from the frames): the frame that shows the river bet.
+MANUAL_FRAMES = {"kpc-s5g1-h053": "f_005917.jpg", "kpc-s5g3-h073": "f_007724.jpg"}
+_HANDS_CACHE: dict[str, list] = {}
+
+
+def _save_evidence(frame: Path, dst: Path, label: str) -> None:
+    from stream_hands import evidence
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    evidence(frame, dst, label)
+    im = Image.open(dst)
+    im.thumbnail((1000, 1000))
+    im.save(dst, quality=80)
+
+
+def raise_frame(video_id: str, source_note: str, name: str, k: int) -> Path | None:
+    """Frame in which the k-th river bettor's bet or raise label is on screen (k >= 1)."""
+    import difflib
+    import json
+    from stream_hands import AGGR, rows, split_hands
+    base = ROOT / "data" / "interim" / "streams" / video_id
+    tm = re.search(r"(\d+):(\d\d):(\d\d)", source_note)
+    if not tm or not (base / "index.jsonl").exists():
+        return None
+    if video_id not in _HANDS_CACHE:
+        _HANDS_CACHE[video_id] = split_hands([json.loads(l) for l in open(base / "index.jsonl")])
+    t0 = int(tm.group(1)) * 3600 + int(tm.group(2)) * 60 + int(tm.group(3))
+    hand = min(_HANDS_CACHE[video_id], key=lambda hd: abs(hd[0]["t"] - t0))
+    if abs(hand[0]["t"] - t0) > 30:
+        return None
+    want = name.replace("_", " ").upper()
+    seen, order, shown = set(), [], 0
+    for r in hand:
+        shown = max(shown, r["board"])
+        if shown < 5:
+            continue
+        for p in rows(r["boxes"]):
+            key = (p["name"], p["act"])
+            if p["act"] and AGGR.match(p["act"]) and key not in seen:
+                seen.add(key)
+                order.append((p["name"], r))
+    hits = [r for n, r in order if difflib.SequenceMatcher(None, n, want).ratio() >= 0.75]
+    if len(order) > k and difflib.SequenceMatcher(None, order[k][0], want).ratio() >= 0.75:
+        return base / "frames" / order[k][1]["frame"]
+    return base / "frames" / hits[-1]["frame"] if hits else None
 
 
 def pretty(cards: str) -> str:
@@ -50,7 +97,8 @@ def blocks(text: str) -> dict[str, str]:
     return out
 
 
-def main() -> None:
+def collect_rows() -> list[dict]:
+    """One record per river bet of every typed stream file (also used by stream_review_mobile.py)."""
     rows = []
     for path in sorted(STREAMS.glob("*.txt")):
         text = path.read_text(encoding="utf-8")
@@ -66,13 +114,16 @@ def main() -> None:
                 folder = ROOT / "data" / "interim" / "streams" / vid.group(1) / "hands"
                 src = next((folder / f"{num.group(1)}_{tag}.jpg" for tag in "bca"
                             if (folder / f"{num.group(1)}_{tag}.jpg").exists()), folder / "none")
-                if src.exists():
-                    dst = STREAMS / "evidence" / path.stem / f"{num.group(1)}.jpg"
+                dst = STREAMS / "evidence" / path.stem / f"{num.group(1)}.jpg"
+                manual = folder.parent / "frames" / MANUAL_FRAMES.get(h["id"], "none")
+                if not dst.exists() and manual.exists():
+                    _save_evidence(manual, dst, f"{num.group(1)} river bet (hand not flagged by the index)")
+                if not dst.exists() and src.exists():
                     dst.parent.mkdir(parents=True, exist_ok=True)
-                    if not dst.exists():
-                        im = Image.open(src)
-                        im.thumbnail((1000, 1000))
-                        im.save(dst, quality=80)
+                    im = Image.open(src)
+                    im.thumbnail((1000, 1000))
+                    im.save(dst, quality=80)
+                if dst.exists():
                     img_rel = dst.relative_to(STREAMS).as_posix()
             link = re.search(r"https?://\S+", h.get("source_note", ""))
             for k, e in enumerate(replay(h).events):
@@ -80,8 +131,17 @@ def main() -> None:
                 name = h["players"][e["seat"]]
                 known = bool(e["hole"]) and "?" not in e["hole"]
                 hs = hand_strength(e["hole"], e["board"])[0] if known else None
+                img_k, own_frame = img_rel, k == 0
+                if k and vid and num:
+                    dst_k = STREAMS / "evidence" / path.stem / f"{num.group(1)}_k{k}.jpg"
+                    if not dst_k.exists():
+                        fr = raise_frame(vid.group(1), h.get("source_note", ""), name, k)
+                        if fr is not None and fr.exists():
+                            _save_evidence(fr, dst_k, f"{num.group(1)} river action {k + 1}: {name}")
+                    if dst_k.exists():
+                        img_k, own_frame = dst_k.relative_to(STREAMS).as_posix(), True
                 rows.append({
-                    "key": f"{h['id']}#{k}", "id": h["id"], "file": path.name, "img": img_rel,
+                    "key": f"{h['id']}#{k}", "id": h["id"], "file": path.name, "img": img_k, "own_frame": own_frame,
                     "link": link.group(0) if link else "", "typed": typed.get(h["id"], ""),
                     "who": f"{who} ({name})" if name != who else who,
                     "cards": pretty(e["hole"]) if known else "<b>cards missing</b>",
@@ -89,7 +149,17 @@ def main() -> None:
                     "bet": f"{e['added_bb'] * e['bb']:,.0f} into {e['pot_before_bb'] * e['bb']:,.0f}",
                     "hs": "" if hs is None else f"{hs:.2f}",
                     "label": "" if hs is None else ("bluff" if hs < 0.5 else "not a bluff"),
+                    # plain values for the phone page
+                    "k": k, "pos": who, "name": name, "hole": e["hole"] if known else "", "board_cards": e["board"],
+                    "added": e["added_bb"] * e["bb"], "bet_to": e["bet_to_bb"] * e["bb"],
+                    "pot_before": e["pot_before_bb"] * e["bb"], "is_raise": e["prev_bet_bb"] > 0,
+                    "hs_value": hs, "note": h.get("source_note", ""), "video_id": vid.group(1) if vid else "",
                 })
+    return rows
+
+
+def main() -> None:
+    rows = collect_rows()
     body = []
     for r in rows:
         img = f'<a href="{r["img"]}" target="_blank"><img loading="lazy" src="{r["img"]}"></a>' if r["img"] else \

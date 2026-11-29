@@ -1,0 +1,377 @@
+<title>KPC 河牌下注核对</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one sticky progress bar, then a single column of bet cards (frame on top, the four facts to
+   confirm, two large answer buttons). From 900px the frame sits beside the facts. */
+:root {
+  --bg: #f3f5f1; --surface: #ffffff; --panel: #e9ede7; --line: #d5dbd3;
+  --ink: #15201a; --ink2: #56635b; --accent: #0d6a55;
+  --ok: #157a52; --ok-bg: #dff3e8; --bad: #b83232; --bad-bg: #fbe4e1; --warn: #7a5a0c; --warn-bg: #f6ecd0;
+  --card-bg: #ffffff; --card-ink: #14181a; --card-red: #c8102e; --card-line: #b9c0b8;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bar-h: 132px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101412; --surface: #19201c; --panel: #222b26; --line: #303a34;
+    --ink: #e8eee9; --ink2: #9fada4; --accent: #5fcaa9;
+    --ok: #4fc592; --ok-bg: #16372a; --bad: #f08379; --bad-bg: #40201e; --warn: #e2c26a; --warn-bg: #3a3118;
+    --card-bg: #f3f4f0; --card-ink: #14181a; --card-red: #c8102e; --card-line: #7d877f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101412; --surface: #19201c; --panel: #222b26; --line: #303a34;
+  --ink: #e8eee9; --ink2: #9fada4; --accent: #5fcaa9;
+  --ok: #4fc592; --ok-bg: #16372a; --bad: #f08379; --bad-bg: #40201e; --warn: #e2c26a; --warn-bg: #3a3118;
+  --card-bg: #f3f4f0; --card-ink: #14181a; --card-red: #c8102e; --card-line: #7d877f;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+button, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar .wrap { display: flex; flex-direction: column; gap: 8px; padding-block: 10px; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: .01em; }
+.sync { font-size: 12.5px; color: var(--ink2); }
+.sync[data-s="ok"] { color: var(--ok); } .sync[data-s="local"], .sync[data-s="ro"] { color: var(--warn); }
+.prog { height: 6px; border-radius: 3px; background: var(--panel); overflow: hidden; display: flex; }
+.prog i { display: block; height: 100%; } #p-ok { background: var(--ok); } #p-bad { background: var(--bad); }
+.counts { font-size: 13.5px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.counts b { color: var(--ink); font-weight: 650; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 7px 11px; font-size: 13.5px; cursor: pointer; border-left: 1px solid var(--line); min-height: 36px; font-variant-numeric: tabular-nums; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+select { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 7px 8px; min-height: 36px; font-size: 13.5px; max-width: 100%; }
+
+main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap: 14px; }
+.how { background: var(--panel); border-radius: 10px; padding: 10px 14px; }
+.how summary { cursor: pointer; font-weight: 650; }
+.how ol { margin: 8px 0 4px; padding-left: 20px; } .how p { margin: 6px 0; color: var(--ink2); }
+#list { display: flex; flex-direction: column; gap: 14px; }
+
+.bet { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); scroll-margin-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 8px); }
+.bet[data-state="ok"] { border-color: var(--ok); } .bet[data-state="wrong"] { border-color: var(--bad); }
+.bet .side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.where { font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.where b { color: var(--ink); font-weight: 650; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.cap { background: var(--ok-bg); color: var(--ok); } .badge.nocap { background: var(--warn-bg); color: var(--warn); }
+.shot { display: block; overflow: auto; border-radius: 8px; background: #000; cursor: zoom-in; max-height: 78vh; -webkit-overflow-scrolling: touch; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.zoom { cursor: zoom-out; } .shot.zoom img { width: 230%; max-width: none; }
+.noshot { padding: 28px 14px; background: var(--panel); border-radius: 8px; color: var(--ink2); }
+.hint { margin: 0; font-size: 13px; color: var(--ink2); display: flex; gap: 6px 14px; flex-wrap: wrap; justify-content: space-between; }
+.facts { margin: 0; display: grid; gap: 8px; }
+.facts div { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: 8px; align-items: center; }
+.facts dt { color: var(--ink2); font-size: 13px; }
+.facts dd { margin: 0; font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.facts dd small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink2); }
+.cards { display: flex; gap: 3px; flex-wrap: wrap; }
+.pc { background: var(--card-bg); color: var(--card-ink); border: 1px solid var(--card-line); border-radius: 5px; min-width: 1.7em; padding: 1px 3px; text-align: center; font: 700 18px/1.35 var(--font); white-space: nowrap; }
+.pc.red { color: var(--card-red); }
+.calc { margin: 0; font-size: 13px; color: var(--ink2); }
+.remarks { margin: 0; padding: 0 0 0 18px; color: var(--ink2); font-size: 12.5px; }
+.typed summary { cursor: pointer; font-size: 13px; color: var(--ink2); }
+.typed pre { margin: 8px 0 0; background: var(--panel); padding: 10px; border-radius: 8px; overflow-x: auto; font: 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.v { min-height: 48px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font-size: 16px; font-weight: 650; cursor: pointer; }
+.v.ok[aria-pressed="true"] { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.v.bad[aria-pressed="true"] { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.v:disabled { opacity: .5; cursor: default; }
+.note { width: 100%; box-sizing: border-box; min-height: 64px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px 10px; resize: vertical; }
+.empty { color: var(--ink2); padding: 24px 0; text-align: center; }
+.foot { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; color: var(--ink2); font-size: 13px; }
+.foot button { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 14px; cursor: pointer; }
+#report { width: 100%; box-sizing: border-box; min-height: 120px; font: 12px/1.4 var(--mono); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+@media (min-width: 900px) {
+  .bet { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; padding: 16px; }
+  .shot { max-height: 620px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<header class="bar"><div class="wrap">
+  <div class="top"><h1>KPC 河牌下注核对</h1><span class="sync" id="sync" data-s="wait">正在连接云端…</span></div>
+  <div class="prog" aria-hidden="true"><i id="p-ok"></i><i id="p-bad"></i></div>
+  <div class="counts" id="counts">正在读取…</div>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="筛选">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="todo" aria-pressed="false">待核对</button>
+      <button type="button" data-f="wrong" aria-pressed="false">有问题</button>
+      <button type="button" data-f="nocap" aria-pressed="false">无字幕</button>
+    </div>
+    <select id="sess" aria-label="场次"><option value="">全部场次</option></select>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <details class="how" id="how" open>
+    <summary>怎么核对</summary>
+    <ol>
+      <li>每张卡片是一个河牌下注或加注。对着截图确认四件事：<b>下注的人、他的两张底牌、五张公共牌、下注金额</b>。</li>
+      <li>四件都对，点「一致」；有一处不对，点「有问题」，写一句哪里不对。</li>
+      <li>截图看不清就点图片放大，或点「打开视频」跳到这手牌的时间。</li>
+    </ol>
+    <p>是不是诈唬不用判断，那是程序按底牌和公共牌算出来的。花色最容易读错（♠ 和 ♣、♥ 和 ♦），请多看一眼。标着「无字幕」的牌没有直播牌型字幕可以交叉验证，只能靠这次核对。</p>
+  </details>
+  <div id="list" aria-live="off"></div>
+  <p class="empty" id="empty" hidden>这个筛选下没有牌。</p>
+  <div class="foot">
+    <button type="button" id="copy">复制核对结果</button>
+    <span id="copymsg">勾选会自动保存。这个按钮把全部结果复制成文字，可以贴到群里备份。</span>
+    <textarea id="report" readonly hidden aria-label="核对结果"></textarea>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var LS = "kpc-river-review-v1";
+  var SUIT = { s: "♠", h: "♥", d: "♦", c: "♣" };
+  var rows = [], byKey = {}, els = {}, st = {};
+  var filter = "all", sess = "";
+  var col = null, canWrite = true, reconciled = false, slowTimer = null;
+  var pend = {}, busy = {}, noteTimers = {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  try { st = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { st = {}; }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
+  function clean(d) {
+    d = d || {};
+    var s = d.state === "ok" || d.state === "wrong" ? d.state : "";
+    return { state: s, note: typeof d.note === "string" ? d.note.slice(0, 2000) : "", t: Number(d.t) || 0 };
+  }
+  function fmt(n) { return Number(n).toLocaleString("en-US"); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function cardsEl(str) {
+    var box = el("span", "cards");
+    for (var i = 0; i + 1 < str.length; i += 2) {
+      var r = str[i] === "T" ? "10" : str[i], s = str[i + 1];
+      box.appendChild(el("span", "pc" + (s === "h" || s === "d" ? " red" : ""), r + (SUIT[s] || s)));
+    }
+    return box;
+  }
+  function fact(dl, label, node) { var d = el("div"); d.appendChild(el("dt", "", label)); var dd = el("dd"); dd.appendChild(node); d.appendChild(dd); dl.appendChild(d); return dd; }
+
+  function setSync(s) {
+    var t = { wait: "正在连接云端…", ok: "已同步到云端", saving: "正在保存…", local: "云端暂时连不上，先存在这台设备", ro: "只读：你的账号不能修改这份核对", none: "只保存在这台设备" }[s];
+    var n = $("sync"); n.dataset.s = s; n.textContent = t;
+  }
+
+  function build(r) {
+    var a = el("article", "bet"); a.id = "b-" + r.key; a.dataset.key = r.key;
+    var left = el("div", "side"), right = el("div", "side");
+
+    var meta = el("div", "meta"), where = el("span", "where");
+    where.appendChild(el("b", "", r.session + " · " + r.num));
+    where.appendChild(document.createTextNode(" · " + r.time + (r.k ? " · 本手第 " + (r.k + 1) + " 个河牌动作" : "")));
+    meta.appendChild(where);
+    var cap = r.audit === "agree";
+    var badge = el("span", "badge " + (cap ? "cap" : "nocap"), cap ? "牌型字幕已对上" : "无字幕，请细看牌");
+    if (cap && r.caption) badge.title = "直播字幕：" + r.caption;
+    meta.appendChild(badge);
+    left.appendChild(meta);
+
+    if (r.img) {
+      var shot = el("div", "shot"); shot.tabIndex = 0; shot.setAttribute("role", "button"); shot.setAttribute("aria-label", "放大或缩小截图");
+      var img = el("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = r.session + " " + r.num + " 的直播截图";
+      if (r.w && r.h) { img.width = r.w; img.height = r.h; }
+      img.src = r.img; shot.appendChild(img);
+      var tog = function () { shot.classList.toggle("zoom"); if (shot.classList.contains("zoom")) { shot.scrollLeft = 0; shot.scrollTop = shot.scrollHeight; } };
+      shot.addEventListener("click", tog);
+      shot.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } });
+      left.appendChild(shot);
+    } else {
+      left.appendChild(el("div", "noshot", "这手牌没有截图，请点「打开视频」核对。"));
+    }
+    var hint = el("p", "hint");
+    hint.appendChild(el("span", "", r.img ? "点图片放大" : ""));
+    if (/^https:\/\//.test(r.link)) { var lk = el("a", "", "打开视频（这手牌从 " + r.time + " 开始）↗"); lk.href = r.link; lk.target = "_blank"; lk.rel = "noopener"; hint.appendChild(lk); }
+    left.appendChild(hint);
+
+    var dl = el("dl", "facts");
+    fact(dl, "下注的人", document.createTextNode(r.pos + " · " + r.name));
+    fact(dl, "底牌", r.hole ? cardsEl(r.hole) : document.createTextNode("没有读到"));
+    fact(dl, "公共牌", cardsEl(r.board));
+    var amount = r.is_raise ? "加注到 " + fmt(r.bet_to) : "下注 " + fmt(r.added);
+    var dd = fact(dl, "金额", document.createTextNode(amount));
+    dd.appendChild(el("small", "", "当时底池 " + fmt(r.pot) + (r.session.indexOf("S7") === 0 ? "。截图里的金额是约数，如 180K" : "")));
+    right.appendChild(dl);
+    if (r.hs != null) right.appendChild(el("p", "calc", "程序算出的牌力 " + r.hs.toFixed(2) + "，记为" + (r.hs < 0.5 ? "诈唬" : "非诈唬") + "（不用你判断）"));
+    if (r.remarks && r.remarks.length) {
+      var ul = el("ul", "remarks"); ul.setAttribute("aria-label", "录入时的备注"); r.remarks.forEach(function (x) { ul.appendChild(el("li", "", "录入备注：" + x)); }); right.appendChild(ul);
+    }
+    var det = el("details", "typed"); det.appendChild(el("summary", "", "看完整录入")); det.appendChild(el("pre", "", r.typed)); right.appendChild(det);
+
+    var vd = el("div", "verdict");
+    var ok = el("button", "v ok", "一致"), bad = el("button", "v bad", "有问题");
+    ok.type = bad.type = "button"; ok.id = "ok-" + r.key; bad.id = "bad-" + r.key;
+    vd.appendChild(ok); vd.appendChild(bad); right.appendChild(vd);
+    var note = el("textarea", "note"); note.id = "note-" + r.key; note.placeholder = "哪里不对？例如：底牌应该是 K♣，不是 K♠"; note.hidden = true;
+    note.setAttribute("aria-label", "备注");
+    right.appendChild(note);
+
+    ok.addEventListener("click", function () { choose(r.key, "ok"); });
+    bad.addEventListener("click", function () { choose(r.key, "wrong"); });
+    note.addEventListener("input", function () {
+      var cur = clean(st[r.key]); st[r.key] = { state: cur.state, note: note.value, t: Date.now() }; saveLocal();
+      clearTimeout(noteTimers[r.key]); noteTimers[r.key] = setTimeout(function () { queue(r.key); }, 900);
+    });
+    note.addEventListener("blur", function () { if (noteTimers[r.key]) { clearTimeout(noteTimers[r.key]); noteTimers[r.key] = null; queue(r.key); } });
+
+    a.appendChild(left); a.appendChild(right);
+    els[r.key] = { card: a, ok: ok, bad: bad, note: note };
+    return a;
+  }
+
+  function choose(key, value) {
+    var cur = clean(st[key]);
+    var next = cur.state === value ? "" : value;
+    st[key] = { state: next, note: cur.note, t: Date.now() };
+    saveLocal(); paint(key); counts(); queue(key);
+    if (next === "wrong") { els[key].note.focus(); }
+    if (next === "ok") {
+      var list = rows.map(function (r) { return r.key; }), i = list.indexOf(key);
+      for (var j = i + 1; j < list.length; j++) {
+        var e = els[list[j]];
+        if (!e.card.hidden && !clean(st[list[j]]).state) { e.card.scrollIntoView({ block: "start" }); break; }
+      }
+    }
+  }
+
+  function paint(key) {
+    var e = els[key]; if (!e) return;
+    var v = clean(st[key]);
+    if (v.state) e.card.dataset.state = v.state; else delete e.card.dataset.state;
+    e.ok.setAttribute("aria-pressed", String(v.state === "ok"));
+    e.bad.setAttribute("aria-pressed", String(v.state === "wrong"));
+    e.ok.disabled = e.bad.disabled = e.note.readOnly = !canWrite;
+    e.note.hidden = !(v.state === "wrong" || v.note);
+    if (document.activeElement !== e.note && e.note.value !== v.note) e.note.value = v.note;
+  }
+
+  function counts() {
+    var ok = 0, bad = 0, nocap = 0;
+    rows.forEach(function (r) { var s = clean(st[r.key]).state; if (s === "ok") ok++; else if (s === "wrong") bad++; if (r.audit !== "agree") nocap++; });
+    var n = rows.length, c = $("counts");
+    c.textContent = "";
+    c.appendChild(el("b", "", "已核对 " + (ok + bad) + " / " + n));
+    c.appendChild(document.createTextNode(" · 一致 " + ok + " · 有问题 " + bad + " · 还剩 " + (n - ok - bad)));
+    $("p-ok").style.width = (n ? 100 * ok / n : 0) + "%"; $("p-bad").style.width = (n ? 100 * bad / n : 0) + "%";
+    var lab = { all: "全部 " + n, todo: "待核对 " + (n - ok - bad), wrong: "有问题 " + bad, nocap: "无字幕 " + nocap };
+    document.querySelectorAll(".seg button").forEach(function (b) { b.textContent = lab[b.dataset.f]; });
+  }
+
+  function applyFilter() {
+    var shown = 0;
+    rows.forEach(function (r) {
+      var s = clean(st[r.key]).state;
+      var keep = (!sess || r.session === sess) &&
+        (filter === "all" || (filter === "todo" && !s) || (filter === "wrong" && s === "wrong") || (filter === "nocap" && r.audit !== "agree"));
+      els[r.key].card.hidden = !keep; if (keep) shown++;
+    });
+    $("empty").hidden = shown > 0;
+  }
+
+  /* ---- shared store: every tick is one small document, so the phone and the computer see the same list ---- */
+  function queue(key) {
+    if (!col || !canWrite) return;
+    pend[key] = clean(st[key]); flush(key);
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function flush(key) {
+    if (busy[key]) return;
+    busy[key] = true; setSync("saving");
+    var failed = false;
+    while (pend[key]) {
+      var d = pend[key]; delete pend[key];
+      try { await col.doc(key).set(d); }
+      catch (e) {
+        var code = e && e.code;
+        if (code === "invalid_argument") { canWrite = false; rows.forEach(function (r) { paint(r.key); }); break; }
+        if (code === "unavailable") { await wait(700 + Math.random() * 900); try { await col.doc(key).set(d); } catch (e2) { failed = true; } }
+        else failed = true;
+      }
+    }
+    busy[key] = false;
+    if (!canWrite) setSync("ro");
+    else if (failed) setSync("local");
+    else if (!Object.keys(busy).some(function (k) { return busy[k]; })) setSync("ok");
+  }
+  function onSnap(snap) {
+    var changed = false, remote = {};
+    snap.docs.forEach(function (d) {
+      if (!byKey[d.id]) return;
+      var r = clean(d.data()); remote[d.id] = r;
+      var l = st[d.id] ? clean(st[d.id]) : null;
+      if (!l || r.t > l.t) { st[d.id] = r; changed = true; paint(d.id); }
+    });
+    if (changed) { saveLocal(); counts(); }
+    if (!snap.metadata.fromCache) {
+      clearTimeout(slowTimer);
+      if (!reconciled) {
+        reconciled = true;                      /* once: send up what was ticked while the store was out of reach */
+        Object.keys(st).forEach(function (k) {
+          var l = clean(st[k]);
+          if (byKey[k] && (l.state || l.note) && (!remote[k] || l.t > remote[k].t)) queue(k);
+        });
+      }
+      if ($("sync").dataset.s !== "saving" && canWrite) setSync("ok");
+    }
+  }
+  async function connect() {
+    var use = window.claude && window.claude.use;
+    if (!use) { setSync("none"); return; }
+    var db = null, user = null;
+    try { db = await window.claude.use("db"); user = await window.claude.use("user"); } catch (e) {}
+    if (!db) { setSync("none"); return; }
+    try { if (user && (await user.can("data.write")) === false) { canWrite = false; rows.forEach(function (r) { paint(r.key); }); setSync("ro"); } } catch (e) {}
+    col = db.collection("checks");
+    slowTimer = setTimeout(function () { if (canWrite) setSync("local"); }, 10000);
+    col.onSnapshot(onSnap, function () { clearTimeout(slowTimer); col = null; setSync("local"); });
+  }
+
+  function start() {
+    var list = $("list"), frag = document.createDocumentFragment(), seen = {};
+    rows.forEach(function (r) { byKey[r.key] = r; frag.appendChild(build(r)); if (!seen[r.session]) { seen[r.session] = 1; var o = el("option", "", r.session); o.value = r.session; $("sess").appendChild(o); } });
+    list.appendChild(frag);
+    rows.forEach(function (r) { paint(r.key); });
+    counts(); applyFilter();
+    try { if (Object.keys(st).length) $("how").open = false; } catch (e) {}
+    connect();
+  }
+
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      filter = b.dataset.f;
+      document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      applyFilter();
+    });
+  });
+  $("sess").addEventListener("change", function () { sess = $("sess").value; applyFilter(); });
+  $("copy").addEventListener("click", function () {
+    var text = rows.map(function (r) { var v = clean(st[r.key]); return r.key + "\t" + (v.state || "unchecked") + "\t" + v.note.replace(/\s+/g, " "); }).join("\n");
+    var done = function () { $("copymsg").textContent = "已复制。"; };
+    var fallback = function () { var t = $("report"); t.hidden = false; t.value = text; t.focus(); t.select(); $("copymsg").textContent = "复制不了，请长按下面的文字全选后复制。"; };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+  var bar = document.querySelector(".bar");
+  var setBar = function () { document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px"); };
+  setBar(); if (window.ResizeObserver) new ResizeObserver(setBar).observe(bar);
+
+  fetch("rows.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) { rows = data; start(); })
+    .catch(function () { $("counts").textContent = "牌局数据没有读出来，请刷新页面再试。"; setSync("none"); });
+})();
+</script>
