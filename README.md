@@ -14,9 +14,9 @@ also evaluated.
 | Proposal experiments on held-out public data (model comparison, player history, adding Pluribus, bluff threshold, feature groups) | done, see `reports/RESULTS.md` |
 | Final models saved for the test set | done, in `models/` |
 | Tools to collect and check the test set (PokerNow logs, typed stream hands) | done, see `test_data/README.md` |
-| Test set, source 2 (streams): river bets read from full KPC LIVE cash-game streams | typed and machine-checked, see `test_data/streams/`; **each hand still needs a person's check against the video** (`test_data/streams/review.html`) |
-| **Test set, source 1: our own PokerNow games** | **to do (people)** |
-| Final scoring on the test set | one command; rerun after the hands are checked |
+| Test set, streams: 188 river bets read from nine full KPC LIVE cash-game streams | done; every bet checked against its broadcast frame by the team (`test_data/streams/review_results.tsv`) |
+| Test set, PokerNow: public logs of another group's weekly home game (187 nights, 19.5k hands) instead of our own games | done, see `test_data/README.md` |
+| Final scoring on the test set | done, `reports/TEST_RESULTS.md` (one command to rerun) |
 | Final report / presentation | to do (people), from `reports/` |
 
 ## Development results in brief
@@ -126,14 +126,10 @@ These were decided while building and are easy to change if the team prefers oth
 
 ## What still needs people
 
-1. **Check the stream hands**: open `test_data/streams/review.html` and compare every river bet with its
-   frame and the video. They were read from the broadcast graphics with an AI assistant and pass the
-   automatic checks, but nobody has looked at them yet.
-2. **Play the PokerNow sessions** (source 1), following [`test_data/README.md`](test_data/README.md), with
-   river bettors showing their cards.
-3. Run steps 05 and 06, then write the final report in your own words from `reports/RESULTS.md` and
-   `reports/TEST_RESULTS.md`.
-4. Decide whether the choices above stand.
+1. Write the final report in your own words from `reports/RESULTS.md` and `reports/TEST_RESULTS.md`. It
+   should say that the stream hands were read from the broadcast graphics with an AI assistant and checked
+   by the team, and that the PokerNow logs are another group's public logs, not our own games.
+2. Decide whether the choices above stand.
 
 Data: [uoftcprg/phh-dataset](https://github.com/uoftcprg/phh-dataset) (HandHQ and Pluribus hands in PHH
 format). Libraries: pokerkit, phevaluator, scikit-learn, LightGBM, XGBoost.

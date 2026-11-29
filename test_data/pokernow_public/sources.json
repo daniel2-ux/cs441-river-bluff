@@ -1,0 +1,8 @@
+[
+ {"name": "boys",
+  "repo": "https://github.com/arashrai/poker-with-the-boys",
+  "commit": "c58cf86afe6c697879fd7d0d820f000157d48343",
+  "dir": "arashrai_poker-with-the-boys",
+  "glob": "logs/poker_night_*.csv",
+  "what": "A weekly home game among the same group of friends, May 2021 to 2026, played on PokerNow (10/20 chips, mostly 5-6 handed). One full log per night, saved by one of the players."}
+]

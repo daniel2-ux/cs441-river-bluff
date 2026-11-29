@@ -13,7 +13,8 @@ import re
 _SUIT = {"♠": "s", "♥": "h", "♦": "d", "♣": "c"}
 _CARD = re.compile(r"(10|[2-9TJQKA])([♠♥♦♣])")
 _PLAYER = r'"(?P<name>.*) @ (?P<pid>[^"@\s]+)"'
-_START = re.compile(r"^-- starting hand #(?P<no>\d+)(?: \(id: (?P<id>\w+)\))?\s+\((?P<game>[^)]*)\)\s+"
+_START = re.compile(r"^-- starting hand #(?P<no>\d+)(?: \(id: (?P<id>\w+)\))?\s+"
+                    r"(?:\((?P<game>[^)]*)\)|(?P<game2>[^()]*?))\s+"       # newer logs: no parentheses
                     r"\((?:dealer: " + _PLAYER + r"|dead button)\) --")
 _STACK = re.compile(r'#(\d+) "(.*?) @ ([^"@\s]+)" \(([\d.]+)\)')
 _ACT = re.compile(r"^" + _PLAYER + r" (?P<verb>posts an ante of|posts a small blind of|posts a big blind of|"
@@ -31,12 +32,28 @@ def read_log(path: str) -> list[str]:
     with open(path, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     if rows and "entry" not in rows[0]:
-        raise ValueError(f"{path} is not a PokerNow log (no 'entry' column)")
+        # some saved logs lost their header row: entry, at, order
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            raw = [r for r in csv.reader(f) if r]
+        if raw and len(raw[0]) == 3 and raw[0][2].isdigit() and any(r[0].startswith("-- starting hand") for r in raw[:400]):
+            rows = [{"entry": r[0], "at": r[1], "order": r[2]} for r in raw if len(r) == 3]
+        else:
+            raise ValueError(f"{path} is not a PokerNow log (no 'entry' column)")
     if rows and "order" in rows[0]:
         rows.sort(key=lambda r: int(r["order"]))
     else:
         rows.reverse()  # PokerNow writes newest first
-    return [r["entry"] for r in rows]
+    return [_unmangle(r["entry"]) for r in rows]
+
+
+def _unmangle(entry: str) -> str:
+    """A log re-saved by a spreadsheet can have its suit symbols double-encoded ("â™£" for "♣")."""
+    if "â™" not in entry:
+        return entry
+    try:
+        return entry.encode("cp1252").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return entry
 
 
 def parse_log(path: str) -> tuple[list[dict], list[str]]:
@@ -68,7 +85,7 @@ def _parse_hand(lines: list[str]) -> dict | None:
     m = _START.match(lines[0])
     if not m:
         raise ValueError("unrecognised hand header")
-    if "No Limit Texas Hold'em" not in m.group("game"):
+    if "No Limit Texas Hold'em" not in (m.group("game") or m.group("game2") or ""):
         return None  # other game types (PLO, ...) are not part of this project
     dealer = m.group("pid")
     seats = []
@@ -174,6 +191,8 @@ def _parse_hand(lines: list[str]) -> dict | None:
             out.append(f"p{index[a[0]] + 1} {a[1]}")
     return {
         "number": int(m.group("no")),
+        "hand_id": m.group("id"),
+        "shown": sorted(index[p] for p in shows if p in index),
         "antes": ante_list,
         "blinds_or_straddles": blind_list,
         "min_bet": bb_amount or max(abs(x) for x in blind_list),
@@ -211,6 +230,7 @@ def _fill_owner_cards(hands: list[dict], notes: list[str]) -> None:
     for h in hands:
         if h["owner_cards"] and owner in h["pids"]:
             i = h["pids"].index(owner)
+            h["owner_index"] = i
             if i not in h["hole"]:
                 h["hole"][i] = h["owner_cards"]
                 h["actions"][i] = f"d dh p{i + 1} {h['owner_cards']}"

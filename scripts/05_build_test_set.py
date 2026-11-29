@@ -4,6 +4,8 @@ Reads
   test_data/pokernow/*.csv   PokerNow logs from the team's own games ("Download full log")
   test_data/pokernow/extra_cards.csv   optional: hole cards that are not in a log
   test_data/streams/*.txt    hands typed in from streamed cash games (see test_data/README.md)
+  test_data/pokernow_public/sources.json   public PokerNow logs of other people's home games; the logs
+                             themselves are downloaded to data/raw/pokernow_public/ (see test_data/README.md)
 Writes
   test_data/test_set.parquet     one row per river bet/raise, same columns as training
   test_data/converted/           every hand as a .phh file, for inspection
@@ -16,6 +18,7 @@ are reported and left out rather than guessed at.
 """
 import argparse
 import glob
+import json
 import os
 import re
 
@@ -101,6 +104,48 @@ def main():
 
     for key in sorted(set(extra) - used_extra):
         problems.append(f"extra_cards.csv: no player {key[2]!r} in hand {key[0]}#{key[1]}")
+    # ---- public PokerNow logs of other people's home games ----
+    # Every hand of every listed log is used.  The bettor's cards are known in two ways, kept apart in
+    # the column cards_from: "owner" = the bettor is the person who saved the log (their cards are in
+    # every hand, so nothing is selected on how the hand ended), "shown" = the cards were shown at the
+    # end (mostly bets that were called; bluffs that got a fold are missing from this part).
+    src_path = os.path.join(args.dir, "pokernow_public", "sources.json")
+    sources = json.load(open(src_path)) if os.path.exists(src_path) else []
+    raw_root = os.path.join(ROOT, "data", "raw", "pokernow_public")
+    for src in sources:
+        files = sorted(glob.glob(os.path.join(raw_root, src["dir"], src["glob"])))
+        if not files:
+            problems.append(f"{src['name']}: no logs under data/raw/pokernow_public/{src['dir']} - "
+                            f"git clone {src['repo']} there (commit {src['commit'][:10]})")
+            continue
+        n_hands = n_used = n_bad = 0
+        for s_idx, path in enumerate(files):          # file names carry the date, so this is time order
+            session = os.path.splitext(os.path.basename(path))[0]
+            try:
+                hands, notes = parse_log(path)
+            except ValueError as ex:
+                problems.append(f"{src['name']}/{session}: {ex}")
+                continue
+            n_hands += len(hands)
+            for h in hands:
+                if validate_with_pokerkit(h):
+                    n_bad += 1                        # counted, not listed: there are thousands of hands
+                    continue
+                uid += 1
+                n_used += 1
+                ref = f"{src['name']}/{session}#{h['number']}"
+                hh = {**h, "players": [f"{src['name']}:{p}" for p in h["pids"]]}
+                r, s = hand_rows(hh, uid, "pokernow", scope=f"pokernow:{src['name']}", t=s_idx * 1_000_000 + h["number"])
+                for row in r:
+                    by_owner = row["seat"] == h.get("owner_index", -1)
+                    row.update(test_source="pokernow", session=f"{src['name']}/{session}", hand_ref=ref,
+                               player=h["pids"][row["seat"]],      # the site's player id, not the screen name
+                               cards_from="owner" if by_owner else "shown")
+                rows += r
+                stats += s
+        summary.append((f"pokernow_public/{src['name']}: {len(files)} logs", n_hands, n_used,
+                        [f"{n_bad} hands left out (action sequence not legal in pokerkit)"] if n_bad else []))
+
     hist = prior_stats(np.array(stats, dtype=STAT_DTYPE)) if stats else pd.DataFrame()
 
     # ---- streamed hands: typed notation, no player history ----
@@ -158,19 +203,21 @@ def main():
     table.to_parquet(out_path, index=False)
     labeled = table["hs"].notna()
     print(f"\nRiver bets: {len(table)}   with the bettor's cards known (usable for testing): {int(labeled.sum())}")
-    for src, g in table.groupby("test_source"):
+    table["cards_from"] = table["cards_from"].fillna("") if "cards_from" in table else ""
+    for (src, how), g in table.groupby(["test_source", "cards_from"]):
         lab = g[g["hs"].notna()]
-        line = f"  {src:8s} river bets={len(g):4d}  usable={len(lab):4d}"
+        line = f"  {(src + ' ' + how).strip():16s} river bets={len(g):5d}  usable={len(lab):5d}"
         if len(lab):
             line += f"  bluff rate (HS<0.5)={np.mean(lab['hs'] < 0.5):.2f}  folded-to={np.mean(lab['response'] == 'folded'):.2f}"
         print(line)
-    missing = table[~labeled]
+    missing = table[~labeled & (table["test_source"] != "pokernow")]
     if len(missing):
         print(f"\nRiver bets without the bettor's hole cards ({len(missing)}) - add the cards if you have them:")
         for ref, player in missing[["hand_ref", "player"]].drop_duplicates().itertuples(index=False):
             print(f"  - {ref}  bettor: {player}")
     n = int(labeled.sum())
-    print(f"\nTarget in the proposal: 150-200 usable river bets. Current: {n}.")
+    print(f"\nTarget in the proposal: 150-200 usable river bets. Current: {n} "
+          f"({int((labeled & (table['test_source'] == 'stream')).sum())} from streams).")
     print(f"Wrote {out_path}")
 
 

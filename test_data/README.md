@@ -60,6 +60,39 @@ hand, and the script works out which player that is.
 were 0.42 and 0.36 river bets per hand. At that rate 200 river bets is roughly 500 hands, if the reveal rule
 is followed.
 
+### Public logs of another group's home game (used instead of our own games)
+
+We did not play our own sessions. The PokerNow source is the public repository
+[arashrai/poker-with-the-boys](https://github.com/arashrai/poker-with-the-boys): one full PokerNow log per
+night of the same group's weekly home game, May 2021 to 2026 (187 nights, 19,545 no-limit hold'em hands,
+10/20 chips, mostly 5-6 handed). `test_data/pokernow_public/sources.json` names the repository and the commit.
+The logs are not copied into this project:
+
+```bash
+git clone https://github.com/arashrai/poker-with-the-boys data/raw/pokernow_public/arashrai_poker-with-the-boys
+```
+
+The repository has no licence file, so the logs are read for this analysis only and not redistributed; the
+test table stores PokerNow's player ids, not screen names.
+
+Every hand of every night is used, nothing is picked. The bettor's cards are known in two ways, and the two
+are reported separately (`cards_from` in the test table):
+
+- **owner**: the bettor is the person who saved that night's log. PokerNow writes that person's cards into
+  every hand ("Your hand is ..."), so all of their river bets are known, including the ones everybody folded
+  to. 2,645 river bets. This part is not selected on how the hand ended, but it is the bets of the few
+  players who saved the logs.
+- **shown**: the other players' river bets whose cards were shown at the end, 6,251 of 11,557. Nearly all of
+  these were called (1% were folded to), so bluffs that worked are missing. This is the same selection as in
+  the training data, where cards are also known only at showdown.
+
+Player-history features are computed from the earlier hands of the same logs. 108 hands (0.6%) whose action
+sequence pokerkit does not accept are left out.
+
+Other public PokerNow logs found and not used: `SmashTE/Pokernow-Log-Analytics` (5,400 hands, but the
+repository also contains a poker bot and the logs do not say which seats it played), and the sample logs
+of `foster-chen/PNParser` and `valakuzhyk/pokernow_club_stats` (under 500 hands together).
+
 ## Source 2: streamed cash games that show hole cards
 
 Use no-limit hold'em **cash** games with hole-card graphics. Skip tournaments, other variants, bomb pots and
@@ -171,6 +204,9 @@ These are worth mentioning in the final report, whatever the results are:
   and why, compared with ordinary online cash games.
 - Player-history features exist only for the PokerNow games, where they are computed from earlier hands in
   the logs. Streamed hands are scored without them.
+- The public PokerNow game is a low-stakes game among friends: three quarters of the hands reach the river,
+  most pots are limped, and river bluffs are rare (8% of the log owners' river bets at HS < 0.5, against 23%
+  in the streamed games).
 
 #### Checking on a phone
 
