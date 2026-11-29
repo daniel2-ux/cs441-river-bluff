@@ -30,7 +30,7 @@ kpc-s5g1-h077.1	ok		2026-11-29 12:07
 kpc-s5g1-h081.0	ok		2026-11-29 12:07
 kpc-s5g3-h001.0	ok		2026-11-29 12:07
 kpc-s5g3-h004.0	ok		2026-11-29 12:07
-kpc-s5g3-h005.0	wrong	记录里是Coles加注3200（与截图相符），但“金额”一栏写的是“下注17, 000"	2026-11-29 12:07
+kpc-s5g3-h005.0	ok	first flagged: 记录里是Coles加注3200（与截图相符），但“金额”一栏写的是“下注17, 000" | settled 2026-11-29: the typed hand is right (frame replaced), kept	2026-11-29 12:07
 kpc-s5g3-h006.0	ok		2026-11-29 12:07
 kpc-s5g3-h026.0	ok		2026-11-29 12:07
 kpc-s5g3-h028.0	ok		2026-11-29 12:07
@@ -117,7 +117,7 @@ kpc-s7g2p2-h033.0	ok		2026-11-29 16:13
 kpc-s7g2p2-h033.1	ok		2026-11-29 16:14
 kpc-s7g2p2-h036.0	ok		2026-11-29 16:14
 kpc-s7g2p2-h036.1	ok		2026-11-29 16:15
-kpc-s7g2p2-h037.0	wrong	2000是elton下注的，mc还没行动	2026-11-29 16:16
+kpc-s7g2p2-h037.0	ok	first flagged: 2000是elton下注的，mc还没行动 | settled 2026-11-29: the typed hand is right (frame replaced), kept	2026-11-29 16:16
 kpc-s7g2p2-h039.0	ok		2026-11-29 16:17
 kpc-s7g2p2-h047.0	ok		2026-11-29 16:22
 kpc-s7g2p2-h048.0	ok		2026-11-29 16:24
