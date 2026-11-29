@@ -2,7 +2,8 @@
 # https://www.youtube.com/watch?v=3UvB34tU4h8
 # Every hand of the stream in which a player bet or raised on the river (25 of 95 indexed hands), in order.
 # Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
-# STATUS: machine-read, waiting for a person to check each hand against the video.
+# STATUS: machine-read; all 28 river bets were checked against the broadcast frames by the team (finished 2026-11-29),
+# 27 confirmed, h037 disputed and not settled yet (test_data/streams/review_results.tsv).
 # Stacks marked ? were not shown. Folds after the river bet that the graphics did not show are marked.
 # "Not in the log" = the machine-read log has no line for it (often player C, whose one-letter name is rarely read).
 # Blinds are 100/200 (bottom bar). Starting pot 300 = no straddle (h009, h010, h020, h036, h037, h058, h074, h077);

@@ -27,18 +27,32 @@ STREAMS = ROOT / "test_data" / "streams"
 SUIT = {"s": "♠", "h": "♥", "d": "♦", "c": "♣"}
 
 
-# Hands the index did not flag (typed from the frames): the frame that shows the river bet.
-MANUAL_FRAMES = {"kpc-s5g1-h053": "f_005917.jpg", "kpc-s5g3-h073": "f_007724.jpg"}
+# Frames chosen by hand, shown one above the other.  Two hands the index did not flag (typed from the
+# frames), and two whose automatic frame misled the people checking:
+#   s5g3 h005   no BET label was ever shown; the bet is the pot going 4,800 -> 21,800 before the fold
+#   s7g2p2 h037 the broadcast first showed ELTON BET 2K, took it back and replayed the river as
+#               ELTON CHECK, MC BET 2K, JEFF CALL 2K, ELTON FOLD; the automatic frame was the retracted one
+MANUAL_FRAMES = {"kpc-s5g1-h053": ["f_005917.jpg"], "kpc-s5g3-h073": ["f_007724.jpg"],
+                 "kpc-s5g3-h005": ["f_001272.jpg", "f_001275.jpg"], "kpc-s7g2p2-h037": ["f_002610.jpg"]}
 _HANDS_CACHE: dict[str, list] = {}
 
 
-def _save_evidence(frame: Path, dst: Path, label: str) -> None:
+def _save_evidence(frames: Path | list[Path], dst: Path, label: str) -> None:
     from stream_hands import evidence
+    frames = frames if isinstance(frames, list) else [frames]
     dst.parent.mkdir(parents=True, exist_ok=True)
-    evidence(frame, dst, label)
-    im = Image.open(dst)
-    im.thumbnail((1000, 1000))
-    im.save(dst, quality=80)
+    tiles = []
+    for fr in frames:
+        evidence(fr, dst, label)
+        im = Image.open(dst).convert("RGB")
+        im.thumbnail((1000, 1000))
+        tiles.append(im)
+    sheet = Image.new("RGB", (max(t.width for t in tiles), sum(t.height for t in tiles)), "black")
+    y = 0
+    for t in tiles:
+        sheet.paste(t, (0, y))
+        y += t.height
+    sheet.save(dst, quality=80)
 
 
 def raise_frame(video_id: str, source_note: str, name: str, k: int) -> Path | None:
@@ -115,9 +129,9 @@ def collect_rows() -> list[dict]:
                 src = next((folder / f"{num.group(1)}_{tag}.jpg" for tag in "bca"
                             if (folder / f"{num.group(1)}_{tag}.jpg").exists()), folder / "none")
                 dst = STREAMS / "evidence" / path.stem / f"{num.group(1)}.jpg"
-                manual = folder.parent / "frames" / MANUAL_FRAMES.get(h["id"], "none")
-                if not dst.exists() and manual.exists():
-                    _save_evidence(manual, dst, f"{num.group(1)} river bet (hand not flagged by the index)")
+                manual = [folder.parent / "frames" / f for f in MANUAL_FRAMES.get(h["id"], [])]
+                if not dst.exists() and manual and all(f.exists() for f in manual):
+                    _save_evidence(manual, dst, f"{num.group(1)} river bet (frame chosen by hand)")
                 if not dst.exists() and src.exists():
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     im = Image.open(src)

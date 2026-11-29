@@ -2,7 +2,8 @@
 # https://www.youtube.com/watch?v=Lh0GKg9av4A
 # Every hand of the stream in which a player bet or raised on the river (21 of 64 hands), in order.
 # Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
-# STATUS: machine-read, waiting for a person to check each hand against the video.
+# STATUS: all 21 river bets were checked against the broadcast frames by the team (finished 2026-11-29) and confirmed
+# (test_data/streams/review_results.tsv).
 # Stacks marked ? were not shown. Folds after the river bet that the graphics did not show are marked.
 # Blinds are 100/200 (bottom bar). Most hands start with a pot of 700: the UTG player straddles 400 (label UG/S);
 # h017 starts at 1,500 (UTG 400 and UTG1 800, labels UG/S and +1/S); h023, h036, h051, h062 start at 300 (no straddle).

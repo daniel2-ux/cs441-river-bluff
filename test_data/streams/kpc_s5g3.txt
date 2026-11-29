@@ -3,7 +3,8 @@
 # Every hand of the stream in which a player bet or raised on the river, in order: the 18 hands flagged river_bet=1
 # among the 74 indexed hands, plus h073, a river bet the indexer missed (see the note at the end of the file).
 # Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
-# STATUS: machine-read, waiting for a person to check each hand against the video.
+# STATUS: machine-read; all 19 river bets were checked against the broadcast frames by the team (finished 2026-11-29),
+# 18 confirmed, h005 disputed and not settled yet (test_data/streams/review_results.tsv).
 # Folds and checks that the graphics did not show are marked. No stack is marked ?: every dealt-in player was on screen.
 # Older graphics: no hand-rank captions, so stream_audit.py cannot check the cards. The river bettor's hole cards
 # and all five board cards of every hand were read from at least two different frames; other players' cards are

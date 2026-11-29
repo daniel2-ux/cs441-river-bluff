@@ -3,7 +3,8 @@
 # Every hand of the stream in which a player bet or raised on the river, in order
 # (17 candidates of 91 hands; the ones left out are listed with the reason at the end of the file).
 # Read from the broadcast graphics (text recognition + frames), then checked by replay and on-screen pots.
-# STATUS: machine-read, waiting for a person to check each hand against the video.
+# STATUS: all 17 river bets were checked against the broadcast frames by the team (finished 2026-11-29) and confirmed
+# (test_data/streams/review_results.tsv).
 # Stacks marked ? were not shown. Folds after the river bet that the graphics did not show are marked.
 # Table: 6-handed for h004 (graphics label the seats UTG, HJ, CO, BTN, SB, BB), 7-handed h007-h013,
 # 8-handed h021-h068, 7-handed again from h071. A straddle is 400 (UTG); h056 has a double straddle.
