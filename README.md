@@ -81,6 +81,17 @@ models/            saved final models (generated, not in git)
 data/              raw and derived training data (generated, not in git)
 ```
 
+## What is not in this repository
+
+- **Raw and derived training data** (`data/`): downloaded and rebuilt by steps 01-02.
+- **Trained models** (`models/*.joblib`): rebuilt by step 03.
+- **Stream videos and frames**: the typed hands in `test_data/streams/*.txt` carry the YouTube link and
+  time of every hand; `scripts/stream_index.py` and `scripts/stream_hands.py` rebuild the frames from a
+  downloaded video. The frames the team checked the hands against are not published because they are
+  stills of someone else's broadcast.
+- **PokerNow logs**: they belong to their authors; `test_data/README.md` says where to clone them from.
+- **`test_data/test_set.parquet`**: written by step 05 once the PokerNow logs are in place.
+
 ## How it works
 
 **Label.** HS = (holdings beaten + half of holdings tied) / 990, over all two-card holdings from the 45

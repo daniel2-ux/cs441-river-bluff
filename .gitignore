@@ -10,3 +10,8 @@ data/processed/
 models/*.joblib
 models/*.txt
 test_data/streams/mobile/
+# not published: frames of other people's broadcasts, the page built from them, and the test table
+# (it holds rows derived from third-party PokerNow logs); all three are rebuilt by the scripts
+test_data/streams/evidence/
+test_data/streams/review.html
+test_data/test_set.parquet
