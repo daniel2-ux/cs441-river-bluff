@@ -114,6 +114,46 @@ def bootstrap(y: np.ndarray, preds: dict[str, np.ndarray], reference: str | None
     return out
 
 
+def pairwise_auc(y, preds: dict, groups=None, n_boot: int = 1000, seed: int = 0) -> dict:
+    """ROC-AUC difference between every pair of models, with a 95% bootstrap interval.
+
+    All models are scored on the same resamples (whole hands when `groups` is given),
+    so each difference is a paired comparison.  Returns {(a, b): {"diff", "ci"}} for
+    AUC(a) - AUC(b); the difference is significant at the 5% level when the interval
+    does not contain zero.
+    """
+    rng = np.random.default_rng(seed)
+    y = np.asarray(y, float)
+    names = list(preds)
+    P = {m: np.asarray(preds[m]) for m in names}
+    if groups is not None:
+        _, inv = np.unique(groups, return_inverse=True)
+        order = np.argsort(inv, kind="stable")
+        bounds = np.r_[0, np.cumsum(np.bincount(inv))]
+        members = [order[bounds[g] : bounds[g + 1]] for g in range(len(bounds) - 1)]
+    samples = {m: [] for m in names}
+    for _ in range(n_boot):
+        if groups is None:
+            idx = rng.integers(0, len(y), len(y))
+        else:
+            idx = np.concatenate([members[g] for g in rng.integers(0, len(members), len(members))])
+        yb = y[idx]
+        if yb.sum() == 0 or yb.sum() == len(yb):
+            continue
+        for m in names:
+            samples[m].append(roc_auc(yb, P[m][idx]))
+    S = {m: np.asarray(v) for m, v in samples.items()}
+    point = {m: roc_auc(y, P[m]) for m in names}
+    out = {}
+    for a in names:
+        for b in names:
+            if a != b:
+                d = S[a] - S[b]
+                out[(a, b)] = {"diff": float(point[a] - point[b]),
+                               "ci": [float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))]}
+    return out
+
+
 def bluff_catcher_ev(y, p, call_bb, win_bb, n_boot: int = 0, seed: int = 0) -> dict:
     """What the predictions are worth to the player facing the bet.
 

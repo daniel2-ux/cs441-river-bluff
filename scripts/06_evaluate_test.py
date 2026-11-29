@@ -28,7 +28,7 @@ import pandas as pd
 
 from riverbluff.data import ROOT
 from riverbluff.features import build_features, labels
-from riverbluff.metrics import bluff_catcher_ev, bootstrap, calibration_table, point_metrics
+from riverbluff.metrics import bluff_catcher_ev, bootstrap, calibration_table, pairwise_auc, point_metrics
 from riverbluff.models import predict
 from riverbluff.reporting import calibration_figure, metrics_table, name, roc_pr_figure
 
@@ -137,6 +137,26 @@ def main():
                     line += (f"; gain over the bet-size baseline {gain['ci'][0]:+.3f} to {gain['ci'][1]:+.3f} "
                              f"(interval {sig} zero)")
                 w(line + ".\n")
+                # which models are significantly better than which: paired bootstrap on the same resampled hands
+                cmp_models = [n for n in use if n in preds and n != "base_rate"]
+                pw = pairwise_auc(y, {n: preds[n] for n in cmp_models}, groups=uid[mask], n_boot=1000, seed=1)
+                w("Pairwise comparison: ROC-AUC of the row model minus the column model. **Bold** = the 95% "
+                  "bootstrap interval of the difference excludes zero (significant at the 5% level, "
+                  "not corrected for the number of pairs).\n")
+                w("| | " + " | ".join(name(n) for n in cmp_models) + " |")
+                w("|---" * (len(cmp_models) + 1) + "|")
+                for a in cmp_models:
+                    cells = []
+                    for b in cmp_models:
+                        if a == b:
+                            cells.append("–")
+                            continue
+                        r_ab = pw[(a, b)]
+                        sig = r_ab["ci"][0] > 0 or r_ab["ci"][1] < 0
+                        cells.append(f"**{r_ab['diff']:+.3f}**" if sig else f"{r_ab['diff']:+.3f}")
+                    w(f"| {name(a)} | " + " | ".join(cells) + " |")
+                w("")
+                res["pairwise_auc"] = {f"{a} - {b}": v for (a, b), v in pw.items()}
                 shown = {name(n): preds[n] for n in ("bet_size", "logreg", "lightgbm", "lightgbm_pooled") if n in preds}
                 roc_pr_figure(y, shown, os.path.join(fig_dir, f"test_{sub}_roc_pr.png"),
                               f"Test set ({sub}): bluff vs. value")
