@@ -40,7 +40,7 @@ a { color: var(--accent); }
 .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: .01em; }
 .sync { font-size: 12.5px; color: var(--ink2); }
-.sync[data-s="ok"] { color: var(--ok); } .sync[data-s="local"], .sync[data-s="ro"] { color: var(--warn); }
+.sync[data-s="ok"] { color: var(--ok); } .sync[data-s="local"], .sync[data-s="guest"], .sync[data-s="none"] { color: var(--warn); }
 .prog { height: 6px; border-radius: 3px; background: var(--panel); overflow: hidden; display: flex; }
 .prog i { display: block; height: 100%; } #p-ok { background: var(--ok); } #p-bad { background: var(--bad); }
 .counts { font-size: 13.5px; color: var(--ink2); font-variant-numeric: tabular-nums; }
@@ -92,7 +92,8 @@ main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap
 .empty { color: var(--ink2); padding: 24px 0; text-align: center; }
 .foot { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; color: var(--ink2); font-size: 13px; }
 .foot button { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 14px; cursor: pointer; }
-#report { width: 100%; box-sizing: border-box; min-height: 120px; font: 12px/1.4 var(--mono); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.imp { width: 100%; } .imp summary { cursor: pointer; } .imp textarea { display: block; margin: 8px 0; }
+#report, #imp-text { width: 100%; box-sizing: border-box; min-height: 120px; font: 12px/1.4 var(--mono); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 @media (min-width: 900px) {
   .bet { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; padding: 16px; }
   .shot { max-height: 620px; }
@@ -122,6 +123,7 @@ main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap
       <li>每张卡片是一个河牌下注或加注。对着截图确认四件事：<b>下注的人、他的两张底牌、五张公共牌、下注金额</b>。</li>
       <li>四件都对，点「一致」；有一处不对，点「有问题」，写一句哪里不对。</li>
       <li>截图看不清就点图片放大，或点「打开视频」跳到这手牌的时间。</li>
+      <li>如果页面顶部写着「结果存在这台设备」，做完后到页面最底部点「复制核对结果」，把复制的文字发到群里。中途不要换手机或换浏览器。</li>
     </ol>
     <p>是不是诈唬不用判断，那是程序按底牌和公共牌算出来的。花色最容易读错（♠ 和 ♣、♥ 和 ♦），请多看一眼。标着「无字幕」的牌没有直播牌型字幕可以交叉验证，只能靠这次核对。</p>
   </details>
@@ -129,8 +131,14 @@ main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap
   <p class="empty" id="empty" hidden>这个筛选下没有牌。</p>
   <div class="foot">
     <button type="button" id="copy">复制核对结果</button>
-    <span id="copymsg">勾选会自动保存。这个按钮把全部结果复制成文字，可以贴到群里备份。</span>
+    <span id="copymsg">勾选会自动保存。这个按钮把全部结果复制成文字，发到群里交给汇总的人。</span>
     <textarea id="report" readonly hidden aria-label="核对结果"></textarea>
+    <details class="imp">
+      <summary>汇总：导入队友发来的结果</summary>
+      <textarea id="imp-text" aria-label="队友发来的结果" placeholder="把队友复制的文字整段贴在这里"></textarea>
+      <button type="button" id="imp-go">导入</button>
+      <span id="imp-msg" role="status"></span>
+    </details>
   </div>
 </main>
 
@@ -165,7 +173,7 @@ main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap
   function fact(dl, label, node) { var d = el("div"); d.appendChild(el("dt", "", label)); var dd = el("dd"); dd.appendChild(node); d.appendChild(dd); dl.appendChild(d); return dd; }
 
   function setSync(s) {
-    var t = { wait: "正在连接云端…", ok: "已同步到云端", saving: "正在保存…", local: "云端暂时连不上，先存在这台设备", ro: "只读：你的账号不能修改这份核对", none: "只保存在这台设备" }[s];
+    var t = { wait: "正在连接云端…", ok: "已同步到云端", saving: "正在保存…", local: "云端暂时连不上，先存在这台设备", guest: "结果存在这台设备，做完请复制发回", none: "结果存在这台设备，做完请复制发回" }[s];
     var n = $("sync"); n.dataset.s = s; n.textContent = t;
   }
 
@@ -256,7 +264,6 @@ main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap
     if (v.state) e.card.dataset.state = v.state; else delete e.card.dataset.state;
     e.ok.setAttribute("aria-pressed", String(v.state === "ok"));
     e.bad.setAttribute("aria-pressed", String(v.state === "wrong"));
-    e.ok.disabled = e.bad.disabled = e.note.readOnly = !canWrite;
     e.note.hidden = !(v.state === "wrong" || v.note);
     if (document.activeElement !== e.note && e.note.value !== v.note) e.note.value = v.note;
   }
@@ -299,13 +306,13 @@ main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap
       try { await col.doc(key).set(d); }
       catch (e) {
         var code = e && e.code;
-        if (code === "invalid_argument") { canWrite = false; rows.forEach(function (r) { paint(r.key); }); break; }
+        if (code === "invalid_argument") { canWrite = false; break; }
         if (code === "unavailable") { await wait(700 + Math.random() * 900); try { await col.doc(key).set(d); } catch (e2) { failed = true; } }
         else failed = true;
       }
     }
     busy[key] = false;
-    if (!canWrite) setSync("ro");
+    if (!canWrite) setSync("guest");
     else if (failed) setSync("local");
     else if (!Object.keys(busy).some(function (k) { return busy[k]; })) setSync("ok");
   }
@@ -336,10 +343,10 @@ main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap
     var db = null, user = null;
     try { db = await window.claude.use("db"); user = await window.claude.use("user"); } catch (e) {}
     if (!db) { setSync("none"); return; }
-    try { if (user && (await user.can("data.write")) === false) { canWrite = false; rows.forEach(function (r) { paint(r.key); }); setSync("ro"); } } catch (e) {}
+    try { if (user && (await user.can("data.write")) === false) { canWrite = false; setSync("guest"); } } catch (e) {}
     col = db.collection("checks");
     slowTimer = setTimeout(function () { if (canWrite) setSync("local"); }, 10000);
-    col.onSnapshot(onSnap, function () { clearTimeout(slowTimer); col = null; setSync("local"); });
+    col.onSnapshot(onSnap, function () { clearTimeout(slowTimer); col = null; setSync(canWrite ? "local" : "guest"); });
   }
 
   function start() {
@@ -365,6 +372,24 @@ main.wrap { padding-block: 14px 56px; display: flex; flex-direction: column; gap
     var done = function () { $("copymsg").textContent = "已复制。"; };
     var fallback = function () { var t = $("report"); t.hidden = false; t.value = text; t.focus(); t.select(); $("copymsg").textContent = "复制不了，请长按下面的文字全选后复制。"; };
     try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+  $("imp-go").addEventListener("click", async function () {
+    var added = 0, same = 0, differ = [], unread = 0, touched = [];
+    $("imp-text").value.split(/\r?\n/).forEach(function (line) {
+      var m = line.trim().match(/^(\S+)\s+(ok|wrong|unchecked)\s*(.*)$/);
+      if (!line.trim()) return;
+      if (!m || !byKey[m[1]]) { unread++; return; }
+      if (m[2] === "unchecked") return;
+      var k = m[1], cur = clean(st[k]), note = m[3].trim();
+      if (!cur.state) { st[k] = { state: m[2], note: cur.note || note, t: Date.now() }; added++; touched.push(k); }
+      else if (cur.state === m[2]) { same++; if (note && !cur.note) { st[k] = { state: cur.state, note: note, t: Date.now() }; touched.push(k); } }
+      else differ.push(byKey[k].session + " " + byKey[k].num);
+    });
+    saveLocal(); touched.forEach(paint); counts();
+    $("imp-msg").textContent = "导入 " + added + " 条，" + same + " 条和已有结果相同" +
+      (differ.length ? "，" + differ.length + " 条和已有结果不一致、没有覆盖（" + differ.slice(0, 8).join("、") + (differ.length > 8 ? " 等" : "") + "）" : "") +
+      (unread ? "，" + unread + " 行没看懂" : "") + "。";
+    for (var i = 0; i < touched.length; i++) { if (!col || !canWrite) break; pend[touched[i]] = clean(st[touched[i]]); await flush(touched[i]); }
   });
   var bar = document.querySelector(".bar");
   var setBar = function () { document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px"); };
